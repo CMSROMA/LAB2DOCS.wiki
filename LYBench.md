@@ -23,7 +23,7 @@ https://thingspeak.com/channels/781520
 
 Remember: Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
   
-##  Chiler   
+###  Chiler   
 Chiller lies below the box (on the right side from the door).  
 The chiller temperature is set at 18.5 degrees. Pump flow config is set at 3  
   
@@ -33,4 +33,18 @@ Every 2 weeks please check the level of the water (please use only demineralised
   
 The chiller should be kept ON unless there will be no measurements for more than 2 weeks. To turn ON/OFF simply press the COOLING button, which should become yellow (COOLING OFF). To turn back ON simply press the button again, which after few seconds should become green (COOLING OK)
 
-**IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING**
+**IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING**  
+  
+### LED 
+Push the yellow LED OFF button on the DCS GUI. The button will become RED and LED ON. Push again to switch OFF  
+Parameters: 20 KHz, High Value: 4.22V, Low Value, 0V, Length: 60ns  
+**IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
+**LED Voltage Scan is now done using DRS4DAQ with the corresponding switch**  
+  
+### HV
+NIM power supply. Nominal voltage is 1500V, current ~350mA  
+**** 1450V new setting since 2021/02/01, giving PE ~16 ADC counts. @1350V PE signal very small  
+**IMPORTANT DO NOT CHANGE CONFIG UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
+**REMEMBER TO CHECK THE HV BEFORE OPENING THE BOX!!**  
+The NIM power supply is the one on the left in the NIM crate below the box  
+For the moment the HV is not controlled by the GUI, but should be operated manually  
