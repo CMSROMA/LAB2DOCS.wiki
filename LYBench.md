@@ -1,3 +1,8 @@
 # LY Bench
-##Check List
-*BEFORE opening the box*, check if the HV is off, if not turn it down
+# Table of Contents
+- [Check List](#user-content-Check-List)
+- [Instructions](#user-content-Instructions)
+# Check List
+1. **BEFORE opening the box**, check if the HV is OFF, otherwise turn it OFF
+
+# Instructions
