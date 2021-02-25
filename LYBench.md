@@ -6,7 +6,7 @@
 1. **BEFORE opening the box**, check if the HV is OFF, otherwise turn it OFF
 
 # Instructions
-## -----> Slow Control DCS GUI (Cooling + Temperature monitor) <-----  
+### Slow Control DCS GUI (Cooling + Temperature monitor)   
 Open firefox  
 Go to page localhost:8888  
 **IMPORTANT DO THIS ONLY IF THERE IS NO OPEN FIREFOX WITH A GUI ALREADY RUNNING. 2 GUIS CONFLICT!!**  
@@ -23,7 +23,7 @@ https://thingspeak.com/channels/781520
 
 Remember: Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
   
-## -----> Chiler <--------  
+##  Chiler   
 Chiller lies below the box (on the right side from the door).  
 The chiller temperature is set at 18.5 degrees. Pump flow config is set at 3  
   
