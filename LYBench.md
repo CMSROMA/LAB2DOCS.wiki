@@ -48,3 +48,38 @@ NIM power supply. Nominal voltage is 1500V, current ~350mA
 **REMEMBER TO CHECK THE HV BEFORE OPENING THE BOX!!**  
 The NIM power supply is the one on the left in the NIM crate below the box  
 For the moment the HV is not controlled by the GUI, but should be operated manually  
+
+### Crystal holder
+The holder is a white plastic object with 4 holes for different sizes of the crystal (going from small (2.4mm thickness to 3.75mm)
+The 4th size is never used.
+
+The holder is squared and can be placed in any orientation on the PMT support. By convention we place the crystal in the North East (NE) corner when 
+is seen from above the PMT (and clearly from the door box).
+
+Always rotate the holder such as the crystal lies in this position on the PMT photocathode
+
+### DRS4DAQ
+~/startDRS4DAQ.sh
+
+**IMPORTANT LED SHOULD BE TURNED ON/OFF MANUALLY FROM DCS GUI (ALSO FOR LEDSCAN)**
+
+Typical configuration:
+LEDSCAN: Nevt 100000 Spill 20000 Interspill 2s LEDSCAN checked
+SOURCE:  Nevt 50000  Spill 10000 Interspill 0   LEDSCAN not checked
+
+Please respect the convention for the name:
+LED: eg LED-20191113-SCAN-4, LED-YYYYDDMM-SCAN-NRUN
+SOURCE: eg BAR000040-WS3-NW-NC-P2-SL-H2-20191113-1, remember H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1)
+
+Better to "Exit" if changing RUN configuration (eg from LED to SOURCE or viceversa) and restart DRS4DAQ
+
+### Look at the plots of the airtable link from outside pccmsdaq01
+Make an ssh tunnel to pccmsdaq01:
+ssh -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it
+plots can be seen under: 127.0.0.1:8888 
+(note that the last link of the directory containing the plots doesn't work, one needs to re-add the ":8888" port)
+
+To connect to udoo:
+ssh -p2222 -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it
+
+(or, to simultaneously look at the plots, can make: ssh -p2222 -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it)
