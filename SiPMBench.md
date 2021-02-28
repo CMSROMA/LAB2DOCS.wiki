@@ -1,201 +1,324 @@
 # Table of Contents
-- [Setup](#user-content-setup)
-- [Read temperature sensors](#user-content-read-temperature-sensors)
-- [Move xy table](#user-content-move-xy-table)
-- [Connect TOFPET](#user-content-connect-tofpet)
-- [Run TOFPET](#user-content-run-tofpet)
+- [Turn on cooling system](#user-content-turn-on-cooling-system)
+- [Turn on cooling system](#user-content-turn-on-cooling-system)
+- [Turn on xy tables](#user-content-turn-on-xy-tables)
+- [Turn on TOFPET](#user-content-turn-on-tofpet)
+- [Data acquisition](#user-content-data-acquisition)
 
-# Setup
 
-```
-mkdir -p Workspace/TOFPET
-cd Workspace/TOFPET
-git clone https://github.com/CMSROMA/Timing-TOFPET.git
-cd Timing-TOFPET
-cmake .
-make
-```
 
-# Read temperature sensors
+# READ CAREFULLY BEFORE START
 
-Load firmware to arduino (only the first time):
-```
-arduino/temperature/temp_DS18B20/temp_DS18B20.ino
-```
-The default setup reads 6 temperature sensors (DS18B20).
-The sensors are positioned in the following way in order:
-- 1: Reference TOFPET board (on the metallic plate)   
-- 2: Internal (air)
-- 3: External (air)
-- 4: Test TOFPET board (on the metallic plate) 
-- 5: Reference SiPM (air)
-- 6: Test SiPM (air)
+a) do not close the laptop screen when pc is on (do not touch also when it is sleeping)
 
-Open a new terminal
+b) do not unplug any of the USB cables either on the laptop or the switch on the table
+
+c) do not move/touch/damage the pixel crystal when plugging or unplugging the crystal bar support. The space available in the box is small and one has to be very careful.
+
+d) sometimes the GUI of the cooling system may crash (the cooling should continue to work anyway if it was already on). If this happens repeat the steps of point 1) to open
+again the cooling control. You don't need to press START again since the cooling system should still be running.
+
+e) follow carefully the sequence of operations (in particular for the cooling regulator and the TOFPET electronics). Otherwise you risk to damage the system.
+
+# Turn on cooling system
+
+### Read temperature sensors:  
+OPEN NEW TERMINAL
 ```
-cd Workspace/TOFPET/Timing-TOFPET/arduino/temperature
+cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/arduino/temperature/
 python3 read_temp.py -o temperature_tmp.txt -p /dev/tempmon_0 -r 9600
 ```
 
-It will add (append) a line every 2 seconds (configurable from arduino firmware) in the output file "temperature_tmp.txt" with this format: "unix_time temp1 temp2 temp3 temp4 temp5 temp6". Temperatures are reported in Celsius degrees; unix epoch time in seconds (https://www.epochconverter.com).
+Note: keep this terminal always open.  
+Temperatures are saved in the temporary file "temperature_tmp.txt" and then automatically attached after each run at the end of the file "temperature_all.txt". The temporary file is then automatically cleared after each run.  
 
-Example:
-```
-[...]
-1561125966 28.00 27.12 27.31 28.19 27.06 27.19
-1561125968 28.00 27.12 27.31 28.12 27.06 27.19
-1561125970 28.06 27.12 27.31 28.12 27.06 27.19
-1561125972 28.00 27.12 27.31 28.12 27.06 27.19
-[...]
-```
+### Cooling control:  
+* Make sure the cooling system is connected to the power (check black cable with "cooling" label)
+* Double click on the "LT_Interface" icon on the laptop desktop --> a GUI opens.
+* Click on File -> Open -> Select /home/cmsdaq/.wine/drive_c/users/cmsdaq/PR59TempController/StandardPIDConfig_withHeating.sc (The file should be visible in the window by default) -> Click Open
+* Click on Regulator -> Connect
+* Click on START on the "Regulator control" (default temperature should be set to 24 degrees Celsius, Sp1 value in the "Regulator information" box): the Peltier cell insidethe box and the fans will start working.
+* Check on "Runtime" to see the variation in time of the temperature inside the box (see either T1 line on the graph or Tr1 value in the "Regulator Information" box)
 
-# Move xy table
+# Turn on xy tables
+Make sure the xy table system is connected to the power (check black cable with "guida mobile" label)  
 
-## Load firmware to arduino (only the first time)
+Start MOTOR_0 (connected to test board)  
+OPEN NEW TERMINAL 
+```
+cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/arduino/tablexy
+python3 grblServer.py --usb /dev/motor_0 -l /tmp/test.log --port=8820
+```
+Note: keep this terminal always open.
+Start MOTOR_1 (connected to ref board)  
+OPEN NEW TERMINAL
+```
+cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/arduino/tablexy
+python3 grblServer.py --usb /dev/motor_1 -l /tmp/test.log --port=8821
+```
+Note: keep this terminal always open.
 
-* Download grbl code v0_8 from https://github.com/grbl/grbl/tree/v0_8 
-* Edit config.h file (see https://github.com/grbl/grbl/issues/224) 
+### To test the motors:  
+OPEN NEW TERMINAL  
+ENLARGE THE TERMINAL TO ABOUTR HALF OF THE SCREEN  
 ```
-#define HOMING_SEARCH_CYCLE_0 ((1<<X_AXIS)|(1<<Y_AXIS))
-#define HOMING_LOCATE_CYCLE   ((1<<X_AXIS)|(1<<Y_AXIS))
+cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/arduino/tablexy
+For MOTOR_0:
+python xyShell.py --port 8820
+For MOTOR_1:
+python xyShell.py --port 8821
 ```
-* Compile the code
-```
-make
-```
-* Upload the executable firmware grbl.hex on arduino using HexUploader (http://paulkaplan.me/HexUploader/)
-NOTE: the current version of the firmware is available at 
-```
-Workspace/TOFPET/Timing-TOFPET/arduino/tablexy/grbl.hex
-```
+A GUI will open.  
+At first, the "homing" procedure will be run (the guide moves to reach 0,0 position). Then you can test the movement of the table by changing x/y positions.
 
-## Use the xy table
+**IMPORTANT:**
 
-Open a new terminal and start the grbl server
-```
-cd Workspace/TOFPET/Timing-TOFPET/arduino/tablexy
-```
+- IN CASE THE XY STOPS AND MAKES A STRANGE NOISE, IMMEDIATELY UNPLUG THE POWER (CABLE WITH "GUIDA MOBILE" LABEL). STOP THE GRBLSERVERS, PLUG THE POWER CABLE BACK AND RESTART FROM THE BEGINNING.
 
-To move the xytable of the test crystal
-```
-python3 grblServer.py --usb /dev/motor_0 -l /tmp/test.log
-```
-To move the xytable of the reference crystal
-```
-python3 grblServer.py --usb /dev/ttyACM2 -l /tmp/test.log
-```
-(At the moment the two xy tables cannot be used at the same time. To be fixed.)
+- IN CASE, THE XY TABLE DOES NOT WORK DURING A RUN (NO RESPONSE, BUT WITHOUT MAKING NOISE) SIMPLY STOP AND RESTART THE SERVER AND TRY AGAIN.
 
+#  Turn on TOFPET
 
-Open a new terminal. 
+- Switch on the TOFPET power: press the green "POWER" button in the white power unit inside the rack; the voltage is set by default to 12V.
+- Wait about 30 seconds for the system to warm up, until the current measured by the power unit is 1A.
+- Connect TOFPET to pc:
+OPEN NEW TERMINAL
 ```
-cd Workspace/TOFPET/Timing-TOFPET/arduino/tablexy
-```
-
-Then you have different options:
-
-### 1) Start the GUI (to move the xy table interactively)
-NOTE: make the window size big enough (about 3/4 of the laptop screen) 
-to see the "exit" and "apply" button at the bottom right of the GUI panel.
-```
-python xyShell.py
-```
-
-### 2) Move the table using a python script (test example)
-```
-python testXYMover.py
-```
-
-NOTE: when you finish to work, remember to kill the server python script from the first terminal.
-
-
-# Connect TOFPET
-
-Open a new terminal
-```
-cd Workspace/TOFPET/Timing-TOFPET
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET
 ./connect_TOFPET.sh
 ```
+Note: keep this terminal always open.
+- Wait 60 min. for termal stability inside the box (within about 1/10 of degree).
+NOTE: Wait 1 hour only the first time you turn on the system from scratch.
 
-It will display
-```
-cmsdaq@pccmsdaq01:~/Workspace/TOFPET/Timing-TOFPET$ ./connect_TOFPET.sh 
-Size of frame is 16384
-Got FPGA reply
-FrameServer::startWorker called...
-FrameServer::startWorker exiting...
-UDPFrameServer::runWorker starting...
-```
+#  Data acquisition
 
-Always keep this process active during a run in this terminal.
+- Turn off TOFPET:
+   * stop the program "./connect_TOFPET.sh" (CTRL-C in the terminal)
+   * turn-on the power (press green button)
 
-# Run TOFPET DAQ
+- Remove the Na22 radioactive source in its support from the box
 
-## Single run
+- Unplug / plug the crystal support in the TOFPET board:
+   * In order to unplug the support first remove the support of the Na22 radioactive source (and then plug it back at the end)
+   * Ask Francesco for instructions and recommendations on how to do unplug / plug the crystal in the support properly
+   * Plug the crystal bar support in the TOFPET board using the slot at the bottom. (BE VERY CAREFUL with the connector since the pins are very small and delicate!!!)
+   * Note: The reference crystal pixel should be already mounted on the other TOFPET board.
 
-Open a new terminal. 
+- **REMEMBER TO CLOSE THE BOX BEFORE STARTING ANY RUN !!!!**
 
-Edit configuration file for pixels:
-```
-config_main.txt
-```
-or for pixel + bar:
-```
-config_main_bar.txt
-```
-Note: the temperature file should be the same specified in the previous step (i.e. arduino/temperature/temperature_tmp.txt). At the end of each run the recorded temperatures will be attached to the end of this file 
-```
-arduino/temperature/temperature_all.txt
-```
-
-Start data taking
-
-Take all options from config_main.txt:
-```
-python run_TOFPET.py -c config_main.txt
-```
-
-Physics run (overwrite options from command line):
-```
-python run_TOFPET.py -c config_main.txt --runType PHYS -d my_acquire_sipm_data -t 10 -v 3 --ovref 3 -l NoSource_1 -g 15 -o output/ScanTest
-```
-Pedestal run (overwrite options from command line):
-```
-python run_TOFPET.py -c config_main.txt --runType PED -d acquire_pedestal_data -t 1 -v 3 --ovref 3 -l Ped_1 -g 15 -o output/ScanTest
-```
-
-### Notes
-- The calibration (RUN_CALIB 1 in config file) should be re-run each time there is a new hardware configuration (e.g. different SiPMs, different hardware settings). It takes about 30-40 minutes to finish. 
-- Once the calibration step is done, the following runs can be taken using the existing calibration files (RUN_CALIB 0 in config file) 
-- Channel numbering in root file: Absolute channel ID (root file) = 64 x NCHIP + NCH  where NCHIP, NCH are reported in the config file.
+-  Turn on TOFPET (as in point 2):
+   * turn-on the power
+   * wait 30 seconds to warm up, until the measured current is about 1A
+   * start the program "./connect_TOFPET.sh"
+- Wait 10 min. for system stability
 
 
-## Run sequences
+- Put back the Na22 source back in its support inside the box
 
-### BARS
+- Start the TOFPET daq:
+OPEN NEW TERMINAL (can use the same for following runs)
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET
 
-### ARRAYS
-Edit last part of "run_DAQ.py" ("Run daq sequence") to define the sequence.
+- Single bars:
+python run_DAQ.py -c config_main_bar.txt -o /media/cmsdaq/ext/data/LYSOBARS/ -n BAR000028
 
-Run DAQ:
+- Arrays:
+
+NOTES:
+- typically you should only change the bar code (always keep 6 digits in the name). The run number will be automatically updated for every acquisition and used as label in the output file names.
+- the standard run sequence is:
+   * PEDESTAL run (few seconds)
+   * PHYSICS RUN (300 s)
+   * PEDESTAL run (few seconds)
+   The run numbers will be sequential.
+
+
+# Alignment
+
+At the beginning of a data acquisition period it is good to perform a check of the alingment of the pixel, the single bar and the arrays with the source. This doesn't need t
+o be performed for every run but just at the beginning of a measurement campaign (or if you suspect that the system got mis-aligned).
+
+
+### ALIGN REFERENCE PIXEL:
+
+
+* Put the radioactive source in the box.
+
+* Collect raw data (pixel position scan):
 ```
-python run_DAQ.py -c config_main_array.txt -o /data/TOFPET/LYSOARRAYS -n ARRAY000175_WS1_NW_NC
+python run_DAQ_alignPixelRef.py -c config_main_bar.txt -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNPIXELREF_04_06_2020 -n ALIGNPIXELREF
+```
+* Process data (30 runs by default):
+```
+python process_runs.py -r 1-30 -d /media/cmsdaq/ext/data/ALIGNMENT/ALIGNPIXELREF_04_06_2020
+```
+* Analyze data:
+```
+python analysis/analyze_alignPixelRef.py -i /media/cmsdaq/ext/data/ALIGNMENT/ALIGNPIXELREF_04_06_2020 -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNPIXELREF_04_06_2020
+```
+* Display results:
+```
+display /media/cmsdaq/ext/data/ALIGNMENT/ALIGNPIXELREF_04_06_2020/*.png
+```
+The x and y of the pixel alinged with the radioactive source are printed on the screen and on the plots:
+==== maxX, maxY:  23.1270245257 24.3393049147
+
+* Update the configuration files:
+Update the new maxX and maxY positions (23.1 and 24.3 in this example)  
+in the following files:  
+
+run_DAQ.py:  
+########################  
+#Scan for bar  
+########################  
+....
+....
+posPixelX = 23.1
+posPixelY = 24.3
+
+config_main_bar.txt:  
+........... X   Y  ......  
+CH 0 .....  23.1 24.3 ...  
+.........................  
+
+config_main_array.txt:  
+........... X   Y  ......  
+CH 0 .....  23.1 24.3 ...  
+.........................  
+
+* Move manually the reference pixel in the optimal position  
+```
+cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/arduino/tablexy
+For MOTOR_1:
+python xyShell.py --port 8821
+```
+Move the pixel in the desired position (x=23.1 y=24.3 in this example)
+
+
+### ALIGN SINGLE BAR:
+
+
+* Put the radioactive source in the box.
+
+* Align the reference pixel (see previous step).
+
+* Collect raw data (bar position scan):
+```
+python run_DAQ_alignSingleBar.py -c config_main_bar.txt -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBAR_04_06_2020 -n ALIGNBAR
+```
+* Process data (34 runs by default):
+```
+python process_runs.py -r 1-34 -d /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBAR_04_06_2020
+```
+* Analyze data:
+```
+python analysis/analyze_alignSingleBar.py -i /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBAR_04_06_2020 -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBAR_04_06_2020
+```
+* Display results:
+```
+display /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBAR_04_06_2020/*.png
+```
+The x and y of the pixel alinged with the radioactive source are printed on the screen and on the plots:
+==== maxX, maxY:  24.0491034849 24.3067589871
+
+* Update the configuration files:
+Update the new maxX and maxY positions (24.0 and 24.3 in this example)
+in the following files:
+
+run_DAQ.py:  
+########################  
+#Scan for bar  
+########################  
+....  
+....  
+posFirstBarX = 24.0   
+posFirstBarY = 24.3  
+....  
+....  
+
+config_main_bar.txt:  
+........... X   Y  ......  
+CH 1 .....  24.0 24.3 ...  
+CH 2 .....  24.0 24.3 ...  
+.........................  
+
+
+
+### ALIGN SINGLE BAR IN ARRAY:
+
+
+By default we decided to align the bar N. 5 (start counting from 0, so it's the sixth bar).
+
+* Put the radioactive source in the box.
+
+* Align the reference pixel (see previous step).
+
+* Collect raw data (bar position scan):
+```
+python run_DAQ_alignBarInArray.py -c config_main_array.txt -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNARRAY_13_07_2020 -n ALIGNARRAY
 ```
 
-Create root files:
+*Process data (34 runs by default):
 ```
-python process_runs.py -r 1,2,3 -d /data/TOFPET/LYSOARRAYS 
+python process_runs.py -r 1-34 -d /media/cmsdaq/ext/data/ALIGNMENT/ALIGNARRAY_13_07_2020
 ```
-or
+* Analyze data:
 ```
-python process_runs.py -r 1-3 -d /data/TOFPET/LYSOARRAYS 
+python analysis/analyze_alignArray.py -i /media/cmsdaq/ext/data/ALIGNMENT/ALIGNARRAY_13_07_2020 -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNARRAY_13_07_2020
 ```
-Note: put the comma-separated list of the runs you want to analyze.
+* Display results:
+```
+display /media/cmsdaq/ext/data/ALIGNMENT/ALIGNARRAY_13_07_2020/*.png
+```
+The x and y of the pixel alinged with the radioactive source are printed on the screen and on the plots:  
+==== maxX, maxY:  31.635797973 22.5082496134  
 
-Run analysis:
+* Update the configuration files:  
+Update the new maxX and maxY positions (24.0 and 24.3 in this example)  
+in the following files:  
+
+run_DAQ.py:  
+########################  
+#Scan for array  
+########################  
+....  
+....  
+refBar = 5 #REF BAR N. = 5 (start counting from 0) so it's the sixth bar  
+posRefX = 31.6  
+posRefY = 22.5  
+....  
+....  
+
+config_main_array.txt:  
+........... X   Y  ......  
+CH 6 .....  31.6 22.5 ...  
+.........................   
+.........................  
+CH 22 ....  31.6 22.5 ...  
+.........................  
+
+
+
+### ALIGN SINGLE BAR (REFERENCE):
+
+* Put the radioactive source in the box.
+
+* Collect raw data (bar position scan):
 ```
-python analysis/analyze_run_array.py --run 2 --arrayCode 175 -i /data/TOFPET/LYSOARRAYS  -o /data/TOFPET/LYSOARRAYS/RESULTS
+python run_DAQ_alignSingleBarRef.py -c config_main_array_and_barRef.txt -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBARREF_21_07_2020 -n ALIGNBARREF
 ```
-Note: the run number should be the "PHYS" one (the code will also process the previous and following pedestal runs, 1 and 3 in this example)
+* Process data (34 runs by default):
+```
+python process_runs.py -r 1-34 -d /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBARREF_21_07_2020
+```
+* Analyze data:
+```
+python analysis/analyze_alignSingleBarRef.py -i /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBARREF_21_07_2020 -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBARREF_21_07_2020
+```
+* Display results:
+display /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBARREF_21_07_2020/*.png
+The x and y of the bar alinged with the radioactive source are printed on the screen and on the plots:
+==== maxX, maxY:  27.7161729027 29.8659771363
 
 
