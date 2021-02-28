@@ -4,6 +4,11 @@
 - [Instructions](#user-content-Instructions)
 # Check List
 1. **BEFORE opening the box**, check if the HV is OFF, otherwise turn it OFF
+2. Always put an eye on the chiller conditions in the GUI (localhost:8888). COOLING OK and green
+3. if a LED run:
+>  is the PULSER ON (LED ON red button in the GUI)?
+>  is the HV ON and set at the nominal value?
+>  is the LEDSCAN checked if starting a LEDSCAN run?
 
 # Instructions
 ### Slow Control DCS GUI (Cooling + Temperature monitor)   
