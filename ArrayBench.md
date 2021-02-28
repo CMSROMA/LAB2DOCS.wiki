@@ -1,5 +1,5 @@
 # Table of Contents
-- [Turn on xyz tables](#user-content-turn-on-xyz-tables)
+- [Turn on xyz tables](#user-content-turn-on-cnc-motor)
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
 - [Data acquisition](#user-content-data-acquisition)
 - [Data Alignement](#user-content-alignement)
@@ -15,8 +15,28 @@ a) do not close the laptop screen when pc is on (do not touch also when it is sl
 b) do not unplug any of the USB cables either on the laptop or the switch on the table
 
 
-# Turn on xyz tables
+# Turn on CNC Motor
 
+Make sure the CNC motor system is connected to the power.
+
+OPEN NEW TERMINAL
+```
+cd /home/cmsdaq/Workspace/CNCMotor/
+python3 grblServer.py --usb /dev/ttyUSB0 -l /tmp/test.log --port=8820
+```
+# Read Temperature sensors
+
+OPEN NEW TERMINAL
+```
+cd /home/cmsdaq/Workspace/TemperatureMonitor
+python2 serial_monitor.py -d /dev/ttyACM0 -l temperature_tmp.txt &
+```
+keep terminal open
+
+If you want to see the temperature, on a new terminal
+```
+tail -f temperature_tmp.txt
+```
 
 
 # Turn on TOFPET
@@ -42,13 +62,13 @@ Note: keep this terminal always open.
 
 - **REMEMBER TO CLOSE THE FRIDGE BEFORE STARTING ANY RUN !!!!**
 
-- **REMEMBER TO CHECK IS IN THE FRIDGE BEFORE STARTING ANY RUN !!!!**
+- **REMEMBER TO CHECK IF THE NA22 SOURCE IS IN THE FRIDGE BEFORE STARTING ANY RUN !!!!**
 
 - Turn on the fridge by presssing the on/off button for 2/3 seconds
 
 - Register the Arrays on Airtable if they are not present
 
-- If not present, opne the GUI
+- If not present, open the GUI
 ``` 
 ~/startBenchGui.sh
 ```
@@ -63,23 +83,23 @@ Note: keep this terminal always open.
 # Data Alignement
 
 # Process data
-**THE PROCESS IS AUTOMATICALLY DONE **  
+** THE PROCESS IS AUTOMATICALLY DONE **  
 OPEN NEW TERMINAL (can use the same for following runs)
 
 - Process data:
 ```
-python process_runs.py -r 949-951 -d /media/cmsdaq/ext/data/LYSOBARS
+python process_runs.py -r 1-34 -d /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/
 ```
 NOTES:
 - indicate the range of all runs (pedestals and physics)
 
 
 # Data Analysis
-**THE ANALYSIS IS AUTOMATICALLY DONE **  
+** THE ANALYSIS IS AUTOMATICALLY DONE **  
 - Run analysis code:
 ```  
 cd Workspace/TOFPET/Timing-TOFPET2/
-python analysis/launch_analyze_run_array.py --firstRun 1 -i /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/output/TestArray -o /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/output/TestArray/RESULTS --arrayCode 0"
+python analysis/launch_analyze_run_array.py --firstRun 1 -i /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/ -o /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/RESULTS/ --arrayCode 0"
 ```  
 NOTES:
 - indicate the PHYSICS run number (it is one minus the last run processed which should be a pedestal run) and the bar code.
@@ -129,4 +149,4 @@ XT_RMS=      0.01
 
 - Leave the linux terminals used open for the next data taking
 
-- **Check if all the good run are tagged as validated on the elog**
+- **Check if all the good run are tagged as validated on airtable**
