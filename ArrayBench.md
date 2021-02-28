@@ -1,1 +1,132 @@
-# Array Bench
+# Table of Contents
+- [Turn on xyz tables](#user-content-turn-on-xyz-tables)
+- [Turn on TOFPET](#user-content-turn-on-tofpet)
+- [Data acquisition](#user-content-data-acquisition)
+- [Data Alignement](#user-content-alignement)
+- [Process data](#user-content-process-data)
+- [Data analysis](#user-content-data-analysis)
+- [Update the elog](#user-content-update-the-elog)
+- [End of the day](#user-content-end-of-the-day)
+
+# READ CAREFULLY BEFORE START
+
+a) do not close the laptop screen when pc is on (do not touch also when it is sleeping)
+
+b) do not unplug any of the USB cables either on the laptop or the switch on the table
+
+
+# Turn on xyz tables
+
+
+
+# Turn on TOFPET
+- Switch on the TOFPET power: press the green "POWER" button in the white power unit inside the rack; the voltage is set by default to 12V.
+- Wait about 30 seconds for the system to warm up, until the current measured by the power unit is 1.62.
+- Connect TOFPET to pc:
+OPEN NEW TERMINAL
+```
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
+./connect_TOFPET.sh
+```
+Note: keep this terminal always open.
+
+# Data acquisition
+
+- Turn off the fridge by presssing the on/off button for 2/3 seconds
+
+- Remove the Na22 radioactive source in its support from the box
+
+- Changhe the arrays in the setup (**Pay attention when you undo the screws to not drop it on the setup**)
+
+- Put back the Na22 source back in its support inside the box
+
+- **REMEMBER TO CLOSE THE FRIDGE BEFORE STARTING ANY RUN !!!!**
+
+- **REMEMBER TO CHECK IS IN THE FRIDGE BEFORE STARTING ANY RUN !!!!**
+
+- Turn on the fridge by presssing the on/off button for 2/3 seconds
+
+- Register the Arrays on Airtable if they are not present
+
+- If not present, opne the GUI
+``` 
+~/startBenchGui.sh
+```
+- Once opened the GUI:    
+  * Select the Array code  (to skip a position insert -1)  
+  * For normal measurement make sure the Longitudinal scan box is not checked 
+  
+ 
+
+
+
+# Data Alignement
+
+# Process data
+**THE PROCESS IS AUTOMATICALLY DONE **  
+OPEN NEW TERMINAL (can use the same for following runs)
+
+- Process data:
+```
+python process_runs.py -r 949-951 -d /media/cmsdaq/ext/data/LYSOBARS
+```
+NOTES:
+- indicate the range of all runs (pedestals and physics)
+
+
+# Data Analysis
+**THE ANALYSIS IS AUTOMATICALLY DONE **  
+- Run analysis code:
+```  
+cd Workspace/TOFPET/Timing-TOFPET2/
+python analysis/launch_analyze_run_array.py --firstRun 1 -i /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/output/TestArray -o /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/output/TestArray/RESULTS --arrayCode 0"
+```  
+NOTES:
+- indicate the PHYSICS run number (it is one minus the last run processed which should be a pedestal run) and the bar code.
+- the program will also analyze the corresponding PEDESTAL runs associated to the PHYSICS run.
+
+- Output:
+  * stored in /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/RESULTS/
+  * histo_RunXXXXXX_BARYYYYYY.root : histograms and canvases
+  * tree_RunXXXXXX_BARYYYYYY.root : measurements of light output and CTR stored in a root tree
+  * tree_RunXXXXXX_BARYYYYYY.root : measurements of light output and CTR stored in a root tree.
+  * the measurements with uncertainties are also printed out on airttable
+
+- Check fits
+```
+ display /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/RESULTS/*XXX*.png 
+``` 
+ (substitute XXX with run number)
+
+# Update the elog
+
+- Post a message on the arraybench elog:
+  * run number (physics run), run type, bar code, configuration string
+  * Light output measurements (at 511 keV peak): barCoinc peak 1
+  * CTR (time resolution using pixel as reference): gaussian mean and sigma
+  * Example of elog entry:
+
+Output dir: /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/RESULTS/*.log  
+ARRAY000485 RUNS:  1011  -  
+LY_mean=     76.59  
+LY_RMS=      1.41  
+sigmaT_sigma_mean=     131.5 ps  
+sigmaT_sigma_RMS=       7.5 ps  
+CTR_sigma_mean=     201.3 ps  
+CTR_sigma_RMS=       7.2 ps  
+XT_mean=      0.07  
+XT_RMS=      0.01  
+
+
+# End of the day
+- Turn off TOFPET:
+   * stop the program "./connect_TOFPET.sh" (CTRL-C in the terminal)
+   * turn-on the power (press green button)
+
+- Put the Na22 radioactive source inside the safe
+
+- Close the Fridge
+
+- Leave the linux terminals used open for the next data taking
+
+- **Check if all the good run are tagged as validated on the elog**
