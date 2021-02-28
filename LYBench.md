@@ -15,7 +15,7 @@
 * is the holder put in the correct position (ie NE corner when looking from the door and above the PMT)  
 * am I using the correct hole in the holder for the size of the crystal? 
 * is the source in the box? 
-5. After the processing finished, *always validate the run on airtable if it is ok*
+5. After the processing finished, **always validate the run on airtable if it is ok**
 
 # Instructions
 ### Slow Control DCS GUI (Cooling + Temperature monitor)   
