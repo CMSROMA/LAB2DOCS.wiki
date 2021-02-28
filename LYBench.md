@@ -73,7 +73,9 @@ is seen from above the PMT (and clearly from the door box).
 Always rotate the holder such as the crystal lies in this position on the PMT photocathode
 
 ### DRS4DAQ
+```
 ~/startDRS4DAQ.sh
+```
 
 **IMPORTANT LED SHOULD BE TURNED ON/OFF MANUALLY FROM DCS GUI (ALSO FOR LEDSCAN)**
 
