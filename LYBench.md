@@ -1,4 +1,4 @@
-# LY Bench
+
 # Table of Contents
 - [Check List](#user-content-Check-List)
 - [Instructions](#user-content-Instructions)
