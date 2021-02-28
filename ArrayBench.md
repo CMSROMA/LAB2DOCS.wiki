@@ -82,8 +82,40 @@ Note: keep this terminal always open.
 
 # Data Alignement
 
+Edit config_main_array_0,1,2,3.txt and run_DAQ_multiarrays_align.py as needed  
+
+Run daq:
+```
+python run_DAQ_multiarrays_align.py -c list_config_main_array.txt -o /data/cmsdaq/LYSOMULTIARRAYALIGN_XXX -n TEST
+```
+(substitute XXX with today's date)
+
+Create root files:
+```
+python process_runs.py -r 1-34 -d /data/cmsdaq/LYSOMULTIARRAYALIGN_XXX
+```
+
+Analyze data:
+```
+python analysis/analyze_alignArray_with_barRef.py -i /data/cmsdaq/LYSOMULTIARRAYALIGN_XXX -o /data/cmsdaq/LYSOMULTIARRAYALIGN_XXX
+```
+
+Check plots:
+display  /data/cmsdaq/LYSOMULTIARRAYALIGN_XXX/*.png
+
+Finally edit run_DAQ_multiarrays.py with the positions of the arrays:
+```
+dict_array_x_y_z = {
+    0: np.array([70., 40., 25.]),
+    1: np.array([45., 140., 25.]),
+    2: np.array([195., 140., 25.]),
+    3: np.array([195., 40., 25.]),
+}
+```
+
+
 # Process data
-** THE PROCESS IS AUTOMATICALLY DONE **  
+**THE PROCESS IS AUTOMATICALLY DONE**  
 OPEN NEW TERMINAL (can use the same for following runs)
 
 - Process data:
@@ -95,7 +127,7 @@ NOTES:
 
 
 # Data Analysis
-** THE ANALYSIS IS AUTOMATICALLY DONE **  
+**THE ANALYSIS IS AUTOMATICALLY DONE**  
 - Run analysis code:
 ```  
 cd Workspace/TOFPET/Timing-TOFPET2/
