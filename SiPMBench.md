@@ -4,6 +4,11 @@
 - [Turn on xy tables](#user-content-turn-on-xy-tables)
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
 - [Data acquisition](#user-content-data-acquisition)
+- [Data Alignement](#user-content-alignement)
+- [Data Process data](#user-content-process-data)
+- [Data Data analysis](#user-content-data-analysis)
+- [Update the elog](#user-content-update-the-elog)
+- [End of the day](#user-content-end-of-the-day)
 
 
 
@@ -317,8 +322,152 @@ python process_runs.py -r 1-34 -d /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBARREF_2
 python analysis/analyze_alignSingleBarRef.py -i /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBARREF_21_07_2020 -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBARREF_21_07_2020
 ```
 * Display results:
+```
 display /media/cmsdaq/ext/data/ALIGNMENT/ALIGNBARREF_21_07_2020/*.png
-The x and y of the bar alinged with the radioactive source are printed on the screen and on the plots:
-==== maxX, maxY:  27.7161729027 29.8659771363
+```
+The x and y of the bar alinged with the radioactive source are printed on the screen and on the plots:  
+==== maxX, maxY:  27.7161729027 29.8659771363  
+* Update the configuration files:
+Update the new maxX and maxY positions (24.0 and 24.3 in this example)  
+in the following files:  
+
+config_main_array_and_barRef.txt:  
+........... X   Y  ......  
+CH 0 .....  31.6 22.5 ...   
+.........................  
+.........................  
+CH 33 ....  31.6 22.5 ...  
+.........................  
+
+
+
+### ALIGN SINGLE BAR IN ARRAY (WITH REF BAR):
+
+By default we decided to align the bar N. 5 (start counting from 0, so it's the sixth bar).  
+
+* Put the radioactive source in the box.
+
+* Align the reference bar (see previous step).
+
+* Collect raw data (bar position scan):
+```
+python run_DAQ_alignBarInArray_with_barRef.py -c config_main_array_and_barRef.txt -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNARRAYWITHBARREF_22_07_2020 -n ALIGNARRAYWITHBARREF
+```
+
+* Process data (34 runs by default):
+```
+python process_runs.py -r 1-34 -d /media/cmsdaq/ext/data/ALIGNMENT/ALIGNARRAYWITHBARREF_22_07_2020
+```
+* Analyze data:
+```
+python analysis/analyze_alignArray_with_barRef.py -i /media/cmsdaq/ext/data/ALIGNMENT/ALIGNARRAYWITHBARREF_22_07_2020 -o /media/cmsdaq/ext/data/ALIGNMENT/ALIGNARRAYWITHBARREF_22_07_2020
+```
+* Display results:
+```
+display /media/cmsdaq/ext/data/ALIGNMENT/ALIGNARRAYWITHBARREF_22_07_2020/*.png
+```
+The x and y of the pixel alinged with the radioactive source are printed on the screen and on the plots:  
+==== maxX, maxY:  31.5405468804 22.0694892826  
+
+* Update the configuration files:  
+Update the new maxX and maxY positions (31.5 and 22.1 in this example)  
+in the following files:  
+
+run_DAQ.py:  
+########################  
+#Scan for array (with reference bar)  
+########################  
+....   
+....  
+refBar = 5 #REF BAR N. = 5 (start counting from 0) so it's the sixth bar  
+posRefX = 31.5  
+posRefY = 22.1  
+....
+....
+
+config_main_array_and_barRef.txt:  
+........... X   Y  ......  
+CH 6 .....  31.5 22.1 ...  
+.........................  
+.........................  
+CH 22 ....  31.5 22.1 ...  
+.........................    
+
+
+# Process data
+
+OPEN NEW TERMINAL (can use the same for following runs)
+
+- Process data:
+```
+python process_runs.py -r 949-951 -d /media/cmsdaq/ext/data/LYSOBARS
+```
+NOTES:
+- indicate the range of all runs (pedestals and physics)
+
+#  Data analysis
+
+====== SINGLE BARS ======  
+
+- Run analysis code:
+```  
+python analysis/analyze_run_bar.py --run 950 --barCode 28 -i /media/cmsdaq/ext/data/LYSOBARS -o /media/cmsdaq/ext/data/LYSOBARS/RESULTS
+```
+NOTES:
+- indicate the PHYSICS run number (it is one minus the last run processed which should be a pedestal run) and the bar code.
+- the program will also analyze the corresponding PEDESTAL runs associated to the PHYSICS run.
+
+- Output:
+  * stored in /media/cmsdaq/ext/data/LYSOBARS/RESULTS
+  * histo_RunXXXXXX_BARYYYYYY.root : histograms and canvases
+  * tree_RunXXXXXX_BARYYYYYY.root : measurements of light output and CTR stored in a root tree
+  * pdf and png files:
+     - pixel or bar : trigger on single hit on the pixel or the bar
+     - pixelCoinc or barCoinc : require time coincidence between pixel and bar
+  * tree_RunXXXXXX_BARYYYYYY.root : measurements of light output and CTR stored in a root tree.
+  * the measurements with uncertainties are also printed out on screen at the end of the processing
+
+- Check fits
+```
+ display /media/cmsdaq/ext/data/LYSOBARS/RESULTS/*XXX*.png 
+``` 
+ (substitute XXX with run number)
+
+#  Update the elog
+
+- Post a message on the tofpetbench elog:
+  * run number (physics run), run type, bar code, configuration string
+  * Light output measurements (at 511 keV peak): barCoinc peak 1
+  * CTR (time resolution using pixel as reference): gaussian mean and sigma
+  * Example of elog entry:
+
+Output dir: /media/cmsdaq/ext/data/LYSOBARS/RESULTS/
+
+xtal:28 (ref) RUN:464 pixel:99.4 bar:86.5 ctr:894.3/135.0 setup:WS1_NW_NC_POS0_X24.9_Y24.0_CH0-1-2_ETHR0-0-0_T1THR20-10-10_PED_qdc_Time0.3_Gate15_OvRef7_Ov7
+
+#  End of the day
+
+- Turn off TOFPET:
+   * stop the program "./connect_TOFPET.sh" (CTRL-C in the terminal)
+   * turn-on the power (press green button)
+
+- Turn off the cooling:
+   * click "STOP" button in the LT_Interface GUI (inside "Regulator control" box)
+   * click Regulator -> Disconnect
+   * close the LT_Interface GUI
+
+- Stop the temperature reading program:
+  * CTRL-C from the terminal.
+
+- Stop the xy table control program:
+  * CTRL-C from the terminal.
+
+- Put the Na22 radioactive source inside the safe
+
+- Close the box
+
+- Leave the linux terminals used open for the next data taking
+
+
 
 
