@@ -124,11 +124,15 @@ NOTE: Wait 1 hour only the first time you turn on the system from scratch.
 - Start the TOFPET daq:
 OPEN NEW TERMINAL (can use the same for following runs)
 cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET
+If not present, open the GUI
+``` 
+~/startBenchGui.sh
+```
+- Once opened the GUI:    
+  * Select the BAR code  
+  * For normal measurement make sure the Longitudinal scan box is not checked 
 
-- Single bars:
-python run_DAQ.py -c config_main_bar.txt -o /media/cmsdaq/ext/data/LYSOBARS/ -n BAR000028
 
-- Arrays:
 
 NOTES:
 - typically you should only change the bar code (always keep 6 digits in the name). The run number will be automatically updated for every acquisition and used as label in the output file names.
