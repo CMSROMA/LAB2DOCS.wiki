@@ -1,4 +1,5 @@
 # Table of Contents
+- [Connect via X2GO](#user-connect-via-x2go)
 - [Turn on cooling system](#user-content-turn-on-cooling-system)
 - [Turn on cooling system](#user-content-turn-on-cooling-system)
 - [Turn on xy tables](#user-content-turn-on-xy-tables)
@@ -33,14 +34,15 @@ Open X2GO Client on one of the two PC at the desk
   
 **Make sure that session type is set connect to local desktop**  
   
-Double click on pccmsdaq01  
+Double click on SIPM BENCH
   
 **do not resize any windows on X2GO**
 
 
 # Turn on cooling system
 
-### Read temperature sensors:  
+### Read temperature sensors: 
+**Check if there is a process already running, if not follow this instructions** 
 OPEN NEW TERMINAL
 ```
 cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/arduino/temperature/
@@ -59,6 +61,8 @@ Temperatures are saved in the temporary file "temperature_tmp.txt" and then auto
 * Check on "Runtime" to see the variation in time of the temperature inside the box (see either T1 line on the graph or Tr1 value in the "Regulator Information" box)
 
 # Turn on xy tables
+**Check if there is a process already running, if not follow this instructions** 
+
 Make sure the xy table system is connected to the power (check black cable with "guida mobile" label)  
 
 Start MOTOR_0 (connected to test board)  
