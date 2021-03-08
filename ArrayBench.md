@@ -14,6 +14,13 @@ a) do not close the laptop screen when pc is on (do not touch also when it is sl
 
 b) do not unplug any of the USB cables either on the laptop or the switch on the table
 
+# Connect via X2GO
+
+Open X2GO Client on one of the two PC at the desk  
+  
+**Make sure that session type is set to XFCE**  
+  
+Double click on pccmsdaq03  
 
 # Turn on CNC Motor
 
@@ -33,10 +40,13 @@ python2 serial_monitor.py -d /dev/ttyACM0 -l temperature_tmp.txt &
 ```
 keep terminal open
 
-If you want to see the temperature, on a new terminal
+If you want to see the temperature:  
+- on a new terminal (deprecated)
 ```
 tail -f temperature_tmp.txt
 ```
+- Go on [ThingSpeak](https://thingspeak.com/channels/1301063)
+
 
 
 # Turn on TOFPET
@@ -115,7 +125,7 @@ dict_array_x_y_z = {
 
 
 # Process data
-**THE PROCESS IS AUTOMATICALLY DONE**  
+**THE PROCESS IS AUTOMATICALLY DONE, to check the status go on [airtable SIPM](https://airtable.com/)**  
 OPEN NEW TERMINAL (can use the same for following runs)
 
 - Process data:
@@ -127,7 +137,7 @@ NOTES:
 
 
 # Data Analysis
-**THE ANALYSIS IS AUTOMATICALLY DONE**  
+**THE ANALYSIS IS AUTOMATICALLY DONE, to check the status go on [airtable SIPM](https://airtable.com/)**  
 - Run analysis code:
 ```  
 cd Workspace/TOFPET/Timing-TOFPET2/
@@ -144,15 +154,23 @@ NOTES:
   * tree_RunXXXXXX_BARYYYYYY.root : measurements of light output and CTR stored in a root tree.
   * the measurements with uncertainties are also printed out on airttable
 
-- Check fits
+- Check fits on local pc (deprecated)
 ```
  display /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/RESULTS/*XXX*.png 
 ``` 
  (substitute XXX with run number)
 
+- Check fits on airtable:
+   * OPEN A NEW BROWSER
+   * go to [airtable](https://airtable.com/)
+   * open the Array bench page
+   * check for the result column and click on the link
+   * substitute localhost with the PC ip 
+
+
 # Update the elog
 
-- Post a message on the arraybench elog:
+- Post a message on the arraybench elog ([elog](https://mtd-elog.web.cern.ch/arraypbench/)):
   * run number (physics run), run type, bar code, configuration string
   * Light output measurements (at 511 keV peak): barCoinc peak 1
   * CTR (time resolution using pixel as reference): gaussian mean and sigma
