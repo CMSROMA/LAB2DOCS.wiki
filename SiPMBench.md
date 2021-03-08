@@ -42,7 +42,7 @@ Double click on SIPM BENCH
 # Turn on cooling system
 
 ### Read temperature sensors: 
-**Check if there is a process already running, if not follow this instructions** 
+**Check if there is a process already running, if not follow this instructions**   
 OPEN NEW TERMINAL
 ```
 cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/arduino/temperature/
