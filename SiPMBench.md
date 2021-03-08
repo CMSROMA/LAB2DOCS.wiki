@@ -408,7 +408,7 @@ CH 22 ....  31.5 22.1 ...
 
 
 # Process data
-**The processing is done automatically, to check the status go on [airtable SIPM](https://airtable.com/)**
+**The processing is done automatically, to check the status go on [airtable SIPM](https://airtable.com/)**  
 OPEN NEW TERMINAL (can use the same for following runs)
 
 - Process data:
