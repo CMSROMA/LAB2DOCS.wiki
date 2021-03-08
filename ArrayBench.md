@@ -20,9 +20,10 @@ Open X2GO Client on one of the two PC at the desk
   
 **Make sure that session type is set to XFCE**  
   
-Double click on pccmsdaq03  
+Double click on ARRAY BENCH 
 
 # Turn on CNC Motor
+**Check if there is a process already running, if not follow this instructions**   
 
 Make sure the CNC motor system is connected to the power.
 
@@ -32,6 +33,8 @@ cd /home/cmsdaq/Workspace/CNCMotor/
 python3 grblServer.py --usb /dev/ttyUSB0 -l /tmp/test.log --port=8820
 ```
 # Read Temperature sensors
+**Check if there is a process already running, if not follow this instructions**   
+
 
 OPEN NEW TERMINAL
 ```
@@ -62,11 +65,11 @@ Note: keep this terminal always open.
 
 # Data acquisition
 
-- Turn off the fridge by presssing the on/off button for 2/3 seconds
+- Turn off the fridge by pressing the on/off button for 2/3 seconds
 
 - Remove the Na22 radioactive source in its support from the box
 
-- Changhe the arrays in the setup (**Pay attention when you undo the screws to not drop it on the setup**)
+- Change the arrays in the setup (**Pay attention when you undo the screws to not drop it on the setup**)
 
 - Put back the Na22 source back in its support inside the box
 
@@ -74,13 +77,12 @@ Note: keep this terminal always open.
 
 - **REMEMBER TO CHECK IF THE NA22 SOURCE IS IN THE FRIDGE BEFORE STARTING ANY RUN !!!!**
 
-- Turn on the fridge by presssing the on/off button for 2/3 seconds
-
-- Register the Arrays on Airtable if they are not present
+- Turn on the fridge by pressing the on/off button for 2/3 seconds
 
 - If not present, open the GUI
 ``` 
-~/startBenchGui.sh
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
+./startBenchGui.sh
 ```
 - Once opened the GUI:    
   * Select the Array code  (to skip a position insert -1)  
