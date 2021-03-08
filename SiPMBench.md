@@ -30,9 +30,12 @@ f) do not resize any windows on X2GO
 # Connect via X2GO
 
 Open X2GO Client on one of the two PC at the desk  
+  
 **Make sure that session type is set connect to local desktop**  
-connect to pccmsdaq01  
-
+  
+Double click on pccmsdaq01  
+  
+**do not resize any windows on X2GO**
 
 
 # Turn on cooling system
@@ -451,7 +454,7 @@ NOTES:
    * go to [airtable](https://airtable.com/)
    * open the SiPM bench page
    * check for the result column and click on the link
-   * substitute localhost with the ip of the PC
+   * substitute localhost with the PC ip 
 
 
 
