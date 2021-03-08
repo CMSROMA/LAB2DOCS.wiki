@@ -25,6 +25,16 @@ again the cooling control. You don't need to press START again since the cooling
 
 e) follow carefully the sequence of operations (in particular for the cooling regulator and the TOFPET electronics). Otherwise you risk to damage the system.
 
+f) do not resize any windows on X2GO
+
+# Connect via X2GO
+
+Open X2GO Client on one of the two PC at the desk  
+**Make sure that session type is set connect to local desktop**  
+connect to pccmsdaq01  
+
+
+
 # Turn on cooling system
 
 ### Read temperature sensors:  
@@ -121,11 +131,10 @@ NOTE: Wait 1 hour only the first time you turn on the system from scratch.
 
 - Put back the Na22 source back in its support inside the box
 
-- Start the TOFPET daq:
+- If not present, open the GUI:
 OPEN NEW TERMINAL (can use the same for following runs)
-cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET
-If not present, open the GUI
 ``` 
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET 
 ~/startBenchGui.sh
 ```
 - Once opened the GUI:    
@@ -399,7 +408,7 @@ CH 22 ....  31.5 22.1 ...
 
 
 # Process data
-
+**The processing is done automatically, to check the status go on [airtable SIPM](https://airtable.com/)**
 OPEN NEW TERMINAL (can use the same for following runs)
 
 - Process data:
@@ -410,8 +419,8 @@ NOTES:
 - indicate the range of all runs (pedestals and physics)
 
 #  Data analysis
+**The analysis is done automatically, to check the status go on [airtable SIPM](https://airtable.com/)**
 
-====== SINGLE BARS ======  
 
 - Run analysis code:
 ```  
@@ -431,15 +440,24 @@ NOTES:
   * tree_RunXXXXXX_BARYYYYYY.root : measurements of light output and CTR stored in a root tree.
   * the measurements with uncertainties are also printed out on screen at the end of the processing
 
-- Check fits
+- Check fits from local computer (deprecated see below)
 ```
  display /media/cmsdaq/ext/data/LYSOBARS/RESULTS/*XXX*.png 
 ``` 
  (substitute XXX with run number)
 
+- Check fits from airtable
+   * OPEN A NEW BROWSER
+   * go to [airtable](https://airtable.com/)
+   * open the SiPM bench page
+   * check for the result column and click on the link
+   * substitute localhost with the ip of the PC
+
+
+
 #  Update the elog
 
-- Post a message on the tofpetbench elog:
+- Post a message on the tofpetbench elog ([TOFPET elog](https://mtd-elog.web.cern.ch/tofpetbench/)):
   * run number (physics run), run type, bar code, configuration string
   * Light output measurements (at 511 keV peak): barCoinc peak 1
   * CTR (time resolution using pixel as reference): gaussian mean and sigma
