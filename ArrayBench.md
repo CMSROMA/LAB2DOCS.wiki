@@ -167,6 +167,7 @@ NOTES:
    * check for the result column and click on the link
    * substitute localhost with the PC ip 
 
+**After the processing is completed, always check the run and tag it as Validated or Failed**
 
 # Update the elog
 
