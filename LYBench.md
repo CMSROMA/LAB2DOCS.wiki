@@ -89,6 +89,11 @@ SOURCE: eg BAR000040-WS3-NW-NC-P2-SL-H2-20191113-1, remember H2 is the hole  in 
 
 Better to "Exit" if changing RUN configuration (eg from LED to SOURCE or viceversa) and restart DRS4DAQ  
 
+-Insert the correct TAG for the run:
+   * REF_DAILY for the reference run
+   * LED_DAILY for the LED run
+   * PREIRR or POSTIRR for the crystal measurements
+
 ### Look at the plots of the airtable link from outside pccmsdaq01
 Make an ssh tunnel to pccmsdaq01:
 ssh -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it
