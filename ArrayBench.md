@@ -1,4 +1,5 @@
 # Table of Contents
+- [How to restart autoprocess](#user-content-restart-autoprocess)
 - [Turn on xyz tables](#user-content-turn-on-cnc-motor)
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
 - [Data acquisition](#user-content-data-acquisition)
@@ -21,6 +22,24 @@ Open X2GO Client on one of the two PC at the desk
 **Make sure that session type is set to XFCE**  
   
 Double click on ARRAY BENCH 
+
+
+# Restart Autoprocess
+how to restart automatic process  
+OPEN NEW TERMINAL
+```
+sudo systemctl stop autoprocess 
+ps aux | grep process.py
+```
+kill all process if any, then:  
+```
+sudo systemctl start autoprocess 
+```
+to check the status do:
+```
+sudo systemctl status autoprocess 
+```
+
 
 # Turn on CNC Motor
 **Check if there is a process already running, if not follow this instructions**   
