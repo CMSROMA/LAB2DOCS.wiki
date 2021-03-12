@@ -1,8 +1,24 @@
 
 # Table of Contents
 - [Check List](#user-content-Check-List)
+- [How to restart autoprocess](#user-content-restart-autoprocess)
 - [Instructions](#user-content-Instructions)
 
+# Restart Autoprocess
+how to restart automatic process  
+OPEN NEW TERMINAL
+```
+sudo systemctl stop autoprocess 
+ps aux | grep process.py
+```
+kill all process if any, then:  
+```
+sudo systemctl start autoprocess 
+```
+to check the status do:
+```
+sudo systemctl status autoprocess 
+```
 
 # Check List
 1. **BEFORE opening the box**, check if the HV is OFF, otherwise turn it OFF
