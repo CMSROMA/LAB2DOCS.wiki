@@ -1,5 +1,6 @@
 # Table of Contents
 - [Connect via X2GO](#user-connect-via-x2go)
+- [Restart Autoprocess](#user-content-restart-autoprocess)
 - [Turn on cooling system](#user-content-turn-on-cooling-system)
 - [Turn on cooling system](#user-content-turn-on-cooling-system)
 - [Turn on xy tables](#user-content-turn-on-xy-tables)
@@ -38,6 +39,21 @@ Double click on SIPM BENCH
   
 **do not resize any windows on X2GO**
 
+# Restart Autoprocess
+how to restart automatic process
+OPEN NEW TERMINAL
+```
+sudo service autoprocess stop
+ps aux | grep process.py
+```
+kill all process if any, then:  
+```
+sudo service autoprocess start
+```
+to check the status do:
+```
+sudo service autoprocess status
+```
 
 # Turn on cooling system
 
