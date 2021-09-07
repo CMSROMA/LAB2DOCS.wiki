@@ -42,7 +42,14 @@ sudo systemctl status autoprocess
 
 
 # Turn on CNC Motor
+
+1. Disconnect usb from CNC controller
+2. Connect 24 V
+3. Switch on cnc controller inside box
+4. Connect usb 
+
 **Check if there is a process already running, if not follow this instructions**   
+
 
 Make sure the CNC motor system is connected to the power.
 
