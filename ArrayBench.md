@@ -76,6 +76,12 @@ tail -f temperature_tmp.txt
 ```
 - Go on [ThingSpeak](https://thingspeak.com/channels/1301063)
 
+in case you could not see anything on [ThingSpeak](https://thingspeak.com/channels/1301063), even if the serial monitor is running
+```
+sudo systemctl stop tmon.service
+sudo systemctl start tmon.service
+``
+
 
 
 # Turn on TOFPET
