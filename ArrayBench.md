@@ -56,7 +56,7 @@ Make sure the CNC motor system is connected to the power.
 OPEN NEW TERMINAL
 ```
 cd /home/cmsdaq/Workspace/CNCMotor/
-python3 grblServer.py --usb /dev/ttyUSB0 -l /tmp/test.log --port=8820
+python3 grblServer.py --usb /dev/motor_0 -l /tmp/test.log --port=8820
 ```
 # Read Temperature sensors
 **Check if there is a process already running, if not follow this instructions**   
@@ -65,7 +65,7 @@ python3 grblServer.py --usb /dev/ttyUSB0 -l /tmp/test.log --port=8820
 OPEN NEW TERMINAL
 ```
 cd /home/cmsdaq/Workspace/TemperatureMonitor
-python2 serial_monitor.py -d /dev/ttyACM0 -l temperature_tmp.txt &
+python2 serial_monitor.py -d /dev/tempmon_0 -l temperature_tmp.txt &
 ```
 keep terminal open
 
