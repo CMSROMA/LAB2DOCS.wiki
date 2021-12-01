@@ -7,8 +7,6 @@
 
 # BEFORE TO START
 
-## DB managed centrally
-
 > Code repository: git clone https://github.com/CMSROMA/MTDDB.git
 
 > Only part registration has been developed: in particular for crystal matrices
