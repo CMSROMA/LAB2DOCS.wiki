@@ -5,7 +5,7 @@ This page containts informations on how to run different benches for the charact
 * [Array Bench](ArrayBench)
 
 Here the informations how to run different scripts to register on DB LYSO crystals for MTD
-* [MTD DB Instructions](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTION#
+* [MTD DB Instructions](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTION)
 
 
 
