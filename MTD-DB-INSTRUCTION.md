@@ -1,5 +1,5 @@
 # Table of Contents
-- [Setting Proxy](#user-content-how-to-set-proxy)
+- [Setting Proxy](#user-content-how-setup-proxy)
 - [How to register LYSO Arrays](#user-content-register-lyso-arrays)
 - [How to load data in DB](#user-content-load-data-in-db)
 - [How to get log files](#user-content-how-to-get-log-files)
