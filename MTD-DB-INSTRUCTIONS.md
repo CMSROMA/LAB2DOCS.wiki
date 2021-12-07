@@ -57,8 +57,7 @@ Set the proxy in the preferences:
 *  Register several matrices belonging to the same batch (we provide a .csv file)
 <pre><code> python3 registerMatrixBatch.py --file test.csv --batch TestBatch --output test.xml --user your-cern-username </code></pre>
 *  Register a number of matrices from the same producer and of the same type, with successive barcodes
-<pre><code> python3 registerMatrixBatch.py --barcode 6700 --n 10 --batch 'Batch with blanks' --output test-seq.xml --type 1 --
-producer 11 </code></pre>
+<pre><code> python3 registerMatrixBatch.py --barcode 6700 --n 10 --batch 'Batch with blanks' --output test-seq.xml --type 1 --producer 11 </code></pre>
 
 # LOAD DATA IN DB
 
@@ -74,11 +73,12 @@ producer 11 </code></pre>
 `ssh -L 50022:oms-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch`
 
 **Alternative, still using tunnel: manually copy XML file onto the db-loader machine**
-
-`scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml` (DBLOADER)
-
-`scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dev/dbloader/xml/<new-name>.xml` (OMS VM)
-
+```
+scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml (DBLOADER)
+```
+```
+scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dev/dbloader/xml/<new-name>.xml` (OMS VM)
+```
 The file is then automatically loaded into the DB
 
 # HOW TO GET LOG FILES
