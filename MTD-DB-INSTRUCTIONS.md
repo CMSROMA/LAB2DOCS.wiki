@@ -78,7 +78,7 @@ producer 11</code></pre>
 
 `scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml` (DBLOADER)
 
-`scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml pbarria@localhost:/home/dev/dbloader/xml/Array606_v1.xml` (OMS VM)
+`scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dev/dbloader/xml/Array606_v1.xml` (OMS VM)
 
 The file is then automatically loaded into the DB
 
@@ -88,7 +88,7 @@ The file is then automatically loaded into the DB
 
 `ssh -p 50022 <your-cern-username>@localhost ls /home/dbspool/logs/mtd/int2r` (DBLOADER)
 
-`ssh -p 50022 pbarria@localhost ls /home/dev/dbloader/logs` (OMS VM)
+`ssh -p 50022 <your-cern-username>@localhost ls /home/dev/dbloader/logs` (OMS VM)
 
 * We can retrieve them or just look at their content:
 
