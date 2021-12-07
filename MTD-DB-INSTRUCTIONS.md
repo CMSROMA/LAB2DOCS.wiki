@@ -77,7 +77,7 @@ Set the proxy in the preferences:
 scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml (DBLOADER)
 ```
 ```
-scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dev/dbloader/xml/<new-name>.xml` (OMS VM)
+scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dev/dbloader/xml/<new-name>.xml (OMS VM)
 ```
 The file is then automatically loaded into the DB
 
