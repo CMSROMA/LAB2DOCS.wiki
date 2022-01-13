@@ -65,6 +65,9 @@ Set the proxy in the preferences:
     Type 2 = 3,00 mm
     Type 3 = 2,40 mm 
 ```
+* **How to use registerMatrixBatch.py**
+
+`python3 registerMatrixBatch.py --help`
 
 # LOAD/WRITE DATA IN DB
 
