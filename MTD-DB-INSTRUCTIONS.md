@@ -7,22 +7,23 @@
 
 # BEFORE TO START
 
+> Python 3.7 required
+
 > Code repository: git clone https://github.com/CMSROMA/MTDDB.git
 
 > Only part registration has been developed: in particular for crystal matrices
 
-> DB content can be browsed using the DCA https://cmsdcadev.cern.ch/ 
-
 > If you are outside the CERN network you need to setup a proxy as described, e.g., here: 
 https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
+> DB content can be browsed using the DCA https://cmsdcadev.cern.ch/ 
+
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
 
+# HOW SETUP PROXY 
 
-
-# HOW SETUP PROXY
-
-1.`ssh -D 8080 lxtunnel.cern.ch -N -l <youruser>`
+> You need this to access DCA to read DB
+1. `ssh -D 8080 lxtunnel.cern.ch -N -l <youruser>`
 
 2. `macOS setting`
 
@@ -58,21 +59,46 @@ Set the proxy in the preferences:
 <pre><code> python3 registerMatrixBatch.py --file test.csv --batch TestBatch --output test.xml --user your-cern-username </code></pre>
 *  Register a number of matrices from the same producer and of the same type, with successive barcodes
 <pre><code> python3 registerMatrixBatch.py --barcode 6700 --n 10 --batch 'Batch with blanks' --output test-seq.xml --type 1 --producer 11 </code></pre>
+* **REMEMBER: this is the convention used to define crystal type**
+```
+    Type 1 = 3,75 mm
+    Type 2 = 3,00 mm
+    Type 3 = 2,40 mm 
+```
 
-# LOAD DATA IN DB
+# LOAD/WRITE DATA IN DB
 
 **Data are automatically uploaded at CERN adding the option **--write****
-* user must be authorised by Giovanni Organtini
-* if local username is different from CERN username you need to add the option **--user** followed by your CERN username
-* Before using **--write** open an ssh tunnel
+* User must be authorised by Giovanni Organtini
+* If local username is different from CERN username you need to add the option **--user** followed by your CERN username
+* Before using **--write** 
 
-`ssh -L 50022:dbloader-mtd.cern.ch:22 <CERN username>@lxplus.cern.ch`
+1. **Open an ssh tunnel to dbloader**
+
+**IMPORTANT: every tunnel has to be open from different terminal**
+
+`ssh -L 50022:dbloader-mtd.cern.ch:22 <CERN username>@lxplus.cern.ch` (DBLOADER)
 
 * DB loader often is down so Giovanni has a DB loader simulator on a VM
 
-`ssh -L 50022:oms-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch`
+`ssh -L 50022:oms-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch` (OMS VM)
 
-**Alternative, still using tunnel: manually copy XML file onto the db-loader machine**
+2. **Write in DB**
+
+<pre><code> python3 registerMatrixBatch.py --barcode 606 --batch TestBatch --producer 9 --type 2 --output Array606_v1.xml  --user <your CERN user> --write</code></pre>
+
+3. In case of success you will get this output message:
+```
+File uploaded...waiting for completion...done ed...waiting for completion...10    
+Password: 
+    SUCCESS    
+done
+```
+4. In case you are getting a "Permission Denied" error check if you can access dbloader
+
+`ssh -p 50022 <your-cern-username>@localhost`
+
+**Alternative, still using tunnel: manually copy XML file onto the db-loader machine (in case of failure during --write step)**
 ```
 scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml (DBLOADER)
 ```
