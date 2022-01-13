@@ -78,17 +78,17 @@ Set the proxy in the preferences:
 
 1. **Open an ssh tunnel to dbloader**
 
-**IMPORTANT: every tunnel has to be open from different terminal**
+**IMPORTANT: open each tunnel from different terminals**
 
 `ssh -L 50022:dbloader-mtd.cern.ch:22 <CERN username>@lxplus.cern.ch` (DBLOADER)
 
 * DB loader often is down so Giovanni has a DB loader simulator on a VM
 
-`ssh -L 50022:oms-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch` (OMS VM)
+`ssh -L 50022:oms-mtd.cern.ch:22 <CERN username>@lxplus.cern.ch` (OMS VM)
 
 2. **Write in DB**
 
-<pre><code> python3 registerMatrixBatch.py --barcode 606 --batch TestBatch --producer 9 --type 2 --output Array606_v1.xml  --user <your CERN user> --write</code></pre>
+<pre><code> python3 registerMatrixBatch.py --barcode 606 --batch TestBatch --producer 9 --type 2 --output Array606_v1.xml  --user <CERN username> --write</code></pre>
 
 3. In case of success you will get this output message:
 ```
@@ -99,14 +99,14 @@ done
 ```
 4. In case you are getting a "Permission Denied" error check if you can access dbloader
 
-`ssh -p 50022 <your-cern-username>@localhost`
+`ssh -p 50022 <CERN username>@localhost`
 
 **Alternative, still using tunnel: manually copy XML file onto the db-loader machine (in case of failure during --write step)**
 ```
-scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml (DBLOADER)
+scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <CERN username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml (DBLOADER)
 ```
 ```
-scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <your-cern-username>@localhost:/home/dev/dbloader/xml/<new-name>.xml (OMS VM)
+scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <CERN username>@localhost:/home/dev/dbloader/xml/<new-name>.xml (OMS VM)
 ```
 The file is then automatically loaded into the DB
 
@@ -114,12 +114,12 @@ The file is then automatically loaded into the DB
 
 * Logs of the operations can be found here:
 
-`ssh -p 50022 <your-cern-username>@localhost ls /home/dbspool/logs/mtd/int2r` (DBLOADER)
+`ssh -p 50022 <CERN username>@localhost ls /home/dbspool/logs/mtd/int2r` (DBLOADER)
 
-`ssh -p 50022 <your-cern-username>@localhost ls /home/dev/dbloader/logs` (OMS VM)
+`ssh -p 50022 <CERN username>@localhost ls /home/dev/dbloader/logs` (OMS VM)
 
 * We can retrieve them or just look at their content:
 
-`ssh -p 50022 <your-cern-username>@localhost cat /home/dbspool/logs/mtd/int2r/<new-name>.xml` (DBLOADER)
+`ssh -p 50022 <CERN username>@localhost cat /home/dbspool/logs/mtd/int2r/<new-name>.xml` (DBLOADER)
 
-`ssh -p 50022 <your-cern-username>@localhost cat /home/dev/dbloader/logs/mtd/<new-name>.xml` (OMS VM)
+`ssh -p 50022 <CERN username>@localhost cat /home/dev/dbloader/logs/mtd/<new-name>.xml` (OMS VM)
