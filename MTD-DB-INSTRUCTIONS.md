@@ -11,18 +11,21 @@
 
 > Code repository: git clone https://github.com/CMSROMA/MTDDB.git
 
-> Only part registration has been developed: in particular for crystal matrices
+> Parts and optical measurements registration has been developed both for single crystals and arrays
 
 > If you are outside the CERN network you need to setup a proxy as described, e.g., here: 
 https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
-> DB content can be browsed using the DCA https://cmsdcadev.cern.ch/ 
+> DB content can be browsed (you need a tunnel):
+  > > using DCA https://cmsdcadev.cern.ch/ 
+
+  > > using OMS https://vocms0184.cern.ch
 
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
 
-# HOW SETUP PROXY 
+# HOW SETUP PROXY TO READ DB
 
-> You need this to access DCA to read DB
+> You need this to access DCA/OMS to read DB
 1. `ssh -D 8080 lxtunnel.cern.ch -N -l <youruser>`
 
 2. `macOS setting`
