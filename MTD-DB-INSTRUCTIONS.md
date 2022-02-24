@@ -73,6 +73,7 @@ Exit request sent.
 Operation summary:
 PRE0000000017: Success
 ```
+**Depending on what and how the LYSO parts are registered, below one can find how to do:**
 
 ## 1. REGISTER ONE SINGLE ARRAY  
 (example: barcode 250 producer 1 type 3 batch TestBatch and comment "TEST")
