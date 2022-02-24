@@ -1,27 +1,155 @@
 # Table of Contents
+- [Preliminary Infos](#user-content-preliminary)
+- [Login on workstation](#user-content-login-on-workstation)
 - [Setting Proxy](#user-content-how-setup-proxy)
 - [How to register LYSO Arrays](#user-content-register-lyso-arrays)
 - [How to load data in DB](#user-content-load-data-in-db)
 - [How to get log files](#user-content-how-to-get-log-files)
 
 
-# BEFORE TO START
+# Preliminary information
 
-> Python 3.7 required
+> Python 3.7 required  
+* **hpz4 dedicated machine** (Mac PC in lab) with  miniconda installed and the environment “mtddb” created/maintened)
+```
++++++++++++++++++++++++++
+  hpz4 workstation INFO
++++++++++++++++++++++++++
 
-> Code repository: git clone https://github.com/CMSROMA/MTDDB.git
+* Conda environment installed
+* two directories:
+     - MTDDB: here we have a copy of Giovanni's libraries  Git repository 
+     - mtdbbin: here we have the executable files: at the moment contains the script to register the parts (single crystals and arrays)
+```
+
+> MTDDB code repository: git clone https://github.com/CMSROMA/MTDDB.git
 
 > Parts and optical measurements registration has been developed both for single crystals and arrays
 
 > If you are outside the CERN network you need to setup a proxy as described, e.g., here: 
 https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
-> DB content can be browsed (you need a tunnel):
-  > > using DCA https://cmsdcadev.cern.ch/ 
+> DB content can be browsed (tunnel is mandatory):
+  * using DCA https://cmsdcadev.cern.ch/  (it's slow, be patient)
 
-  > > using OMS https://vocms0184.cern.ch
+  * using OMS https://vocms0184.cern.ch/mtd/ (faster, best option to read from DB)
 
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
+
+# Login on the workstation
+
+* Connect to INFN VPN if working remotly
+* Login to workstation
+```
+ ssh -p3333 cmsdaq@pccmsdaq01.roma1.infn.it 
+ cmsdaq@pccmsdaq01.roma1.infn.it's password: 
+[cmsdaq@hpz4 ~]$ conda activate mtddb
+(mtddb) [cmsdaq@hpz4 ~]$  cd /home/cmsdaq/mtddbbin
+```
+* Exit from mtddb when finished 
+```
+(mtddb) [cmsdaq@hpz4 ~]$ conda deactivate
+[cmsdaq@hpz4 ~]$ 
+```
+# Register LYSO Parts (Arrays/Single Crystals)
+```
+* Using the switch -w (=write) (this is not included in the examples so you can test them in a safe mode without writing on DB) the XML file is automatically generated&transfered to dbloader to be loaded on DB
+* The script try to transfer the first file: if it fails is because the tunnel is not open so it opens it and try with another attempt
+* This is the reason why it could ask the pwd three times (the pwd is the one you are using at CERN):
+	1. to open the tunnel
+	2. to start the transfer session
+	3. to terminate the transfer session 
+* The switch -u sets the user who is doing the operation: the user has to be your same CERN username and it's needed:
+        1. to register the operation you are doing 
+        2. to open the tunnel   
+* At the end of the session an automatic check of all barcodes sent is done reading data from DB
+* In case of SUCCESS you will get this output message:
+```
+```
+File uploaded...waiting for completion...done ed...waiting for completion...  
+.....!    SUCCESS    
+done
+=== terminating session...
+Exit request sent.
+Operation summary:
+PRE0000000017: Success
+```
+
+## 1. REGISTER ONE SINGLE ARRAY  
+(example: barcode 250 producer 1 type 3 batch TestBatch and comment "TEST")
+```
+./registerMatrixBatch.py -x 250 -p 1 -t 3 -b TestBatch -u <your CERN User> -c "TEST" 
+ [switch -x, -p, -t, -b -c]
+```
+**Convention used to define crystal type**
+```
+    Type 1 = 3,75 mm
+    Type 2 = 3,00 mm
+    Type 3 = 2,40 mm 
+```
+```
+ ./registerMatrixBatch.py -h (help for all available switch) 
+```
+
+## 2. REGISTER 20 ARRAYS with consecutive barcodes 
+(example: starting from barcode 250)
+```
+./registerMatrixBatch.py -x 250 -p 1 -t 3 -b testbatch -u  <your CERN User>  -n 20 
+     [switch -x, -p, -t, -b, -n]
+```
+## 3. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch)  
+ **switch -s for Single Crystals (Bars)**
+```
+ ./registerMatrixBatch.py -f file.csv -b testbatch -u  <your CERN User> 
+     [switch -f, -b]
+     [switch -s if we want to insert Single Crystal Bars]
+```
+## 4. REGISTER ONE SINGLE CRYSTAL BAR
+**switch -s for Single Crystals (Bars)**
+```
+ ./registerMatrixBatch.py -x 250 -p 1 -t 3 -b testbatch -u  <your CERN User> -s
+     [switch -x, -p, -t, -b, -s]
+```
+ 
+## 5. REGISTER 20 SINGLE CRYSTAL BARS with consecutive barcodes 
+(example: starting from barcode 250)
+
+**switch -s for Single Crystals (Bars)**
+```
+./registerMatrixBatch.py -x 250 -p 1 -t 3 -b testbatch -u  <your CERN User>  -s -n 20 
+     [switch -x, -p, -t, -b, -s, -n]
+```
+
+# Read from OMS DB 
+To get arrays and single crystal bars information:
+
+1. ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
+2. Setup Proxy on Firefox
+3. Vistit OMS MTD section ([https://vocms0184.cern.ch/mtd](https://vocms0184.cern.ch/mtd)):
+
+   * [List of LYSO parts](https://vocms0184.cern.ch/mtd/test/no_controller)
+   * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
+
+# Using X2Go Client to read from DB (OMS)
+
+1. Download X2Go Client [X2Go](https://wiki.x2go.org)
+2. Setting
+   * **Session name: HPZ4**
+   * **Host: pccmsdaq01.roma1.infn.it**  
+   * **Login: cmsdaq**
+   * **SSH Port: 3333**
+   * **Session Type: XFCE**
+3. Open X2Go and select the session: 
+   * The session to resume is the number 52 (mtd)
+   * click on resume (to close X2Go session click on suspend **NEVER on terminate**)
+4. you will see the display of hpz4 machine and from here you can navigate using Firefox
+
+
+
+
+
+
+
 
 # HOW SETUP PROXY TO READ DB
 
@@ -52,77 +180,3 @@ Set the proxy in the preferences:
      - or install an extension for proxy management and set a new socks5 proxy with localhost as host and 8080 as port.       
        Alternatively you might consider possible extensions like "FoxyProxy Standard" 
 
-# REGISTER LYSO ARRAYS
-
-3 different ways to register LYSO arrays:
-
-*  Register a single matrix
-<pre><code> python3 registerMatrixBatch.py --barcode 606 --batch TestBatch --producer 9 --type 2 --output Array606_v1.xml </code></pre>
-*  Register several matrices belonging to the same batch (we provide a .csv file)
-<pre><code> python3 registerMatrixBatch.py --file test.csv --batch TestBatch --output test.xml --user your-cern-username </code></pre>
-*  Register a number of matrices from the same producer and of the same type, with successive barcodes
-<pre><code> python3 registerMatrixBatch.py --barcode 6700 --n 10 --batch 'Batch with blanks' --output test-seq.xml --type 1 --producer 11 </code></pre>
-* **REMEMBER: this is the convention used to define crystal type**
-```
-    Type 1 = 3,75 mm
-    Type 2 = 3,00 mm
-    Type 3 = 2,40 mm 
-```
-* **How to use registerMatrixBatch.py**
-
-`python3 registerMatrixBatch.py --help`
-
-# LOAD/WRITE DATA IN DB
-
-**Data are automatically uploaded at CERN adding the option **--write****
-* User must be authorised by Giovanni Organtini
-* If local username is different from CERN username you need to add the option **--user** followed by your CERN username
-* Before using **--write** 
-
-1. **Open an ssh tunnel to dbloader**
-
-**IMPORTANT: open each tunnel from different terminals**
-
-`ssh -L 50022:dbloader-mtd.cern.ch:22 <CERN username>@lxplus.cern.ch` (DBLOADER)
-
-* DB loader often is down so Giovanni has a DB loader simulator on a VM
-
-`ssh -L 50022:oms-mtd.cern.ch:22 <CERN username>@lxplus.cern.ch` (OMS VM)
-
-2. **Write in DB**
-
-<pre><code> python3 registerMatrixBatch.py --barcode 606 --batch TestBatch --producer 9 --type 2 --output Array606_v1.xml  --user <CERN username> --write</code></pre>
-
-3. In case of success you will get this output message:
-```
-File uploaded...waiting for completion...done ed...waiting for completion...10    
-Password: 
-    SUCCESS    
-done
-```
-4. In case you are getting a "Permission Denied" error check if you can access dbloader
-
-`ssh -p 50022 <CERN username>@localhost`
-
-**Alternative, still using tunnel: manually copy XML file onto the db-loader machine (in case of failure during --write step)**
-```
-scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <CERN username>@localhost:/home/dbspool/spool/mtd/int2r/<new-name>.xml (DBLOADER)
-```
-```
-scp -P 50022 -oNoHostAuthenticationForLocalhost=yes registerMatrixBatch.xml <CERN username>@localhost:/home/dev/dbloader/xml/<new-name>.xml (OMS VM)
-```
-The file is then automatically loaded into the DB
-
-# HOW TO GET LOG FILES
-
-* Logs of the operations can be found here:
-
-`ssh -p 50022 <CERN username>@localhost ls /home/dbspool/logs/mtd/int2r` (DBLOADER)
-
-`ssh -p 50022 <CERN username>@localhost ls /home/dev/dbloader/logs` (OMS VM)
-
-* We can retrieve them or just look at their content:
-
-`ssh -p 50022 <CERN username>@localhost cat /home/dbspool/logs/mtd/int2r/<new-name>.xml` (DBLOADER)
-
-`ssh -p 50022 <CERN username>@localhost cat /home/dev/dbloader/logs/mtd/<new-name>.xml` (OMS VM)
