@@ -122,9 +122,9 @@ PRE0000000017: Success
 # Read from OMS DB 
 To get arrays and single crystal bars information:
 
-1. ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
-2. Setup Proxy on Firefox
-3. Vistit OMS MTD section ([https://vocms0184.cern.ch/mtd](https://vocms0184.cern.ch/mtd)):
+1. `ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>`
+2. `Setup Proxy on Firefox`
+3. `Vistit OMS MTD section` ([https://vocms0184.cern.ch/mtd](https://vocms0184.cern.ch/mtd)):
 
    * [List of LYSO parts](https://vocms0184.cern.ch/mtd/test/no_controller)
    * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
@@ -146,7 +146,7 @@ To get arrays and single crystal bars information:
 # How Setup Proxy to read DB
 
 > You need this to access DCA/OMS to read DB
-1. `ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
+1. `ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>`
 
 2. `macOS setting`
 
