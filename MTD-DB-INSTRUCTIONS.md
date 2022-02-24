@@ -143,10 +143,10 @@ To get arrays and single crystal bars information:
    * click on resume (to close X2Go session click on suspend **NEVER on terminate**)
 4. you will see the display of hpz4 machine and from here you can navigate using Firefox
 
-# HOW SETUP PROXY TO READ DB
+# How Setup Proxy to read DB
 
 > You need this to access DCA/OMS to read DB
-1. `ssh -D 8080 lxtunnel.cern.ch -N -l <youruser>`
+1. `ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
 
 2. `macOS setting`
 
