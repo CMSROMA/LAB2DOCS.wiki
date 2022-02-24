@@ -1,10 +1,10 @@
 # Table of Contents
-- [Preliminary Infos](#user-content-preliminary)
-- [Login on workstation](#user-content-login-on-workstation)
+- [Preliminary Infos](#preliminary-information)
+- [Login on workstation](#login-on-workstation)
 - [How to register LYSO Parts](#user-content-register-lyso-parts)
 - [Read from OMS DB](#user-content-read-from-oms-db)
-- [X2Go Client to read OMS DB](#user-content-x2go-client)
-- [Setting Proxy](#user-content-how-setup-proxy)
+- [X2Go Client to read OMS DB](#user-content-using-x2go-client-to-read-from-db)
+- [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
 
 # Preliminary information
 
@@ -35,7 +35,7 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
 
-# Login on the workstation
+# Login on workstation
 
 * Connect to INFN VPN if working remotly
 * Login to workstation
@@ -50,7 +50,8 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 (mtddb) [cmsdaq@hpz4 ~]$ conda deactivate
 [cmsdaq@hpz4 ~]$ 
 ```
-# Register LYSO Parts (Arrays/Single Crystals)
+# Register LYSO Parts 
+**LYSO Parts: Arrays/Single Crystals**
 ```
 * Using the switch -w (=write) (this is not included in the examples so you can test them in a safe mode without writing on DB) the XML file is automatically generated&transfered to dbloader to be loaded on DB
 * The script try to transfer the first file: if it fails is because the tunnel is not open so it opens it and try with another attempt
@@ -130,7 +131,7 @@ To get arrays and single crystal bars information:
    * [List of LYSO parts](https://vocms0184.cern.ch/mtd/test/no_controller)
    * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
 
-# Using X2Go Client to read from DB (OMS)
+# Using X2Go Client to read from DB 
 
 1. Download X2Go Client [X2Go](https://wiki.x2go.org)
 2. Setting
