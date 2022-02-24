@@ -1,11 +1,10 @@
 # Table of Contents
 - [Preliminary Infos](#user-content-preliminary)
 - [Login on workstation](#user-content-login-on-workstation)
+- [How to register LYSO Parts](#user-content-register-lyso-parts)
+- [Read from OMS DB](#user-content-read-from-oms-db)
+- [X2Go Client to read OMS DB](#user-content-x2go-client)
 - [Setting Proxy](#user-content-how-setup-proxy)
-- [How to register LYSO Arrays](#user-content-register-lyso-arrays)
-- [How to load data in DB](#user-content-load-data-in-db)
-- [How to get log files](#user-content-how-to-get-log-files)
-
 
 # Preliminary information
 
@@ -143,13 +142,6 @@ To get arrays and single crystal bars information:
    * The session to resume is the number 52 (mtd)
    * click on resume (to close X2Go session click on suspend **NEVER on terminate**)
 4. you will see the display of hpz4 machine and from here you can navigate using Firefox
-
-
-
-
-
-
-
 
 # HOW SETUP PROXY TO READ DB
 
