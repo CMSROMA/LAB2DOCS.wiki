@@ -74,7 +74,7 @@ Exit request sent.
 Operation summary:
 PRE0000000017: Success
 ```
-**Depending on what and how the LYSO parts are registered, below one can find how to do:**
+**Depending on which LYSO parts to register and the way to insert them in the DB, below are listed few examples explaining how to do:**
 
 ## 1. REGISTER ONE SINGLE ARRAY  
 (example: barcode 250 producer 1 type 3 batch TestBatch and comment "TEST")
@@ -121,17 +121,30 @@ PRE0000000017: Success
      [switch -x, -p, -t, -b, -s, -n]
 ```
 
-# Read from OMS DB 
+# Read from OMS DB
+
 To get arrays and single crystal bars information:
 
-1. `ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>`
-2. `Setup Proxy on Firefox`
-3. `Vistit OMS MTD section` ([https://vocms0184.cern.ch/mtd](https://vocms0184.cern.ch/mtd)):
+1. `Open X2Go and select the session:` (already installed on workstation with proxy properly set)
+   * click on hpz4 small window on right side
+   * select session 52 (mtd)
+   * click on resume (to close X2Go session click on X on the top right corner but **NEVER click on terminate**)  
+   * you will see the display of hpz4 machine 
+2. `from a terminal  open a tunnel to CERN`
+
+```
+ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
+```
+3. `Open Firefox to navigate`
+4. `Go to OMS MTD section web page` ([https://vocms0184.cern.ch/mtd](https://vocms0184.cern.ch/mtd)):
 
    * [List of LYSO parts](https://vocms0184.cern.ch/mtd/test/no_controller)
    * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
 
-# Using X2Go Client to read from DB 
+# Additional useful information if you are not using the workstation
+ 
+### **Download X2Go Client and setting**
+This part is to install X2Go on your personal pc with proper setting
 
 1. Download X2Go Client [X2Go](https://wiki.x2go.org)
 2. Setting
@@ -145,7 +158,8 @@ To get arrays and single crystal bars information:
    * click on resume (to close X2Go session click on suspend **NEVER on terminate**)
 4. you will see the display of hpz4 machine and from here you can navigate using Firefox
 
-# How Setup Proxy to read DB
+### **How Setup Proxy to read DB**
+This part is to setup Proxy in your browser 
 
 > You need this to access DCA/OMS to read DB
 1. `ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>`
