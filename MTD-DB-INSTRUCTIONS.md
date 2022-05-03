@@ -8,7 +8,12 @@
 
 # Preliminary information
 
-> Python 3.7 required  
+> **Python 3.7 required**  
+
+> **Code repository**: git clone https://github.com/CMSROMA/MTDDB.git
+
+> **User must be authorised** (please contact giovanni.organtini@roma1.infn.it for that must declare you as belonging to the CERN e-group cms-mtd-db in https://e-groups.cern.ch/e-groups/)
+
 * **hpz4 dedicated machine** (Mac PC in lab) with  miniconda installed and the environment “mtddb” created/maintened)
 ```
 +++++++++++++++++++++++++
