@@ -84,9 +84,10 @@ PRE0000000017: Success
 ## 1. REGISTER ONE SINGLE ARRAY  
 (example: barcode 250 producer 1 type 3 batch TestBatch and comment "TEST")
 ```
-./registerMatrixBatch.py -x 250 -p 1 -t 3 -b TestBatch -u <your CERN User> -c "TEST" 
+./registerMatrixBatch.py -x 250 -p 1 -t 3 -b "TestBatch"  -c "TEST" -o output_file.xml -u <your CERN User>
  [switch -x, -p, -t, -b -c]
 ```
+
 **Convention used to define crystal type**
 ```
     Type 1 = 3,75 mm
@@ -100,20 +101,20 @@ PRE0000000017: Success
 ## 2. REGISTER 20 ARRAYS with consecutive barcodes 
 (example: starting from barcode 250)
 ```
-./registerMatrixBatch.py -x 250 -p 1 -t 3 -b testbatch -u  <your CERN User>  -n 20 
+./registerMatrixBatch.py -x 250 -p 1 -t 3 -b "TestBatch" -n 20 -u <your CERN User>   
      [switch -x, -p, -t, -b, -n]
 ```
 ## 3. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch)  
  **switch -s for Single Crystals (Bars)**
 ```
- ./registerMatrixBatch.py -f file.csv -b testbatch -u  <your CERN User> 
+ ./registerMatrixBatch.py -f file.csv -b "TestBatch" -u  <your CERN User> 
      [switch -f, -b]
      [switch -s if we want to insert Single Crystal Bars]
 ```
 ## 4. REGISTER ONE SINGLE CRYSTAL BAR
 **switch -s for Single Crystals (Bars)**
 ```
- ./registerMatrixBatch.py -x 250 -p 1 -t 3 -b testbatch -u  <your CERN User> -s
+ ./registerMatrixBatch.py -x 250 -p 1 -t 3 -b "TestBatch" -s  -u  <your CERN User> 
      [switch -x, -p, -t, -b, -s]
 ```
  
@@ -122,7 +123,7 @@ PRE0000000017: Success
 
 **switch -s for Single Crystals (Bars)**
 ```
-./registerMatrixBatch.py -x 250 -p 1 -t 3 -b testbatch -u  <your CERN User>  -s -n 20 
+./registerMatrixBatch.py -x 250 -p 1 -t 3 -b "TestBatch" -s -n 20  -u  <your CERN User>  
      [switch -x, -p, -t, -b, -s, -n]
 ```
 
