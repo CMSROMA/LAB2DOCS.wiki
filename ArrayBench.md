@@ -121,14 +121,6 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
   * Select the Array code  (to skip a position insert -1)  
   * For normal measurement make sure the Longitudinal scan box is not checked 
   
- 
-# Calibration runs
-
-If you want to take data for calibration:
-- Edit file ``` /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/analysis/analyze_run_array_with_barRef.py``` 
-- set "default=0" for option applyCalib L413
-
-
 # Data Alignement
 
 Edit config_main_array_0,1,2,3.txt and run_DAQ_multiarrays_align.py as needed  
@@ -207,6 +199,12 @@ NOTES:
    * substitute localhost with the PC ip 
 
 **After the processing is completed, always check the run and tag it as Validated or Failed**
+
+# Calibration runs
+
+If you want to take data for calibration:
+- Edit file ``` /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/analysis/analyze_run_array_with_barRef.py``` 
+- set "default=0" for option applyCalib L413
 
 # Update the elog
 
