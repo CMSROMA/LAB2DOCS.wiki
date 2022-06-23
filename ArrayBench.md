@@ -6,6 +6,7 @@
 - [Data Alignement](#user-content-alignement)
 - [Process data](#user-content-process-data)
 - [Data analysis](#user-content-data-analysis)
+- [Calibration runs](#user-content-calibration-runs)
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
 
@@ -121,7 +122,11 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
   * For normal measurement make sure the Longitudinal scan box is not checked 
   
  
+# Calibration runs
 
+If you want to take data for calibration:
+- Edit file /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/analysis/analyze_run_array_with_barRef.py
+- set "default=0" at L413 parser.add_option("-c", "--applyCalib", dest="applyCalib", default=0,
 
 
 # Data Alignement
