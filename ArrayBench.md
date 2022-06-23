@@ -2,11 +2,11 @@
 - [How to restart autoprocess](#user-content-restart-autoprocess)
 - [Turn on xyz tables](#user-content-turn-on-cnc-motor)
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
+- [Calibration runs](#user-content-calibration-runs)
 - [Data acquisition](#user-content-data-acquisition)
 - [Data Alignement](#user-content-alignement)
 - [Process data](#user-content-process-data)
 - [Data analysis](#user-content-data-analysis)
-- [Calibration runs](#user-content-calibration-runs)
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
 
@@ -73,7 +73,7 @@ keep terminal open
 If you want to see the temperature:  
 - on a new terminal (deprecated)
 ```
-tail -f temperature_tmp.txt
+ctail -f temperature_tmp.txt
 ```
 - Go on [ThingSpeak](https://thingspeak.com/channels/1301063)
 
@@ -120,6 +120,13 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
 - Once opened the GUI:    
   * Select the Array code  (to skip a position insert -1)  
   * For normal measurement make sure the Longitudinal scan box is not checked 
+
+# Calibration runs
+
+If you want to take data for calibration, BEFORE data-taking:
+- Edit file ``` /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/analysis/analyze_run_array_with_barRef.py``` 
+- set "default=0" for option applyCalib L413
+
   
 # Data Alignement
 
@@ -199,12 +206,6 @@ NOTES:
    * substitute localhost with the PC ip 
 
 **After the processing is completed, always check the run and tag it as Validated or Failed**
-
-# Calibration runs
-
-If you want to take data for calibration:
-- Edit file ``` /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/analysis/analyze_run_array_with_barRef.py``` 
-- set "default=0" for option applyCalib L413
 
 # Update the elog
 
