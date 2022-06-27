@@ -216,8 +216,8 @@ DATA-TAKING:
 * Start with the ref. arrays in their default configuration and take 4 runs, shifting the arrays by one slot each time. 
 
 > Example: if the default configuraiton is:
->  * IARR0=405, IARR1=406, IARR2=407, IARR3=408
-> tHe configuration for the second run will be:
+>  * IARR0=405, IARR1=406, IARR2=407, IARR3=408 <br>
+> then, the configuration for the second run will be:
 >  * IARR0=408, IARR1=405, IARR2=406, IARR3=407
 > And so on. 
 
