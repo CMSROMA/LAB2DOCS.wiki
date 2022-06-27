@@ -215,11 +215,11 @@ BEFORE DATA-TAKING:
 DATA-TAKING:
 * Start with the ref. arrays in their default configuration and take 4 runs, shifting the arrays by one slot each time. 
 
->> Example: if the default configuraiton is:
->>  * IARR0=405, IARR1=406, IARR2=407, IARR3=408 <br>
->> then, the configuration for the second run will be:
->>  * IARR0=408, IARR1=405, IARR2=406, IARR3=407<br>
->> And so on. 
+> Example: if the default configuraiton is:
+>  * IARR0=405, IARR1=406, IARR2=407, IARR3=408
+> then, the configuration for the second run will be:
+>   * IARR0=408, IARR1=405, IARR2=406, IARR3=407
+> And so on. 
 
 * Repeat the process with the arrays in the reversed position. The standard position has the bar code of the array facing the rear of the fridge, in the reversed position the bar code faces the fridge door and it is still visible (side up).
 
