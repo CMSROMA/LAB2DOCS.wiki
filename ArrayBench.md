@@ -125,27 +125,28 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
 
 Calibration runs have to be made when changing reference arrays
 
-BEFORE data-taking:
+BEFORE DATA-TAKING:
 - Edit file ``` /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/analysis/analyze_run_array_with_barRef.py``` 
 - Edit line L413 setting "default=0" for option applyCalib
-```
-parser.add_option("-c", "--applyCalib", dest="applyCalib", default=1,
+  ```
+  parser.add_option("-c", "--applyCalib", dest="applyCalib", default=1,
                   help="apply calibrations")
-```
+  ```
 
-Start with the ref. arrays in their default configuration and take 4 runs, shifting the arrays by one slot each time. 
-Example: if the default configuraiton is:
+DATA-TAKING:
+* Start with the ref. arrays in their default configuration and take 4 runs, shifting the arrays by one slot each time. 
+* Example: if the default configuraiton is:
 
-* IARR0=405, IARR1=406, IARR2=407, IARR3=408
+* * IARR0=405, IARR1=406, IARR2=407, IARR3=408
 
-the configuration for the second run will be:
+* the configuration for the second run will be:
 
-* IARR0=408, IARR1=405, IARR2=406, IARR3=407
+* * IARR0=408, IARR1=405, IARR2=406, IARR3=407
 
-And so on. 
-Repeat the process with the arrays in the reversed position. The standard position has the bar code of the array facing the rear of the fridge, in the reversed position the bar code faces the fridge door and it is still visible (side up).
+* * And so on. 
+* Repeat the process with the arrays in the reversed position. The standard position has the bar code of the array facing the rear of the fridge, in the reversed position the bar code faces the fridge door and it is still visible (side up).
 
-AFTER data-taking:
+AFTER DATA-TAKING:
  * Edit ```/home/cmsd aq/Workspace/TOFPET/Timing-TOFPET2/analysis/makeCalib.py```
  * Insert runs specifying run number, ref. and Reverse True/False position
  * launch ```/home/cmsd aq/Workspace/TOFPET/Timing-TOFPET2/analysis/runCalib.py```
