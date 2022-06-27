@@ -2,11 +2,11 @@
 - [How to restart autoprocess](#user-content-restart-autoprocess)
 - [Turn on xyz tables](#user-content-turn-on-cnc-motor)
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
-- [Calibration runs](#user-content-calibration-runs)
 - [Data acquisition](#user-content-data-acquisition)
 - [Data Alignement](#user-content-alignement)
 - [Process data](#user-content-process-data)
 - [Data analysis](#user-content-data-analysis)
+- [Calibration runs](#user-content-calibration-runs)
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
 
@@ -214,11 +214,17 @@ BEFORE DATA-TAKING:
 
 DATA-TAKING:
 * Start with the ref. arrays in their default configuration and take 4 runs, shifting the arrays by one slot each time. 
+
 > Example: if the default configuraiton is:
+>
 > IARR0=405, IARR1=406, IARR2=407, IARR3=408
+>
 > tHe configuration for the second run will be:
+>
 > IARR0=408, IARR1=405, IARR2=406, IARR3=407
+>
 > And so on. 
+
 * Repeat the process with the arrays in the reversed position. The standard position has the bar code of the array facing the rear of the fridge, in the reversed position the bar code faces the fridge door and it is still visible (side up).
 
 AFTER DATA-TAKING:
