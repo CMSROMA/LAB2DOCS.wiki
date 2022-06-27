@@ -120,32 +120,6 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
 - Once opened the GUI:    
   * Select the Array code  (to skip a position insert -1)  
   * For normal measurement make sure the Longitudinal scan box is not checked 
-
-# Calibration runs
-
-Calibration runs have to be made when changing reference arrays
-
-BEFORE DATA-TAKING:
-- Edit file ``` /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/analysis/analyze_run_array_with_barRef.py``` 
-- Edit line L413 setting "default=0" for option applyCalib
-  ```
-  parser.add_option("-c", "--applyCalib", dest="applyCalib", default=1,
-                  help="apply calibrations")
-  ```
-
-DATA-TAKING:
-* Start with the ref. arrays in their default configuration and take 4 runs, shifting the arrays by one slot each time. 
-* Example: if the default configuraiton is:
-     IARR0=405, IARR1=406, IARR2=407, IARR3=408
-  the configuration for the second run will be:
-     IARR0=408, IARR1=405, IARR2=406, IARR3=407
-  And so on. 
-* Repeat the process with the arrays in the reversed position. The standard position has the bar code of the array facing the rear of the fridge, in the reversed position the bar code faces the fridge door and it is still visible (side up).
-
-AFTER DATA-TAKING:
- * Edit ```/home/cmsd aq/Workspace/TOFPET/Timing-TOFPET2/analysis/makeCalib.py```
- * Insert runs specifying run number, ref. and Reverse True/False position
- * launch ```/home/cmsd aq/Workspace/TOFPET/Timing-TOFPET2/analysis/runCalib.py```
   
 # Data Alignement
 
@@ -225,6 +199,32 @@ NOTES:
    * substitute localhost with the PC ip 
 
 **After the processing is completed, always check the run and tag it as Validated or Failed**
+
+# Calibration runs
+
+Calibration runs have to be made when changing reference arrays
+
+BEFORE DATA-TAKING:
+- Edit file ``` /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/analysis/analyze_run_array_with_barRef.py``` 
+- Edit line L413 setting "default=0" for option applyCalib
+  ```
+  parser.add_option("-c", "--applyCalib", dest="applyCalib", default=1,
+                  help="apply calibrations")
+  ```
+
+DATA-TAKING:
+* Start with the ref. arrays in their default configuration and take 4 runs, shifting the arrays by one slot each time. 
+> Example: if the default configuraiton is:
+> IARR0=405, IARR1=406, IARR2=407, IARR3=408
+> tHe configuration for the second run will be:
+> IARR0=408, IARR1=405, IARR2=406, IARR3=407
+> And so on. 
+* Repeat the process with the arrays in the reversed position. The standard position has the bar code of the array facing the rear of the fridge, in the reversed position the bar code faces the fridge door and it is still visible (side up).
+
+AFTER DATA-TAKING:
+ * Edit ```/home/cmsd aq/Workspace/TOFPET/Timing-TOFPET2/analysis/makeCalib.py```
+ * Insert runs specifying run number, ref. and Reverse True/False position
+ * launch ```/home/cmsd aq/Workspace/TOFPET/Timing-TOFPET2/analysis/runCalib.py```
 
 # Update the elog
 
