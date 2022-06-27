@@ -128,8 +128,10 @@ Calibration runs have to be made when changing reference arrays
 BEFORE data-taking:
 - Edit file ``` /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/analysis/analyze_run_array_with_barRef.py``` 
 - Edit line L413 setting "default=0" for option applyCalib
-  ```parser.add_option("-c", "--applyCalib", dest="applyCalib", default=1,
-                  help="apply calibrations")```
+```
+parser.add_option("-c", "--applyCalib", dest="applyCalib", default=1,
+                  help="apply calibrations")
+```
 
 
 
