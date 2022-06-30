@@ -230,7 +230,11 @@ DATA-TAKING:
 AFTER DATA-TAKING:
  * Edit ```/home/cmsd aq/Workspace/TOFPET/Timing-TOFPET2/analysis/makeCalib.py```
  * Insert runs specifying run number, ref. and Reverse True/False position
- * launch ```/home/cmsd aq/Workspace/TOFPET/Timing-TOFPET2/analysis/runCalib.py```
+ * launch calibration:
+```
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
+source analysis/runCalib.sh
+```
 
 # Update the elog
 
