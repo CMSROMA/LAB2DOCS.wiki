@@ -95,11 +95,11 @@ Always rotate the holder such as the crystal lies in this position on the PMT ph
 
 **IMPORTANT LED SHOULD BE TURNED ON/OFF MANUALLY FROM DCS GUI (ALSO FOR LEDSCAN)**
 
-Typical configuration:  
+**Typical configuration:**  
 LEDSCAN: Nevt 100000 Spill 20000 Interspill 2s LEDSCAN checked  
 SOURCE:  Nevt 50000  Spill 10000 Interspill 0   LEDSCAN not checked  
 
-Typical Workflow:
+**Typical Workflow:**
 1. at the begin of each day of datataking, take a LEDSCAN run
 2. when processing ends **VALIDATE LEDSCAN RUN**
 3. take SOURCE runs for the day
