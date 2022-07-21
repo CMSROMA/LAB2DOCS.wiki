@@ -99,6 +99,11 @@ Typical configuration:
 LEDSCAN: Nevt 100000 Spill 20000 Interspill 2s LEDSCAN checked  
 SOURCE:  Nevt 50000  Spill 10000 Interspill 0   LEDSCAN not checked  
 
+Typical Workflow:
+1. at the begin of each day of datataking, take a LEDSCAN run
+2. when processing ends **VALIDATE LEDSCAN RUN**
+3. take SOURCE runs for the day
+
 Please respect the convention for the name:    
 LED: eg LED-20191113-SCAN-4, LED-YYYYDDMM-SCAN-NRUN  
 SOURCE: eg BAR000040-WS3-NW-NC-P2-SL-H2-20191113-1, remember H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1)  
