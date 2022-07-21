@@ -100,9 +100,9 @@ LEDSCAN: Nevt 100000 Spill 20000 Interspill 2s LEDSCAN checked
 SOURCE:  Nevt 50000  Spill 10000 Interspill 0   LEDSCAN not checked  
 
 **Typical Workflow:**
-1. at the begin of each day of datataking, take a LEDSCAN run
-2. when processing ends **VALIDATE LEDSCAN RUN**
-3. take SOURCE runs for the day
+1. take a LEDSCAN run at the beginning of each day of datataking
+2. **VALIDATE LEDSCAN RUN** when it is processed
+3. take SOURCE runs for the day (if LEDSCAN is not validated the analysis of source runs won't start)
 
 Please respect the convention for the name:    
 LED: eg LED-20191113-SCAN-4, LED-YYYYDDMM-SCAN-NRUN  
