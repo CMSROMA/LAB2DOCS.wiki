@@ -2,7 +2,7 @@
 - [Check List](#user-content-Check-List)
 - [Connect via X2GO](#user-content-Connect-via-X2GO)
 - [How to (re)start autoprocess](#user-content-restart-autoprocess)
-- [Slow Control CDS GUI](#user-content-Slow-control-DCS-GUI]
+- [Slow Control CDS GUI](#user-content-Slow-control-DCS-GUI-(-Cooling-+-Temperature-monitor-))
 
 # Connect via X2GO
 
@@ -49,7 +49,7 @@ sudo systemctl status autoprocess
 * is the source in the box? 
 5. After the processing finished, **always validate the run on airtable if the run is good**
 
-# Slow Control DCS GUI (Cooling + Temperature monitor)   
+# Slow Control DCS GUI (Cooling + Temperature monitor)
 
 **IMPORTANT: DO THE FOLLOWING STEPS ONLY IF THERE IS NO OPEN FIREFOX WITH A GUI ALREADY RUNNING. 2 GUIS CONFLICT!!**  
 Open firefox on PMT bench udoo (10.0.0.44)
