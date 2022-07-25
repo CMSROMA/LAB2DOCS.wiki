@@ -74,7 +74,7 @@ The chiller temperature is set at 18.5 degrees. Pump flow config is set at 3  **
 
 The status of the chiller is reported in the GUI. Normally the cooling should be COOLING OK and green  
 
-**Turn OFF chiller:** simply press the COOLING button on the DCS GUI, which should become yellow (COOLING OFF), after few second. 
+**Turn OFF chiller:** simply press the COOLING button on the DCS GUI, which should become yellow (COOLING OFF), after few second.  
 **Turn ON chiller:** to turn back ON simply press the button again, which after few seconds should become green (COOLING ON)
   
 Every 2 weeks please check the level of the water (please use only demineralised water to refill, which should be close to the chiller)  
