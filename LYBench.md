@@ -1,10 +1,24 @@
-
 # Table of Contents
 - [Check List](#user-content-Check-List)
-- [How to restart autoprocess](#user-content-restart-autoprocess)
-- [Instructions](#user-content-Instructions)
+- [Connect via X2GO](#user-content-Connect-via-X2GO)
+- [How to (re)start autoprocess](#user-content-restart-autoprocess)
+- [Slow Control CDS GUI](#user-content-Slow-control-DCS-GUI]
 
-# Restart Autoprocess
+# Connect via X2GO
+
+Open X2GO Client on one of the two PC at the desk
+
+Make sure that session type is set to XFCE
+
+Double click on PMT_real 
+
+User: cmsdaq
+Password: <lab password>
+
+you are now connected to the udoo: 10.0.0.44
+
+# How to (re)start Autoprocess
+**To be done if automatic data processing does not start**
 how to restart automatic process  
 OPEN NEW TERMINAL
 ```
@@ -35,11 +49,11 @@ sudo systemctl status autoprocess
 * is the source in the box? 
 5. After the processing finished, **always validate the run on airtable if the run is good**
 
-# Instructions
-### Slow Control DCS GUI (Cooling + Temperature monitor)   
-Open firefox  
+# Slow Control DCS GUI (Cooling + Temperature monitor)   
+
+**IMPORTANT: DO THE FOLLOWING STEPS ONLY IF THERE IS NO OPEN FIREFOX WITH A GUI ALREADY RUNNING. 2 GUIS CONFLICT!!**  
+Open firefox on PMT bench udoo (10.0.0.44)
 Go to page localhost:8888  
-**IMPORTANT DO THIS ONLY IF THERE IS NO OPEN FIREFOX WITH A GUI ALREADY RUNNING. 2 GUIS CONFLICT!!**  
 **DO NOT UNPLUG/PLUG ARDUINOS OR OTHER USB CABLES UNLESS YOU KNOW WHAT YOU'RE DOING, OTHERWISE PORT NAMES WILL BE 
 CHANGED!**  
 Currently:  
@@ -48,12 +62,12 @@ Currently:
 /dev/ttyUSB0 Lauda Chiller  
 /dev/usbtmc0 LED Pulser  
 
-To check temperature graph:  
+Check temperature graph:  
 https://thingspeak.com/channels/781520  
 
 Remember: Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
   
-###  Chiler   
+##  Chiller   
 Chiller lies below the box (on the right side from the door).  
 The chiller temperature is set at 18.5 degrees. Pump flow config is set at 3  
   
@@ -65,7 +79,7 @@ The chiller should be kept ON unless there will be no measurements for more than
 
 **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING**  
   
-### LED 
+## LED 
 Push the yellow LED OFF button on the DCS GUI. The button will become RED and LED ON. Push again to switch OFF  
 Parameters: 20 KHz, High Value: 4.22V, Low Value, 0V, Length: 60ns  
 **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
