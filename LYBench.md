@@ -107,6 +107,7 @@ For the moment the HV is not controlled by the DCS GUI (the yellow 'HV OFF' butt
 **Turn HV ON:** use the switch on the NIM power supply (put right switch on the central position of HV ON)
 
 # LED run
+**BEFORE OPENING THE BOX, ALWAYS TURN OFF HV**
 A LED run should be done both at the begin and at the end of each day of datataking.
 Check temperature graph:  https://thingspeak.com/channels/781520  
 Remember: Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
@@ -129,7 +130,7 @@ Tag LED_DAILY
 
 Press Start and wait until the end of the run.  
 Check the LED run/processing status at [Airtable - LY Bench](https://airtable.com/appQ2YoOIQFBKKIpG/tbl1WoI6LYZ9W5Bp7/viwIXAkAWocyscMSi?blocks=hide).  
-When summary is complete **VALIDATE THE RUN** (**REQUIRED** in order to start the automatic process for following runs)
+When summary is complete **VALIDATE THE RUN** (**REQUIRED** in order to start the automatic process for following runs)  
 Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
 
 # Insertion of crystal inside the box
@@ -143,10 +144,36 @@ The holder must be placed on the PMT support such that the crystal is in the Nor
 **Always rotate the holder such as the crystal lies in this position on the PMT photocathode**
 
 # REF Run
-
-Put the ref bar (BAR #30, usually stored in a plastic bag inside the box) in the crystal holder following previous instructions.  
+**BEFORE OPENING THE BOX, ALWAYS TURN OFF HV**
+Put the REFBAR in the NE corner of the crystal holder following previous [instructions](#user-content-insertion-of-crystal-inside-the-box).  
+REFBAR is the BAR #30, usually stored in a plastic bag inside the box.
+Place the Na22 source in the slot inside the box. 
 
 It it Better to "Exit" if changing RUN configuration (eg from LED to SOURCE or viceversa) and restart DRS4DAQ  
+
+Typical DAQ configuration:  
+Conf SOURCE  
+Nevt 50000  
+Spill 10000  
+Interspill 0  
+LEDSCAN **not** checked 
+Crystal: REF
+MeasCond: WS3-NW-NC-P2-SL-H* (H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1))
+Tag: PREIRR_0 (o POSTIRR_0) 
+
+Check the run/processing status at [Airtable - LY Bench](https://airtable.com/appQ2YoOIQFBKKIpG/tbl1WoI6LYZ9W5Bp7/viwIXAkAWocyscMSi?blocks=hide).  
+Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
+
+Please respect the convention for the name:    
+LED: eg LED-20191113-SCAN-4, LED-YYYYDDMM-SCAN-NRUN  
+SOURCE: eg BAR000040-WS3-NW-NC-P2-SL-H2-20191113-1, remember H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1)  
+
+# LY MEAS Run
+**BEFORE OPENING THE BOX, ALWAYS TURN OFF HV**
+BEFORE doing the first LY measurement run of the day, do LED and REF runs.
+Put the bar you in the NE corner of the crystal holder following previous [instructions](#user-content-insertion-of-crystal-inside-the-box).  
+Place the Na22 source in the slot inside the box. 
+
 ```
 ./startDRS4DAQ.sh
 ```
@@ -156,13 +183,13 @@ Conf SOURCE
 Nevt 50000  
 Spill 10000  
 Interspill 0  
-LEDSCAN not checked  
-Tag REF_DAILY
+LEDSCAN **not** checked  
+Crystal BAR0**** (your BAR ID)
+MeasCond WS3-NW-NC-P2-SL-H* (H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1))  
+Tag PREIRR_0 (POSTIRR_0 for irradiated bars)
 
-Please respect the convention for the name:    
-LED: eg LED-20191113-SCAN-4, LED-YYYYDDMM-SCAN-NRUN  
-SOURCE: eg BAR000040-WS3-NW-NC-P2-SL-H2-20191113-1, remember H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1)  
-
+Check the run/processing status at [Airtable - LY Bench](https://airtable.com/appQ2YoOIQFBKKIpG/tbl1WoI6LYZ9W5Bp7/viwIXAkAWocyscMSi?blocks=hide).  
+Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
 
 -Insert the correct TAG for the run:
    * REF_DAILY for the reference run
