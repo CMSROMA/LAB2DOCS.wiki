@@ -7,6 +7,8 @@
 - [LED control](#user-content-led-control)
 - [HV control](#user-content-hv-control)
 - [LED run](#user-content-led-run)
+- [REF run](#user-content-ref-run)
+- [PREIRR run](#user-content-preirr-run)
 
 # Connect via X2GO
 
@@ -104,6 +106,7 @@ Check temperature graph:  https://thingspeak.com/channels/781520
 Remember: Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
 
 TURN ON LED on DCS GUI (if not already on)
+**IMPORTANT LED SHOULD BE TURNED ON/OFF MANUALLY FROM DCS GUI (ALSO FOR LEDSCAN)**
 
 Open DRS2DAQ GUI on the udoo:
 ```
@@ -111,28 +114,37 @@ Open DRS2DAQ GUI on the udoo:
 ```
 
 Typical configuration:  
+Conf LED
 Nevt 100000
 Spill 20000
 Interspill 2s
 LEDSCAN checked  
 
-Press _S_tart
+Press Start and wait until the end of the run.  
+Check the LED run/processing status at [Airtable - LY Bench](https://airtable.com/appQ2YoOIQFBKKIpG/tbl1WoI6LYZ9W5Bp7/viwIXAkAWocyscMSi?blocks=hide).  
+When summary is complete **VALIDATE THE RUN** (**REQUIRED** in order to start the automatic process for following runs)
 
-### Crystal holder
-The holder is a white plastic object with 4 holes for different sizes of the crystal (going from small (2.4mm thickness to 3.75mm)
-The 4th size is never used.
+# Insertion of crystal inside the box
+The crystal to be measured must be placed in the crystal holder.
 
-The holder is squared and can be placed in any orientation on the PMT support. By convention we place the crystal in the North East (NE) corner when 
-is seen from above the PMT (and clearly from the door box).
+The holder is a white plastic object with 4 slots for different crystal sizes (going from small (2.4mm thickness to 3.75mm).
+The 4th slot is never used.
 
-Always rotate the holder such as the crystal lies in this position on the PMT photocathode
+The holder must be placed on the PMT support such that the crystal is in the North East (NE) corner when seen from above the PMT (and clearly from the door box).
 
-### DRS4DAQ
+**Always rotate the holder such as the crystal lies in this position on the PMT photocathode**
 
-**IMPORTANT LED SHOULD BE TURNED ON/OFF MANUALLY FROM DCS GUI (ALSO FOR LEDSCAN)**
+# REF Run
 
-**Typical configuration:**  
-SOURCE:  Nevt 50000  Spill 10000 Interspill 0   LEDSCAN not checked  
+Put the ref bar (BAR #30, usually stored in a plastic bag inside the box) in the crystal holder following previous instructions.  
+
+Close (Ctrl+C) and Open again the DRS2DAQ GUI when going from LED run to REF run:
+```
+./startDRS4DAQ.sh
+```
+Typical configuration:  
+Conf: SOURCE
+Nevt 50000  Spill 10000 Interspill 0   LEDSCAN not checked  
 
 **Typical Workflow:**
 1. take a LEDSCAN run at the beginning of each day of datataking
