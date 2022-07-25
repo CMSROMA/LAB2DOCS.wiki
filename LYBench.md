@@ -8,8 +8,25 @@
 - [HV control](#user-content-hv-control)
 - [LED run](#user-content-led-run)
 - [REF run](#user-content-ref-run)
-- [PREIRR run](#user-content-preirr-run)
+- [LY measurement run](#user-content-ly-measurement-run)
 - [Open airtable link from outside pccmsdaq01](#user-content-open-airtable-link-from-outside-pccmsdaq01)
+
+# Check List
+1. **BEFORE opening the box**, check if the HV is OFF, otherwise turn it OFF
+2. Always put an eye on the chiller conditions in the GUI (localhost:8888). COOLING OK and green
+3. if a LED run:  
+* is the PULSER ON (LED ON red button in the GUI)?  
+* is the HV ON and set at the nominal value?  
+* is the LEDSCAN checked if starting a LEDSCAN run?  
+4. if a SOURCE run:  
+* is the LED PULSER OFF (LED OFF yellow button in the GUI)?  
+* is the HV ON and set at the nominal value? 
+* is the holder put in the correct position (ie NE corner when looking from the door and above the PMT)  
+* am I using the correct hole in the holder for the size of the crystal? 
+* is the source in the box? 
+5. After the processing finished, **always validate the run on airtable if the run is good**
+
+
 # Connect via X2GO
 
 Open X2GO Client on one of the two PC at the desk
@@ -25,7 +42,7 @@ you are now connected to the udoo: 10.0.0.44
 
 To connect to udoo via ssh simply do:
 ```
-ssh -p2222 -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it
+ssh -p2222 cmsdaq@pccmsdaq01.roma1.infn.it
 ```
 N.B.: you have to be connected on INFN VPN if you want to connect from your PC
 
@@ -45,21 +62,6 @@ to check the status do:
 ```
 sudo systemctl status autoprocess 
 ```
-
-# Check List
-1. **BEFORE opening the box**, check if the HV is OFF, otherwise turn it OFF
-2. Always put an eye on the chiller conditions in the GUI (localhost:8888). COOLING OK and green
-3. if a LED run:  
-* is the PULSER ON (LED ON red button in the GUI)?  
-* is the HV ON and set at the nominal value?  
-* is the LEDSCAN checked if starting a LEDSCAN run?  
-4. if a SOURCE run:  
-* is the LED PULSER OFF (LED OFF yellow button in the GUI)?  
-* is the HV ON and set at the nominal value? 
-* is the holder put in the correct position (ie NE corner when looking from the door and above the PMT)  
-* am I using the correct hole in the holder for the size of the crystal? 
-* is the source in the box? 
-5. After the processing finished, **always validate the run on airtable if the run is good**
 
 # Slow Control DCS GUI (Cooling + Temperature monitor)
 
@@ -168,7 +170,7 @@ Please respect the convention for the name:
 LED: eg LED-20191113-SCAN-4, LED-YYYYDDMM-SCAN-NRUN  
 SOURCE: eg BAR000040-WS3-NW-NC-P2-SL-H2-20191113-1, remember H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1)  
 
-# LY MEAS Run
+# LY measurement Run
 **BEFORE OPENING THE BOX, ALWAYS TURN OFF HV**
 BEFORE doing the first LY measurement run of the day, do LED and REF runs.
 Put the bar you in the NE corner of the crystal holder following previous [instructions](#user-content-insertion-of-crystal-inside-the-box).  
@@ -191,16 +193,11 @@ Tag PREIRR_0 (POSTIRR_0 for irradiated bars)
 Check the run/processing status at [Airtable - LY Bench](https://airtable.com/appQ2YoOIQFBKKIpG/tbl1WoI6LYZ9W5Bp7/viwIXAkAWocyscMSi?blocks=hide).  
 Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
 
--Insert the correct TAG for the run:
-   * REF_DAILY for the reference run
-   * LED_DAILY for the LED run
-   * PREIRR or POSTIRR for the crystal measurements
-
 # Open airtable link from outside pccmsdaq01
 Make an ssh tunnel to pccmsdaq01:
 ssh -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it
 plots can be seen under: 127.0.0.1:8888 
 (note that the last link of the directory containing the plots doesn't work, one needs to re-add the ":8888" port)
 
-
+ssh -p2222 -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it
 (or, to simultaneously look at the plots, can make: ssh -p2222 -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it)
