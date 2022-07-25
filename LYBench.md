@@ -9,7 +9,7 @@
 - [LED run](#user-content-led-run)
 - [REF run](#user-content-ref-run)
 - [PREIRR run](#user-content-preirr-run)
-
+- [Open airtable link from outside pccmsdaq01](#user-content-open-airtable-link-from-outside-pccmsdaq01)
 # Connect via X2GO
 
 Open X2GO Client on one of the two PC at the desk
@@ -22,6 +22,12 @@ User: cmsdaq
 Password: <lab password>
 
 you are now connected to the udoo: 10.0.0.44
+
+To connect to udoo via ssh simply do:
+```
+ssh -p2222 -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it
+```
+N.B.: you have to be connected on INFN VPN if you want to connect from your PC
 
 # How to (re)start Autoprocess
 **To be done if automatic data processing does not start**
@@ -114,15 +120,17 @@ Open DRS2DAQ GUI on the udoo:
 ```
 
 Typical configuration:  
-Conf LED
-Nevt 100000
-Spill 20000
-Interspill 2s
-LEDSCAN checked  
+Conf LED  
+Nevt 100000  
+Spill 20000  
+Interspill 2s  
+LEDSCAN checked    
+Tag LED_DAILY
 
 Press Start and wait until the end of the run.  
 Check the LED run/processing status at [Airtable - LY Bench](https://airtable.com/appQ2YoOIQFBKKIpG/tbl1WoI6LYZ9W5Bp7/viwIXAkAWocyscMSi?blocks=hide).  
 When summary is complete **VALIDATE THE RUN** (**REQUIRED** in order to start the automatic process for following runs)
+Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
 
 # Insertion of crystal inside the box
 The crystal to be measured must be placed in the crystal holder.
@@ -138,37 +146,34 @@ The holder must be placed on the PMT support such that the crystal is in the Nor
 
 Put the ref bar (BAR #30, usually stored in a plastic bag inside the box) in the crystal holder following previous instructions.  
 
-Close (Ctrl+C) and Open again the DRS2DAQ GUI when going from LED run to REF run:
+It it Better to "Exit" if changing RUN configuration (eg from LED to SOURCE or viceversa) and restart DRS4DAQ  
 ```
 ./startDRS4DAQ.sh
 ```
-Typical configuration:  
-Conf: SOURCE
-Nevt 50000  Spill 10000 Interspill 0   LEDSCAN not checked  
 
-**Typical Workflow:**
-1. take a LEDSCAN run at the beginning of each day of datataking
-2. **VALIDATE LEDSCAN RUN** when it is processed
-3. take SOURCE runs for the day (if LEDSCAN is not validated the analysis of source runs won't start)
+Typical configuration:  
+Conf SOURCE  
+Nevt 50000  
+Spill 10000  
+Interspill 0  
+LEDSCAN not checked  
+Tag REF_DAILY
 
 Please respect the convention for the name:    
 LED: eg LED-20191113-SCAN-4, LED-YYYYDDMM-SCAN-NRUN  
 SOURCE: eg BAR000040-WS3-NW-NC-P2-SL-H2-20191113-1, remember H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1)  
 
-Better to "Exit" if changing RUN configuration (eg from LED to SOURCE or viceversa) and restart DRS4DAQ  
 
 -Insert the correct TAG for the run:
    * REF_DAILY for the reference run
    * LED_DAILY for the LED run
    * PREIRR or POSTIRR for the crystal measurements
 
-### Look at the plots of the airtable link from outside pccmsdaq01
+# Open airtable link from outside pccmsdaq01
 Make an ssh tunnel to pccmsdaq01:
 ssh -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it
 plots can be seen under: 127.0.0.1:8888 
 (note that the last link of the directory containing the plots doesn't work, one needs to re-add the ":8888" port)
 
-To connect to udoo:
-ssh -p2222 -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it
 
 (or, to simultaneously look at the plots, can make: ssh -p2222 -L8888:10.0.0.44:80 cmsdaq@pccmsdaq01.roma1.infn.it)
