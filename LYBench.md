@@ -127,7 +127,9 @@ Conf LED
 Nevt 100000  
 Spill 20000  
 Interspill 2s  
-LEDSCAN checked    
+LEDSCAN checked  
+Crystal any
+MeasCond any  
 Tag LED_DAILY
 
 Press Start and wait until the end of the run.  
