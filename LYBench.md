@@ -1,6 +1,6 @@
 # Table of Contents
 - [Check List](#user-content-Check-List)
-- [Connect via X2GO](#user-content-Connect-via-X2GO)
+- [Connect via X2GO](#user-content-connect-via-x2go)
 - [How to (re)start autoprocess](#user-content-restart-autoprocess)
 - [Slow Control CDS GUI](#user-content-Slow-control-DCS-GUI-(-Cooling-+-Temperature-monitor-))
 
