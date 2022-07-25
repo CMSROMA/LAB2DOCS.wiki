@@ -3,7 +3,9 @@
 - [Connect via X2GO](#user-content-connect-via-x2go)
 - [How to (re)start autoprocess](#user-content-how-to-(re)start-autoprocess)
 - [Slow Control DCS GUI](#user-content-slow-control-dcs-gui-(-cooling-+-temperature-monitor-))
-- [Chiller control](#chiller-control)
+- [Chiller control](#user-content-chiller-control)
+- [LED control](#user-content-led-control)
+- [HV control](#user-content-hv-control)
 
 # Connect via X2GO
 
@@ -82,8 +84,7 @@ Every 2 weeks please check the level of the water (please use only demineralised
 The chiller should be kept ON unless there will be no measurements for more than 2 weeks. 
 
 
-  
-## LED 
+# LED 
 Push the yellow LED OFF button on the DCS GUI. The button will become RED and LED ON. Push again to switch OFF  
 Parameters: 20 KHz, High Value: 4.22V, Low Value, 0V, Length: 60ns  
 **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
