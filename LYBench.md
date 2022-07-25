@@ -1,8 +1,9 @@
 # Table of Contents
-- [Check List](#user-content-Check-List)
+- [Check List](#user-content-check-list)
 - [Connect via X2GO](#user-content-connect-via-x2go)
-- [How to (re)start autoprocess](#user-content-restart-autoprocess)
-- [Slow Control CDS GUI](#user-content-Slow-control-DCS-GUI-(-Cooling-+-Temperature-monitor-))
+- [How to (re)start autoprocess](#user-content-how-to-(re)start-autoprocess)
+- [Slow Control DCS GUI](#user-content-slow-control-dcs-gui-(-cooling-+-temperature-monitor-))
+- [Chiller control](#chiller-control)
 
 # Connect via X2GO
 
@@ -67,19 +68,20 @@ https://thingspeak.com/channels/781520
 
 Remember: Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
   
-##  Chiller   
+#  Chiller Control  
 Chiller lies on the left side of the box.  
-The chiller temperature is set at 18.5 degrees. Pump flow config is set at 3  
-
-**Turn ON/OFF chiller:** simply press the COOLING button on the guy, which should become yellow (COOLING OFF). To turn back ON simply press the button again, which after few seconds should become green (COOLING OK)
+The chiller temperature is set at 18.5 degrees. Pump flow config is set at 3  **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING**  
 
 The status of the chiller is reported in the GUI. Normally the cooling should be COOLING OK and green  
+
+**Turn OFF chiller:** simply press the COOLING button on the DCS GUI, which should become yellow (COOLING OFF), after few second. 
+**Turn ON chiller:** to turn back ON simply press the button again, which after few seconds should become green (COOLING ON)
   
 Every 2 weeks please check the level of the water (please use only demineralised water to refill, which should be close to the chiller)  
   
 The chiller should be kept ON unless there will be no measurements for more than 2 weeks. 
 
-**IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING**  
+
   
 ## LED 
 Push the yellow LED OFF button on the DCS GUI. The button will become RED and LED ON. Push again to switch OFF  
