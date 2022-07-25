@@ -6,6 +6,7 @@
 - [Chiller control](#user-content-chiller-control)
 - [LED control](#user-content-led-control)
 - [HV control](#user-content-hv-control)
+- [LED run](#user-content-led-run)
 
 # Connect via X2GO
 
@@ -65,11 +66,6 @@ Currently:
 /dev/ttyUSB0 Lauda Chiller  
 /dev/usbtmc0 LED Pulser  
 
-Check temperature graph:  
-https://thingspeak.com/channels/781520  
-
-Remember: Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
-  
 #  Chiller Control  
 Chiller lies on the left side of the box.  
 The chiller temperature is set at 18.5 degrees. Pump flow config is set at 3  **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING**  
@@ -78,25 +74,49 @@ The status of the chiller is reported in the GUI. Normally the cooling should be
 
 **Turn OFF chiller:** simply press the COOLING button on the DCS GUI, which should become yellow (COOLING OFF), after few second.  
 **Turn ON chiller:** to turn back ON simply press the button again, which after few seconds should become green (COOLING ON)
-  
+
+Check temperature graph:  https://thingspeak.com/channels/781520  
+**Remember:** Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
+ 
 Every 2 weeks please check the level of the water (please use only demineralised water to refill, which should be close to the chiller)  
   
 The chiller should be kept ON unless there will be no measurements for more than 2 weeks. 
 
 
-# LED 
+# LED Control
 Push the yellow LED OFF button on the DCS GUI. The button will become RED and LED ON. Push again to switch OFF  
 Parameters: 20 KHz, High Value: 4.22V, Low Value, 0V, Length: 60ns  
 **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
-**LED Voltage Scan is now done using DRS4DAQ with the corresponding switch**  
+**LED Voltage Scan is now done using DRS4DAQ with the corresponding switch on the **  
   
-### HV
-NIM power supply. Nominal voltage is 1500V, current ~350mA  
-**** 1450V new setting since 2021/02/01, giving PE ~16 ADC counts. @1350V PE signal very small  
+# HV Control
+**ALWAYS CHECK HV OFF BEFORE OPENING THE BOX!!**  
+The NIM power supply is the first one on the left in the NIM crate below the box  
+Nominal voltage is 1500V, current ~350mA  
+**** NEW SETTING SINCE 2021/02/01: 1450V, giving PE ~16 ADC counts. @1350V PE signal very small  
 **IMPORTANT DO NOT CHANGE CONFIG UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
-**REMEMBER TO CHECK THE HV BEFORE OPENING THE BOX!!**  
-The NIM power supply is the one on the left in the NIM crate below the box  
-For the moment the HV is not controlled by the GUI, but should be operated manually  
+For the moment the HV is not controlled by the DCS GUI (the yellow 'HV OFF' button is not working), but should be operated manually.  
+**Turn HV ON:** use the switch on the NIM power supply (put right switch on the central position of HV ON)
+
+# LED run
+A LED run should be done both at the begin and at the end of each day of datataking.
+Check temperature graph:  https://thingspeak.com/channels/781520  
+Remember: Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
+
+TURN ON LED on DCS GUI (if not already on)
+
+Open DRS2DAQ GUI on the udoo:
+```
+./startDRS4DAQ.sh
+```
+
+Typical configuration:  
+Nevt 100000
+Spill 20000
+Interspill 2s
+LEDSCAN checked  
+
+Press _S_tart
 
 ### Crystal holder
 The holder is a white plastic object with 4 holes for different sizes of the crystal (going from small (2.4mm thickness to 3.75mm)
@@ -108,14 +128,10 @@ is seen from above the PMT (and clearly from the door box).
 Always rotate the holder such as the crystal lies in this position on the PMT photocathode
 
 ### DRS4DAQ
-```
-~/startDRS4DAQ.sh
-```
 
 **IMPORTANT LED SHOULD BE TURNED ON/OFF MANUALLY FROM DCS GUI (ALSO FOR LEDSCAN)**
 
 **Typical configuration:**  
-LEDSCAN: Nevt 100000 Spill 20000 Interspill 2s LEDSCAN checked  
 SOURCE:  Nevt 50000  Spill 10000 Interspill 0   LEDSCAN not checked  
 
 **Typical Workflow:**
