@@ -78,6 +78,14 @@ Currently:
 /dev/usbtmc0 LED Pulser  
 ```
 
+Check temperature graph:  <a href="https://thingspeak.com/channels/781520" target="_blank">ThingSpeak - LYBench</a>  
+**Remember:** Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
+
+If ThingSpeak page is frozen, restart DCS service (NB the DCS GUI will also restart)  
+```
+sudo systemctl restart dcs.service
+```
+
 #  Chiller Control  
 Chiller lies on the left side of the box.  
 The chiller temperature is set at 18.5 degrees. Pump flow config is set at 3  **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING**  
@@ -88,8 +96,7 @@ The status of the chiller is reported in the GUI. Normally the cooling should be
 **Turn ON chiller:** to turn back ON simply press the button again, which after few seconds should become green (COOLING ON)
 
 Check temperature graph:  <a href="https://thingspeak.com/channels/781520" target="_blank">ThingSpeak - LYBench</a>  
-**Remember:** Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
- 
+**Remember:** Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).   
 Every 2 weeks please check the level of the water (please use only demineralised water to refill, which should be close to the chiller)  
   
 The chiller should be kept ON unless there will be no measurements for more than 2 weeks. 
