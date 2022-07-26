@@ -35,8 +35,8 @@ Make sure that session type is set to XFCE
 
 Double click on PMT_real 
 
-User: cmsdaq
-Password: <lab password>
+User: cmsdaq  
+Password: \<lab password\>
 
 you are now connected to the udoo: 10.0.0.44
 
