@@ -65,16 +65,18 @@ sudo systemctl status autoprocess
 
 # Slow Control DCS GUI (Cooling + Temperature monitor)
 
-**IMPORTANT: DO THE FOLLOWING STEPS ONLY IF THERE IS NO OPEN FIREFOX WITH A GUI ALREADY RUNNING. 2 GUIS CONFLICT!!**  
-Open firefox on PMT bench udoo (10.0.0.44)
+**IMPORTANT: DO THE FOLLOWING STEPS ONLY IF THERE IS NO OPEN FIREFOX WITH A GUI ALREADY RUNNING. 2 GUIs CONFLICT!!**  
+Open firefox on PMT bench udoo (10.0.0.44)  
 Go to page localhost:8888  
 **DO NOT UNPLUG/PLUG ARDUINOS OR OTHER USB CABLES UNLESS YOU KNOW WHAT YOU'RE DOING, OTHERWISE PORT NAMES WILL BE 
 CHANGED!**  
 Currently:  
+```
 /dev/sensor_1 External temperature+humidity sensors  
 /dev/sensor_0 Internal temperature+humidity sensors  
 /dev/ttyUSB0 Lauda Chiller  
 /dev/usbtmc0 LED Pulser  
+```
 
 #  Chiller Control  
 Chiller lies on the left side of the box.  
