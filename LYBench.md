@@ -87,7 +87,8 @@ The status of the chiller is reported in the GUI. Normally the cooling should be
 **Turn OFF chiller:** simply press the COOLING button on the DCS GUI, which should become yellow (COOLING OFF), after few second.  
 **Turn ON chiller:** to turn back ON simply press the button again, which after few seconds should become green (COOLING ON)
 
-Check temperature graph:  https://thingspeak.com/channels/781520  
+Check temperature graph:  <a href="https://thingspeak.com/channels/781520" target="_blank">ThingSpeak LYBench</a>
+[ThingSpeak - LYBench](https://thingspeak.com/channels/781520)  
 **Remember:** Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
  
 Every 2 weeks please check the level of the water (please use only demineralised water to refill, which should be close to the chiller)  
