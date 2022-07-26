@@ -87,8 +87,7 @@ The status of the chiller is reported in the GUI. Normally the cooling should be
 **Turn OFF chiller:** simply press the COOLING button on the DCS GUI, which should become yellow (COOLING OFF), after few second.  
 **Turn ON chiller:** to turn back ON simply press the button again, which after few seconds should become green (COOLING ON)
 
-Check temperature graph:  <a href="https://thingspeak.com/channels/781520" target="_blank">ThingSpeak LYBench</a>
-[ThingSpeak - LYBench](https://thingspeak.com/channels/781520)  
+Check temperature graph:  <a href="https://thingspeak.com/channels/781520" target="_blank">ThingSpeak - LYBench</a>  
 **Remember:** Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
  
 Every 2 weeks please check the level of the water (please use only demineralised water to refill, which should be close to the chiller)  
@@ -100,32 +99,30 @@ The chiller should be kept ON unless there will be no measurements for more than
 Push the yellow LED OFF button on the DCS GUI. The button will become RED and LED ON. Push again to switch OFF  
 Parameters: 20 KHz, High Value: 4.22V, Low Value, 0V, Length: 60ns  
 **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
-**LED Voltage Scan is now done using DRS4DAQ with the corresponding switch on the **  
-  
+**LED Voltage Scan is now done using DRS4DAQ with the corresponding switch on the GUI**  
+ 
 # HV Control
-**ALWAYS CHECK HV OFF BEFORE OPENING THE BOX!!**  
 The NIM power supply is the first one on the left in the NIM crate below the box  
 Nominal voltage is 1500V, current ~350mA  
 **** NEW SETTING SINCE 2021/02/01: 1450V, giving PE ~16 ADC counts. @1350V PE signal very small  
-**IMPORTANT DO NOT CHANGE CONFIG UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
+**IMPORTANT: DO NOT CHANGE CONFIG UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
+**TO TURN HV ON:** use the switch on the NIM power supply (put right switch on the central position of HV ON)  
 For the moment the HV is not controlled by the DCS GUI (the yellow 'HV OFF' button is not working), but should be operated manually.  
-**Turn HV ON:** use the switch on the NIM power supply (put right switch on the central position of HV ON)
 
 # LED run
-**BEFORE OPENING THE BOX, ALWAYS TURN OFF HV**
 A LED run should be done both at the begin and at the end of each day of datataking.
-Check temperature graph:  https://thingspeak.com/channels/781520  
-Remember: Temperature should be ~22.3 degree when external temperature is 26 (and chiller is at 18.5).  
 
-TURN ON LED on DCS GUI (if not already on)
-**IMPORTANT LED SHOULD BE TURNED ON/OFF MANUALLY FROM DCS GUI (ALSO FOR LEDSCAN)**
+* If it is the first measurement since a while, turn on Chiller and wait until box temperature is stable around 22.3 °C.  
+* Check temperature graph:  [ThingSpeak - LYBench](https://thingspeak.com/channels/781520)  
 
-Open DRS2DAQ GUI on the udoo:
+* TURN ON LED on DCS GUI **IMPORTANT LED SHOULD BE TURNED ON/OFF MANUALLY FROM DCS GUI (ALSO FOR LEDSCAN)**
+* Open DRS2DAQ GUI on the udoo:
 ```
 ./startDRS4DAQ.sh
 ```
 
 Typical configuration:  
+```
 Conf LED  
 Nevt 100000  
 Spill 20000  
@@ -134,6 +131,7 @@ LEDSCAN checked
 Crystal any
 MeasCond any  
 Tag LED_DAILY
+```
 
 Press Start and wait until the end of the run.  
 Check the LED run/processing status at [Airtable - LY Bench](https://airtable.com/appQ2YoOIQFBKKIpG/tbl1WoI6LYZ9W5Bp7/viwIXAkAWocyscMSi?blocks=hide).  
