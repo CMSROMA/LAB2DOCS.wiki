@@ -135,8 +135,9 @@ Tag LED_DAILY
 
 Press Start and wait until the end of the run.  
 Check the LED run/processing status at [Airtable - LY Bench](https://airtable.com/appQ2YoOIQFBKKIpG/tbl1WoI6LYZ9W5Bp7/viwIXAkAWocyscMSi?blocks=hide).  
-When summary is complete **VALIDATE THE RUN** (**REQUIRED** in order to start the automatic process for following runs)  
-Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
+**MANDATORY:** when summary is complete **VALIDATE THE RUN** (in order to start the automatic process for following runs)  
+Check the ongoing run on airtable.  
+If you are outside pccmsdaq01 follow these [instructions](#open-airtable-link-from-outside-pccmsdaq01)
 
 # Insertion of crystal inside the box
 The crystal to be measured must be placed in the crystal holder.
@@ -149,12 +150,12 @@ The holder must be placed on the PMT support such that the crystal is in the Nor
 **Always rotate the holder such as the crystal lies in this position on the PMT photocathode**
 
 # REF Run
-**BEFORE OPENING THE BOX, ALWAYS TURN OFF HV**
+**BEFORE OPENING THE BOX, ALWAYS TURN OFF HV**  
 Put the REFBAR in the NE corner of the crystal holder following previous [instructions](#user-content-insertion-of-crystal-inside-the-box).  
-REFBAR is the BAR #30, usually stored in a plastic bag inside the box.
-Place the Na22 source in the slot inside the box. 
+REFBAR is the BAR #30, usually stored in a plastic bag inside the box.  
+Place the Na22 source in the slot inside the box.  
 
-It it Better to "Exit" if changing RUN configuration (eg from LED to SOURCE or viceversa) and restart DRS4DAQ  
+**Exit GUI** if changing RUN configuration (eg from LED to SOURCE or viceversa) and restart DRS4DAQ  
 
 Typical DAQ configuration:  
 Conf SOURCE  
