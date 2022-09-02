@@ -6,7 +6,9 @@
 - [Data Alignement](#user-content-alignement)
 - [Process data](#user-content-process-data)
 - [Data analysis](#user-content-data-analysis)
-- [Calibration runs](#user-content-calibration-runs)
+- [Special runs](#user-content-special-runs)
+  - [Calibration runs](#user-content-calibration-runs)
+  - [Overvoltage scan](#user-content-over)
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
 
@@ -199,8 +201,8 @@ NOTES:
    * substitute localhost with the PC ip 
 
 **After the processing is completed, always check the run and tag it as Validated or Failed**
-
-# Calibration runs
+# Special runs
+## Calibration runs
 
 Calibration runs have to be made when changing reference arrays
 
@@ -235,7 +237,17 @@ AFTER DATA-TAKING:
    cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
    source analysis/runCalib.sh
    ```
+# Overvoltage scan
 
+ To run an overvoltage scan edit file:
+   ```
+   emacs -nw /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/run_DAQ_multiarrays.py
+   ```
+ comment/uncomment one of the following lines:
+   ```
+   #ov_values = [8,4] #V                                                                                                                           
+   ov_values = [8] #V    
+   ```
 # Update the elog
 
 - Post a message on the arraybench elog ([elog](https://mtd-elog.web.cern.ch/arraypbench/)):
