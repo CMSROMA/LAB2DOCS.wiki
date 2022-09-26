@@ -31,7 +31,7 @@ Temperatures are saved in the temporary file "temperature_tmp.txt" and then auto
 
 Make sure the xy table system is connected to the power (check black cable with "guida mobile" label)  
 
-Start MOTOR_0 (connected to test board)  
+Start MOTOR_0 (connected to reference bar, TOP)  
 OPEN NEW TERMINAL 
 ```
 conda activate tofpet_new
@@ -40,7 +40,7 @@ python3 grblServer.py --usb /dev/motor_0 -l /tmp/test.log --port=8820
 ```
 Note: keep this terminal always open.
 
-Start MOTOR_1 (connected to ref board)  
+Start MOTOR_1 (connected to test array, BOTTOM)  
 OPEN NEW TERMINAL
 ```
 conda activate tofpet_new
