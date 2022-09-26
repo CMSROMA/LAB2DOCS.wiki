@@ -1,6 +1,8 @@
 # Table of Contents
 - [Turn on cooling system](#user-content-turn-on-cooling-system)
 - [Turn on xy tables](#user-content-turn-on-xy-tables)
+- [Turn on TOFPET](#user-content-turn-on-tofpet)
+- [Data acquisition](#user-content-data-acquisition)
 
 # Turn on cooling system
 
@@ -22,7 +24,7 @@ Temperatures are saved in the temporary file "temperature_tmp.txt" and then auto
 * Double click on the "LT_Interface" icon on the laptop desktop --> a GUI opens.
 * Click on File -> Open -> Select /home/cmsdaq/.wine/drive_c/users/cmsdaq/PR59TempController/StandardPIDConfig_withHeating.sc (The file should be visible in the window by default) -> Click Open
 * Click on Regulator -> Connect
-* Click on START on the "Regulator control" (default temperature should be set to 24 degrees Celsius, Sp1 value in the "Regulator information" box): the Peltier cell insidethe box and the fans will start working.
+* Click on START on the "Regulator control" (default temperature should be set to 24 degrees Celsius, Sp1 value in the "Regulator information" box): the Peltier cell inside the box and the fans will start working.
 * Check on "Runtime" to see the variation in time of the temperature inside the box (see either T1 line on the graph or Tr1 value in the "Regulator Information" box)
 
 # Turn on xy tables
@@ -65,3 +67,62 @@ At first, the "homing" procedure will be run (the guide moves to reach 0,0 posit
 
 - IN CASE, THE XY TABLE DOES NOT WORK DURING A RUN (NO RESPONSE, BUT WITHOUT MAKING NOISE) SIMPLY STOP AND RESTART THE SERVER AND TRY AGAIN.
 
+
+#  Turn on TOFPET
+
+- Switch on the TOFPET power: press the green "POWER" button in the white power unit inside the rack; the voltage is set by default to 12V.
+- Wait about 30 seconds for the system to warm up, until the current measured by the power unit is 1A.
+- Connect TOFPET to pc:
+OPEN NEW TERMINAL
+```
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET
+./connect_TOFPET.sh
+```
+Note: keep this terminal always open.
+- Wait 60 min. for termal stability inside the box (within about 1/10 of degree).
+NOTE: Wait 1 hour only the first time you turn on the system from scratch.
+
+#  Data acquisition
+
+- Turn off TOFPET:
+   * stop the program "./connect_TOFPET.sh" (CTRL-C in the terminal)
+   * turn-on the power (press green button)
+
+- Remove the Na22 radioactive source in its support from the box
+
+- Unplug / plug the crystal support in the TOFPET board:
+   * In order to unplug the support first remove the support of the Na22 radioactive source (and then plug it back at the end)
+   * Ask Francesco for instructions and recommendations on how to do unplug / plug the crystal in the support properly
+   * Plug the crystal bar support in the TOFPET board using the slot at the bottom. (BE VERY CAREFUL with the connector since the pins are very small and delicate!!!)
+   * Note: The reference crystal pixel should be already mounted on the other TOFPET board.
+
+- **REMEMBER TO CLOSE THE BOX BEFORE STARTING ANY RUN !!!!**
+
+-  Turn on TOFPET (as in point 2):
+   * turn-on the power
+   * wait 30 seconds to warm up, until the measured current is about 1A
+   * start the program "./connect_TOFPET.sh"
+- Wait 10 min. for system stability
+
+
+- Put back the Na22 source back in its support inside the box
+
+- If not present, open the GUI:
+OPEN NEW TERMINAL (can use the same for following runs)
+``` 
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET 
+~/startBenchGui.sh
+```
+- Once opened the GUI:    
+  * Select the BAR code  
+  * For normal measurement make sure the Longitudinal scan box is not checked 
+
+
+
+NOTES:
+- typically you should only change the bar code (always keep 6 digits in the name). The run number will be automatically updated for every acquisition and used as label in the output file names.
+- the standard run sequence is:
+   * PEDESTAL run (few seconds)
+   * PHYSICS RUN (300 s)
+   * PEDESTAL run (few seconds)
+   The run numbers will be sequential.
