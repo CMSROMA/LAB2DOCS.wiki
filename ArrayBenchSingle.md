@@ -51,8 +51,10 @@ Note: keep this terminal always open.
 
 ### To test the motors via a script:
 OPEN NEW TERMINAL
+Edit the script (testXYMover.py) to test either motor_0 or motor_1.
 ```
 conda activate tofpet_new
+cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/arduino/tablexy
 python3 testXYMover.py
 ```
 
