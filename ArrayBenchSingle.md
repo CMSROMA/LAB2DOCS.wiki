@@ -33,14 +33,15 @@ Make sure the xy table system is connected to the power (check black cable with 
 Start MOTOR_0 (connected to test board)  
 OPEN NEW TERMINAL 
 ```
-cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/arduino/tablexy
+cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/arduino/tablexy
 python3 grblServer.py --usb /dev/motor_0 -l /tmp/test.log --port=8820
 ```
 Note: keep this terminal always open.
+
 Start MOTOR_1 (connected to ref board)  
 OPEN NEW TERMINAL
 ```
-cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/arduino/tablexy
+cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/arduino/tablexy
 python3 grblServer.py --usb /dev/motor_1 -l /tmp/test.log --port=8821
 ```
 Note: keep this terminal always open.
