@@ -3,6 +3,7 @@ This page containts informations on how to run different benches for the charact
 * [LY Bench](LYBench)
 * [SiPM Bench](SiPMBench)
 * [Array Bench](ArrayBench)
+* [Array Bench (single)](ArrayBenchSingle)
 
 Here the informations how to run different scripts to register on DB LYSO crystals for MTD
 * [MTD DB Instructions](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTIONS)
