@@ -34,6 +34,7 @@ Make sure the xy table system is connected to the power (check black cable with 
 Start MOTOR_0 (connected to test board)  
 OPEN NEW TERMINAL 
 ```
+conda activate tofpet_new
 cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/arduino/tablexy
 python3 grblServer.py --usb /dev/motor_0 -l /tmp/test.log --port=8820
 ```
@@ -42,12 +43,20 @@ Note: keep this terminal always open.
 Start MOTOR_1 (connected to ref board)  
 OPEN NEW TERMINAL
 ```
+conda activate tofpet_new
 cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/arduino/tablexy
 python3 grblServer.py --usb /dev/motor_1 -l /tmp/test.log --port=8821
 ```
 Note: keep this terminal always open.
 
-### To test the motors:  
+### To test the motors via a script:
+OPEN NEW TERMINAL
+```
+conda activate tofpet_new
+python3 testXYMover.py
+```
+
+### To test the motors via a gui (TO BE TESTED):  
 OPEN NEW TERMINAL  
 ENLARGE THE TERMINAL TO ABOUTR HALF OF THE SCREEN  
 ```
@@ -65,7 +74,6 @@ At first, the "homing" procedure will be run (the guide moves to reach 0,0 posit
 - IN CASE THE XY STOPS AND MAKES A STRANGE NOISE, IMMEDIATELY UNPLUG THE POWER (CABLE WITH "GUIDA MOBILE" LABEL). STOP THE GRBLSERVERS, PLUG THE POWER CABLE BACK AND RESTART FROM THE BEGINNING.
 
 - IN CASE, THE XY TABLE DOES NOT WORK DURING A RUN (NO RESPONSE, BUT WITHOUT MAKING NOISE) SIMPLY STOP AND RESTART THE SERVER AND TRY AGAIN.
-
 
 #  Turn on TOFPET
 
