@@ -1,6 +1,6 @@
 # Table of Contents
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
-- [Turn on xyz tables](#user-content-turn-on-cnc-motor)
+- [Turn on xy tables](#user-content-turn-on-cnc-motor)
 
 # READ CAREFULLY BEFORE START
 
