@@ -10,13 +10,12 @@
 **Check if there is a process already running, if not follow this instructions**   
 OPEN NEW TERMINAL
 ```
+conda activate tofpet_new
 cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/arduino/temperature
 python3 read_temp.py -o temperature_tmp.txt -p /dev/tempmon_0 -r 9600
 ```
 
-Note1: It does not work under the new environment "conda activate tofpet_new" so use the default for now.
-
-Note2: keep this terminal always open.  
+Note: keep this terminal always open.  
 Temperatures are saved in the temporary file "temperature_tmp.txt" and then automatically attached after each run at the end of the file "temperature_all.txt". The temporary file is then automatically cleared after each run.  
 
 ### Cooling control:  
@@ -75,7 +74,8 @@ At first, the "homing" procedure will be run (the guide moves to reach 0,0 posit
 - Connect TOFPET to pc:
 OPEN NEW TERMINAL
 ```
-cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET
+conda activate tofpet_new
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3
 ./connect_TOFPET.sh
 ```
 Note: keep this terminal always open.
