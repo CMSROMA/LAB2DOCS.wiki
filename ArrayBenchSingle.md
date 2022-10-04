@@ -147,5 +147,5 @@ When the maximum records value 1200 is reached do the following steps:
    * appID: "The ID of this base is appXXXXXX"
    * Authentication Token: click top right "Show API key", then scrolling to authentication you will find the key "keyXXXXXXXXX"
 
-The new authentication key should be changed in ~/AutoProcess/setup.sh. Instead the appID should be changed into "runDB.py".
+The new authentication key should be changed in ~/AutoProcess/setup.sh. Instead the appID should be changed into  ~/AutoProcess/runDB.py.
 Then restart the autoprocess service
