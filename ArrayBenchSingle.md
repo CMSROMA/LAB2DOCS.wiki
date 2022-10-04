@@ -3,6 +3,7 @@
 - [Turn on xy tables](#user-content-turn-on-xy-tables)
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
 - [Data acquisition](#user-content-data-acquisition)
+- [Update airtable](#user-content-update-airtable)
 
 # Turn on cooling system
 
@@ -136,3 +137,15 @@ NOTES:
    * PHYSICS RUN (300 s)
    * PEDESTAL run (few seconds)
    The run numbers will be sequential.
+
+
+#  Update airtable
+
+When the maximum records value 1200 is reached do the following steps:
+in airtable.com duplicate the last DB, change the name accordingly and then remove all the RUNS records
+Then go to https://airtable.com/api to check the REST api endpoints for your new DB. Click on the newly created DB and then:
+   * Check the line "The ID of this base is appXXXXXX"
+   * Click top right "Show API key" and then scrolling to authentication you will find the key "keyXXXXXXXXX"
+
+The new key should be changed in ~/AutoProcess/setup.sh. Instead the appID should be changed into "runDB.py".
+Then restart the autoprocess service
