@@ -193,4 +193,3 @@ Set the proxy in the preferences:
      - Click "OK" 
      - or install an extension for proxy management and set a new socks5 proxy with localhost as host and 8080 as port.       
        Alternatively you might consider possible extensions like "FoxyProxy Standard" 
-
