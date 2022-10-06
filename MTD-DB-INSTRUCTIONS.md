@@ -127,22 +127,17 @@ PRE0000000017: Success
 
 ```
 +++++++++++++++++++++++++
-csv file for LYSO Arrays
+csv file for LYSO parts
 +++++++++++++++++++++++++
 
-./CSV_To_Register_LYSO_Arrays.py
-[Output: To_Register_LYSO_Arrays_2022_09_30_14_45_16.csv]
-
-+++++++++++++++++++++++++
-csv file for LYSO Bars
-+++++++++++++++++++++++++
-
-./CSV_To_Register_LYSO_Bars.py
-[Output: To_Register_LYSO_Bars_2022_09_30_14_45_16.csv]
+./CSV_To_Register_LYSO_Parts.py
+[Output: To_Register_LYSO_Arrays_2022_09_30_14_45_16.csv] if you wrote 'Arrays' as LYSO Part to register
+[Output: To_Register_LYSO_Bars_2022_09_30_14_45_16.csv] if you wrote 'Bars' as LYSO Part to register
 ```
  **Here is how the script behaves: the csv file will be create according to the given input**
 
 ```
+Please select the  LYSO PART to register (write Arrays or Bars): Arrays
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
    This script creates csv file to register LYSO Parts in MTDDB          
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -163,15 +158,15 @@ How many LYSO Parts to register: 1
 ------> LYSO Part #: 1
 Producer: 1
 Type: 3,75
-Barcode: 333
-pdata - any number in tag/label/paper provided by vendor: this is just an example
+Barcode: 1111222
+pdata - any number in tag/label/paper provided by vendor: AB4578
 Serial number (to use in production phase for now leave it empty): 
-Comments: Fake Array/Bar for example                                                      
+Comments: This is just an example
 Location: Roma
 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 ---- csv file to register LYSO Parts in MTDDB has been created: Bye Bye !! ----
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ 
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 ```
  **Insert LYSO Part in DB**
 
