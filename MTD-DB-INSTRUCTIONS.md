@@ -2,6 +2,8 @@
 - [Preliminary Infos](#preliminary-information)
 - [Login on workstation](#login-on-workstation)
 - [How to register LYSO Parts](#user-content-register-lyso-parts)
+- [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements)
+- [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
 - [Read from OMS DB](#user-content-read-from-oms-db)
 - [X2Go Client to read OMS DB](#user-content-using-x2go-client-to-read-from-db)
 - [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
@@ -104,21 +106,14 @@ PRE0000000017: Success
 ./registerMatrixBatch.py -x 250 -p 1 -t 3 -b "TestBatch" -n 20 -o output_file.xml -u <your CERN User>   
      [switch -x, -p, -t, -b, -n -d]
 ```
-## 3. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch)  
- **switch -s for Single Crystals (Bars)**
-```
- ./registerMatrixBatch.py -f file.csv -b "TestBatch" -o output_file.xml -u  <your CERN User> 
-     [switch -f, -b]
-     [switch -s if we want to insert Single Crystal Bars]
-```
-## 4. REGISTER ONE SINGLE CRYSTAL BAR
+## 3. REGISTER ONE SINGLE CRYSTAL BAR
 **switch -s for Single Crystals (Bars)**
 ```
  ./registerMatrixBatch.py -x 250 -p 1 -t 3 -b "TestBatch" -o output_file.xml -s  -u  <your CERN User> 
      [switch -x, -p, -t, -b, -s]
 ```
  
-## 5. REGISTER 20 SINGLE CRYSTAL BARS with consecutive barcodes 
+## 4. REGISTER 20 SINGLE CRYSTAL BARS with consecutive barcodes 
 (example: starting from barcode 250)
 
 **switch -s for Single Crystals (Bars)**
@@ -127,13 +122,123 @@ PRE0000000017: Success
      [switch -x, -p, -t, -b, -s, -n]
 ```
 
+## 5. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch) 
+**Create csv file for LYSO Parts**
+
+```
++++++++++++++++++++++++++
+csv file for LYSO Arrays
++++++++++++++++++++++++++
+
+./CSV_To_Register_LYSO_Arrays.py
+[Output: To_Register_LYSO_Arrays_2022_09_30_14_45_16.csv]
+
++++++++++++++++++++++++++
+csv file for LYSO Bars
++++++++++++++++++++++++++
+
+./CSV_To_Register_LYSO_Bars.py
+[Output: To_Register_LYSO_Bars_2022_09_30_14_45_16.csv]
+```
+ **Here is how the script behaves: the csv file will be create according to the given input**
+
+```
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+   This script creates csv file to register LYSO Parts in MTDDB          
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+                                                                         
+-------------------------------------------------------------------------
+          *********   BEFORE TO START    **********                      
+-------------------------------------------------------------------------
+                 LYSO Part Type 1 = 3,75                                 
+                 LYSO Part Type 2 = 3,00                                 
+                 LYSO Part Type 3 = 2,40                                 
+-------------------------------------------------------------------------
+  pdata: fill with any information (tag/label/number) provided by vendor 
+  serial number: this will be used during the production phase with same 
+                 info as pdata (at the moment leave it empty
+-------------------------------------------------------------------------
+                                                                         
+How many LYSO Parts to register: 1
+------> LYSO Part #: 1
+Producer: 1
+Type: 3,75
+Barcode: 333
+pdata - any number in tag/label/paper provided by vendor: this is just an example
+Serial number (to use in production phase for now leave it empty): 
+Comments: Fake Array/Bar for example                                                      
+Location: Roma
+
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+---- csv file to register LYSO Parts in MTDDB has been created: Bye Bye !! ----
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$ 
+```
+ **Insert LYSO Part in DB**
+
+ **switch -s for Single Crystals (Bars)**
+```
+ ./registerMatrixBatch.py -f file.csv -b "TestBatch" -o output_file.xml -u  <your CERN User> 
+     [switch -f, -b]
+     [switch -s if we want to insert Single Crystal Bars]
+```
+
+# Register LYSO Optical Measurements
+ **In order to ship data to CERN, you need to setup a tunnel as follows:**
+
+```
+ ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
+```
+
+**switch -t for Tofpet Bench measurements**
+
+**switch -a for Array Bench measurements**
+
+**switch -p for PMT Bench measurements**
+
+**switch -w for writing in DB**
+
+```
+python3 registerLYBenchData.py -f TofpetBench/lyDB_SiPM_Tofpet.csv -t -u  <your CERN User>  
+python3 registerLYBenchData.py -f ArrayBench/lyDB_SiPM_Array.csv -a -u  <your CERN User>  
+python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <your CERN User>  
+```
+# Register LYSO Mechanical Measurements
+
+**switch -g if we want to register Galaxy data**
+
+**switch -m if we want to register Mitutoyo data**
+
+**switch -d dryrun/debug: we see the xml output on the screen**
+
+**switch -o output file**
+
+**switch -u user**
+
+**switch -w write in DB**
+
+
+## Galaxy 
+```
+python3 register3DMeasurements.py  -f 1Mis_OPT2_Array_2022_09_20_14_21_47.csv -g (Array)
+python3 register3DMeasurements.py  -f 1Mis_OPT2_Bar_2022_09_20_14_22_09.csv -g (Bar)
+[swicth -d for dryrun/debug]
+```
+
+## Mitutoyo 
+```
+python3 register3DMeasurements_new.py  -f MS3_Mitutoyo_Array.csv -m
+[swicth -d for dryrun/debug]
+
+```
+ 
+
 # Read from OMS DB
 
 To get arrays and single crystal bars information:
 
 1. `Open X2Go and select the session:` (already installed on workstation with proxy properly set)
    * click on hpz4 small window on right side
-   * select session 52 (mtd)
+   * select session  (mtd)
    * click on resume (to close X2Go session click on X on the top right corner but **NEVER click on terminate**)  
    * you will see the display of hpz4 machine 
 2. `from a terminal  open a tunnel to CERN`
@@ -193,3 +298,5 @@ Set the proxy in the preferences:
      - Click "OK" 
      - or install an extension for proxy management and set a new socks5 proxy with localhost as host and 8080 as port.       
        Alternatively you might consider possible extensions like "FoxyProxy Standard" 
+
+ 
