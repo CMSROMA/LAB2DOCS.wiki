@@ -57,8 +57,18 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 (mtddb) [cmsdaq@hpz4 ~]$ conda deactivate
 [cmsdaq@hpz4 ~]$ 
 ```
-# Register LYSO Parts 
-**LYSO Parts: Arrays/Single Crystals**
+# Register LYSO Parts
+ **In order to ship data to CERN, you need to setup a tunnel as follows:**
+
+ **1. Open a terminal and login on lxplus**
+```
+ ssh -Y <your-cern-username>@lxplus.cern.ch
+```
+**2. From the same lxplus terminal open a tunnel to dbloader**
+```
+ ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
+```
+ ### LYSO Parts: Arrays/Single Crystals
 ```
 * Using the switch -w (=write) (this is not included in the examples so you can test them in a safe mode without writing on DB) the XML file is automatically generated&transfered to dbloader to be loaded on DB
 * The script try to transfer the first file: if it fails is because the tunnel is not open so it opens it and try with another attempt
