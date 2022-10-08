@@ -141,8 +141,8 @@ python3 registerMatrixBatch.py  -b TestBatch  -x 250 -p 8 -t 2 -l Roma -o ArrayT
 ## 3. REGISTER ONE SINGLE CRYSTAL BAR
 **switch -s for Single Crystals (Bars)**
 ```
- ./registerMatrixBatch.py -x 250 -p 1 -t 3 -b "TestBatch" -o output_file.xml -s  -u  <your CERN User> 
-     [switch -x, -p, -t, -b, -s]
+python3 registerMatrixBatch.py -b TestBatch -x 4 -p 8 -t 1 -l Roma -o SingleXtalBar.xml -s -w -u <your CERN User> -c '1 Fake XtalBar test'
+[switch -b, -x, -p, -t, -l, -o, -s, -w, -u, -c]
 ```
  
 ## 4. REGISTER 20 SINGLE CRYSTAL BARS with consecutive barcodes 
