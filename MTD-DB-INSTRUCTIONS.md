@@ -135,8 +135,8 @@ PRE0000000017: Success
 ## 2. REGISTER 20 ARRAYS with consecutive barcodes 
 (example: starting from barcode 250)
 ```
-./registerMatrixBatch.py -x 250 -p 1 -t 3 -b "TestBatch" -n 20 -o output_file.xml -u <your CERN User>   
-     [switch -x, -p, -t, -b, -n -d]
+python3 registerMatrixBatch.py  -b TestBatch  -x 250 -p 8 -t 2 -l Roma -o ArrayTest.xml -n 20 -w -u <your CERN User>  -c '20 Fake arrays for test'
+[switch -b, -x, -p, -t, -l, -o, -n, -w, -u, -c]
 ```
 ## 3. REGISTER ONE SINGLE CRYSTAL BAR
 **switch -s for Single Crystals (Bars)**
