@@ -105,6 +105,13 @@ PRE0000000017: Success
     Type 1 = 3,75 mm
     Type 2 = 3,00 mm
     Type 3 = 2,40 mm 
+
+    LYSOMatrix #1 for LYSO matrices of type 1 (the thickest ones: 3.75 mm nominal thickness)
+    LYSOMatrix #2 for LYSO matrices of type 2 (the intermediated ones: 3.00 mm nominal thickness)
+    LYSOMatrix #3 for LYSO matrices of type 3 (the thinnest ones: 2.40 mm nominal thickness)
+    singleCrystal #1 for single bars 3.75 mm thick
+    singleCrystal #2 for single bars 3.00 mm thick
+    singleCrystal #3 for single bars 2.40 mm thick
 ```
 **Help for all available switch**
 ```
