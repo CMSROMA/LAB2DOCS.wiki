@@ -108,6 +108,27 @@ PRE0000000017: Success
 ```
 ```
  python 3 registerMatrixBatch.py -h (help for all available switch) 
+
+       h (help): shows this help
+       b (batch=<value>): specify the batch to which the matrix belongs
+       x (barcode=<value>): specify the barcode of the matrix
+       p (producer=<value>): specify the producer index [0 < index < 12]
+       t (type=<value>): specify the matrix type (thickness) [1, 2 or 3]
+       l (lab=<value>): specify the laboratory in which the registration is done (default = Roma)
+       f (file=<value>): the filename of a CSV file formatted such as the barcodes are under the 
+         "Barcode" column while the tickness is given in mm in a column named "T (mm)".
+         The producer is expected in column "Producer" (1-12). An optional column
+         "Serial Number" is expected to contain the corresponding information.
+         It can be left blank.
+       o (output=<value>): the filename of the XML output file
+       n (n=<value>): the number of barcodes to generate
+       w (write): upload the XML file automatically at the end of the processing (requires --file)
+       u (user=<value>): the CERN username authorised to permanently write data to DB (default to current username)
+       d (data=<value>): producer provided data to be associated to the part
+       c (comment=<value>): operator comments
+       s (single): register single crystals
+       i (int2r): use test db
+
 ```
 
 ## 2. REGISTER 20 ARRAYS with consecutive barcodes 
