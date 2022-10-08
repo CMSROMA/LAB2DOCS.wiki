@@ -101,13 +101,10 @@ PRE0000000017: Success
 ## 1. REGISTER ONE SINGLE ARRAY  
 (example: barcode 1 producer 1 type 3 batch TestBatch and comment '1Fake array just for test')
 
-
 ```
  python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -u <your CERN User>  -c '1Fake array just for test' -w -i
-
  [switch -b -x, -p, -t, -l, -o, -u, -c, -w, -i (this to write in int2r test DB)]
- 
-```
+ ```
 
 **Convention used to define crystal type**
 ```
@@ -149,25 +146,19 @@ PRE0000000017: Success
        c (comment=<value>): operator comments
        D (debug): activate debugging mode
        i (int2r): use test database int2r
-
 ```
 
 ## 2. REGISTER 20 ARRAYS with consecutive barcodes 
 (example: starting from barcode 250)
 ```
  python3 registerMTDPart.py -b TestBatch  -x 250 -p 8 -t 'LYSOMatrix #2' -l Roma -o 20Fake_Arrays.xml -n 20 -u <your CERN User>  -c '20 Fake arrays for test purpose' -w -i
-
  [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -w, -i (this to write in int2r test DB)]
-
-
 ```
 ## 3. REGISTER ONE SINGLE CRYSTAL BAR
 **switch -s for Single Crystals (Bars)**
 ```
  python3 registerMTDPart.py -b TestBatch -x 4 -p 8 -t 'singleCrystal #1' -l Roma -o 1SingleXtalBar1.xml -u <your CERN User>  -c '1 Fake Xtal Bar just to test purpose' -w -i
-
  [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -w, -i (this to write in int2r test DB)]
-
 ```
  
 ## 4. REGISTER 20 SINGLE CRYSTAL BARS with consecutive barcodes 
@@ -176,9 +167,7 @@ PRE0000000017: Success
 **switch -s for Single Crystals (Bars)**
 ```
  python3 registerMTDPart.py -b TestBatch  -x 250 -p 8 -t 'singleCrystal #2' -l Roma -o 20SingleXtalBars.xml -n 20 -u <your CERN User> -c '20 Fake Xtal Bars for test' -w -i
-
  [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -w, -i (this to write in int2r test DB)]
-
 ```
 
 ## 5. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch) - To Check -
@@ -234,7 +223,6 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 python3 registerMTDPart.py -b TestBatch -f LYSO_Parts_To_Register_MTDDB/To_Register_LYSO_Arrays_2022_10_08_14_09_56.csv -o 2Arrays_csv.xml -w -u <your CERN User> 
 [switch -b, -f, -o, -w, -u if we want to insert LYSO Arrays]
 [switch -b, -f, -s, -o, -w, -u if we want to insert Single Crystal Bars]
-
 ```
 
 # Register LYSO Optical Measurements
@@ -282,7 +270,6 @@ python3 register3DMeasurements.py  -f 1Mis_OPT2_Bar_2022_09_20_14_22_09.csv -g (
 ```
 python3 register3DMeasurements_new.py  -f MS3_Mitutoyo_Array.csv -m
 [swicth -d for dryrun/debug]
-
 ```
  
 
