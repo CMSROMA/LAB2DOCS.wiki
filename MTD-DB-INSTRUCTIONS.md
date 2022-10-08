@@ -52,6 +52,11 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 [cmsdaq@hpz4 ~]$ conda activate mtddb
 (mtddb) [cmsdaq@hpz4 ~]$  cd /home/cmsdaq/mtddbbin
 ```
+* `TO UPDATE MTDDB REPOSITORY`
+```
+ cd /home/cmsdaq/MTDDB 
+ git pull
+```
 * Exit from mtddb when finished 
 ```
 (mtddb) [cmsdaq@hpz4 ~]$ conda deactivate
@@ -61,13 +66,13 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
  **In order to ship data to CERN, you need to setup a tunnel as follows:**
 
  **1. Open a terminal and login on lxplus**
-```
- ssh -Y <your-cern-username>@lxplus.cern.ch
-```
+
+ `ssh -Y <your-cern-username>@lxplus.cern.ch`
+
 **2. From the same lxplus terminal open a tunnel to dbloader**
-```
- ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
-```
+
+ `ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch`
+
  ### LYSO Parts: Arrays/Single Crystals
 ```
 * Using the switch -w (=write) (this is not included in the examples so you can test them in a safe mode without writing on DB) the XML file is automatically generated&transfered to dbloader to be loaded on DB
@@ -235,18 +240,15 @@ python3 registerMTDPart.py -b TestBatch -f LYSO_Parts_To_Register_MTDDB/To_Regis
 # Register LYSO Optical Measurements
  **In order to ship data to CERN, you need to setup a tunnel as follows:**
 
-```
- ssh -Y <your-cern-username>@lxplus.cern.ch
- ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
-```
 
-**switch -t for Tofpet Bench measurements**
+ `ssh -Y <your-cern-username>@lxplus.cern.ch`
 
-**switch -a for Array Bench measurements**
+ `ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch`
 
-**switch -p for PMT Bench measurements**
-
-**switch -w for writing in DB**
+* switch -t for Tofpet Bench measurements
+* switch -a for Array Bench measurements 
+* switch -p for PMT Bench measurements
+* switch -w for writing in DB
 
 ```
 python3 registerLYBenchData.py -f TofpetBench/lyDB_SiPM_Tofpet.csv -t -u  <your CERN User>  
@@ -261,17 +263,12 @@ python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <yo
  ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
 ```
 
-**switch -g if we want to register Galaxy data**
-
-**switch -m if we want to register Mitutoyo data**
-
-**switch -d dryrun/debug: we see the xml output on the screen**
-
-**switch -o output file**
-
-**switch -u user**
-
-**switch -w write in DB**
+* switch -g if we want to register Galaxy data
+* switch -m if we want to register Mitutoyo data
+* switch -d dryrun/debug: we see the xml output on the screen 
+* switch -o output file
+* switch -u user
+* switch -w write in DB
 
 
 ## Galaxy 
@@ -309,7 +306,7 @@ ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
    * [List of LYSO parts](https://vocms0184.cern.ch/mtd/test/no_controller)
    * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
 
-# Additional useful information if you are not using the workstation
+# Additional useful information: how to use X2Go for the workstation
  
 ### **Download X2Go Client and setting**
 This part is to install X2Go on your personal pc with proper setting
