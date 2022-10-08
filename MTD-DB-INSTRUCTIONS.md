@@ -94,10 +94,10 @@ PRE0000000017: Success
 **Depending on which LYSO parts to register and the way to insert them in the DB, below are listed few examples explaining how to do:**
 
 ## 1. REGISTER ONE SINGLE ARRAY  
-(example: barcode 250 producer 1 type 3 batch TestBatch and comment "TEST")
+(example: barcode 1 producer 1 type 3 batch TestBatch and comment "TEST")
 ```
-./registerMatrixBatch.py -x 250 -p 1 -t 3 -b "TestBatch"  -c "TEST" -o output_file.xml -u <your CERN User>
- [switch -x, -p, -t, -b -c -d]
+ python3 registerMatrixBatch.py  -b TestBatch  -x 1 -p 1 -t 3 -o Array250.xml -w -u <your CERN User>  -c 'Fake array just to test purpose' 
+ [switch -b -x, -p, -t, -o, -w, -u, -c]
 ```
 
 **Convention used to define crystal type**
@@ -107,7 +107,7 @@ PRE0000000017: Success
     Type 3 = 2,40 mm 
 ```
 ```
- ./registerMatrixBatch.py -h (help for all available switch) 
+ python 3 registerMatrixBatch.py -h (help for all available switch) 
 ```
 
 ## 2. REGISTER 20 ARRAYS with consecutive barcodes 
