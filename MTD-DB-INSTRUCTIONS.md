@@ -106,8 +106,9 @@ PRE0000000017: Success
     Type 2 = 3,00 mm
     Type 3 = 2,40 mm 
 ```
+**Help for all available switch**
 ```
- python 3 registerMatrixBatch.py -h (help for all available switch) 
+ python 3 registerMatrixBatch.py -h  
 
        h (help): shows this help
        b (batch=<value>): specify the batch to which the matrix belongs
