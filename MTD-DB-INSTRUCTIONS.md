@@ -162,7 +162,7 @@ python3 registerMatrixBatch.py -b TestBatch -x 250 -p 8 -t 2 -l Roma -o 20Single
 csv file for LYSO parts
 +++++++++++++++++++++++++
 
-./CSV_To_Register_LYSO_Parts.py
+python3 CSV_To_Register_LYSO_Parts.py
 [Output: To_Register_LYSO_Arrays_2022_09_30_14_45_16.csv] if you wrote 'Arrays' as LYSO Part to register
 [Output: To_Register_LYSO_Bars_2022_09_30_14_45_16.csv] if you wrote 'Bars' as LYSO Part to register
 ```
@@ -204,9 +204,10 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
  **switch -s for Single Crystals (Bars)**
 ```
- ./registerMatrixBatch.py -f file.csv -b "TestBatch" -o output_file.xml -u  <your CERN User> 
-     [switch -f, -b]
-     [switch -s if we want to insert Single Crystal Bars]
+python3 registerMatrixBatch.py -b TestBatch -f LYSO_Parts_To_Register_MTDDB/To_Register_LYSO_Arrays_2022_10_08_14_09_56.csv -o 2Arrays_csv.xml -w -u <your CERN User> 
+[switch -b, -f, -o, -w, -u if we want to insert LYSO Arrays]
+[switch -b, -f, -s, -o, -w, -u if we want to insert Single Crystal Bars]
+
 ```
 
 # Register LYSO Optical Measurements
