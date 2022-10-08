@@ -94,10 +94,14 @@ PRE0000000017: Success
 **Depending on which LYSO parts to register and the way to insert them in the DB, below are listed few examples explaining how to do:**
 
 ## 1. REGISTER ONE SINGLE ARRAY  
-(example: barcode 1 producer 1 type 3 batch TestBatch and comment "TEST")
+(example: barcode 1 producer 1 type 3 batch TestBatch and comment '1Fake array just for test')
+
+
 ```
- python3 registerMatrixBatch.py  -b TestBatch  -x 1 -p 1 -t 3 -o Array250.xml -w -u <your CERN User>  -c 'Fake array just to test purpose' 
- [switch -b -x, -p, -t, -o, -w, -u, -c]
+ python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -u <your CERN User>  -c '1Fake array just for test' -w -i
+
+ [switch -b -x, -p, -t, -l, -o, -u, -c, -w, -i (this to write in int2r test DB)]
+ 
 ```
 
 **Convention used to define crystal type**
@@ -115,41 +119,50 @@ PRE0000000017: Success
 ```
 **Help for all available switch**
 ```
- python 3 registerMatrixBatch.py -h  
+ python 3 registerMTDPart.py -h  
+
+       ./registerMTDPart.py
 
        h (help): shows this help
-       b (batch=<value>): specify the batch to which the matrix belongs
-       x (barcode=<value>): specify the barcode of the matrix
-       p (producer=<value>): specify the producer index [0 < index < 12]
-       t (type=<value>): specify the matrix type (thickness) [1, 2 or 3]
-       l (lab=<value>): specify the laboratory in which the registration is done (default = Roma)
+       b (batch=<value>): specify the batch to which the part belongs
+       x (barcode=<value>): specify the barcode of the part
+       s (serial=<value>): specify the serial number of the part
+       p (producer=<value>): specify the producer
+       t (type=<value>): specify the part type
+       l (lab=<value>): specify the laboratory in which the registration is done
        f (file=<value>): the filename of a CSV file formatted such as the barcodes are under the 
-         "Barcode" column while the tickness is given in mm in a column named "T (mm)".
-         The producer is expected in column "Producer" (1-12). An optional column
+         "Barcode" column while the type is given in a column named "Type".
+         The producer is expected in column "Producer". An optional column
          "Serial Number" is expected to contain the corresponding information.
          It can be left blank.
        o (output=<value>): the filename of the XML output file
        n (n=<value>): the number of barcodes to generate
        w (write): upload the XML file automatically at the end of the processing (requires --file)
-       u (user=<value>): the CERN username authorised to permanently write data to DB (default to current username)
+       u (user=<value>): the CERN username authorised to permanently write data to DB 
+         (default to current username)
        d (data=<value>): producer provided data to be associated to the part
        c (comment=<value>): operator comments
-       s (single): register single crystals
-       i (int2r): use test db
+       D (debug): activate debugging mode
+       i (int2r): use test database int2r
 
 ```
 
 ## 2. REGISTER 20 ARRAYS with consecutive barcodes 
 (example: starting from barcode 250)
 ```
-python3 registerMatrixBatch.py  -b TestBatch  -x 250 -p 8 -t 2 -l Roma -o ArrayTest.xml -n 20 -w -u <your CERN User>  -c '20 Fake arrays for test'
-[switch -b, -x, -p, -t, -l, -o, -n, -w, -u, -c]
+ python3 registerMTDPart.py -b TestBatch  -x 250 -p 8 -t 'LYSOMatrix #2' -l Roma -o 20Fake_Arrays.xml -n 20 -u <your CERN User>  -c '20 Fake arrays for test purpose' -w -i
+
+ [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -w, -i (this to write in int2r test DB)]
+
+
 ```
 ## 3. REGISTER ONE SINGLE CRYSTAL BAR
 **switch -s for Single Crystals (Bars)**
 ```
-python3 registerMatrixBatch.py -b TestBatch -x 4 -p 8 -t 1 -l Roma -o SingleXtalBar.xml -s -w -u <your CERN User> -c '1 Fake XtalBar test'
-[switch -b, -x, -p, -t, -l, -o, -s, -w, -u, -c]
+ python3 registerMTDPart.py -b TestBatch -x 4 -p 8 -t 'singleCrystal #1' -l Roma -o 1SingleXtalBar1.xml -u <your CERN User>  -c '1 Fake Xtal Bar just to test purpose' -w -i
+
+ [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -w, -i (this to write in int2r test DB)]
+
 ```
  
 ## 4. REGISTER 20 SINGLE CRYSTAL BARS with consecutive barcodes 
@@ -157,11 +170,13 @@ python3 registerMatrixBatch.py -b TestBatch -x 4 -p 8 -t 1 -l Roma -o SingleXtal
 
 **switch -s for Single Crystals (Bars)**
 ```
-python3 registerMatrixBatch.py -b TestBatch -x 250 -p 8 -t 2 -l Roma -o 20SingleXtalBars.xml -s -n 20 -w -u <your CERN User> -c '20 Fake Xtal Bars for test'
-[switch -b, -x, -p, -t, -l, -o, -s, -n, -w, -u, -c]
+ python3 registerMTDPart.py -b TestBatch  -x 250 -p 8 -t 'singleCrystal #2' -l Roma -o 20SingleXtalBars.xml -n 20 -u <your CERN User> -c '20 Fake Xtal Bars for test' -w -i
+
+ [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -w, -i (this to write in int2r test DB)]
+
 ```
 
-## 5. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch) 
+## 5. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch) - To Check -
 **Create csv file for LYSO Parts**
 
 ```
@@ -211,7 +226,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
  **switch -s for Single Crystals (Bars)**
 ```
-python3 registerMatrixBatch.py -b TestBatch -f LYSO_Parts_To_Register_MTDDB/To_Register_LYSO_Arrays_2022_10_08_14_09_56.csv -o 2Arrays_csv.xml -w -u <your CERN User> 
+python3 registerMTDPart.py -b TestBatch -f LYSO_Parts_To_Register_MTDDB/To_Register_LYSO_Arrays_2022_10_08_14_09_56.csv -o 2Arrays_csv.xml -w -u <your CERN User> 
 [switch -b, -f, -o, -w, -u if we want to insert LYSO Arrays]
 [switch -b, -f, -s, -o, -w, -u if we want to insert Single Crystal Bars]
 
@@ -221,6 +236,7 @@ python3 registerMatrixBatch.py -b TestBatch -f LYSO_Parts_To_Register_MTDDB/To_R
  **In order to ship data to CERN, you need to setup a tunnel as follows:**
 
 ```
+ ssh -Y <your-cern-username>@lxplus.cern.ch
  ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
 ```
 
@@ -238,6 +254,12 @@ python3 registerLYBenchData.py -f ArrayBench/lyDB_SiPM_Array.csv -a -u  <your CE
 python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <your CERN User>  
 ```
 # Register LYSO Mechanical Measurements
+ **In order to ship data to CERN, you need to setup a tunnel as follows:**
+
+```
+ ssh -Y <your-cern-username>@lxplus.cern.ch
+ ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
+```
 
 **switch -g if we want to register Galaxy data**
 
@@ -334,4 +356,4 @@ Set the proxy in the preferences:
      - or install an extension for proxy management and set a new socks5 proxy with localhost as host and 8080 as port.       
        Alternatively you might consider possible extensions like "FoxyProxy Standard" 
 
- 
+
