@@ -150,8 +150,8 @@ python3 registerMatrixBatch.py -b TestBatch -x 4 -p 8 -t 1 -l Roma -o SingleXtal
 
 **switch -s for Single Crystals (Bars)**
 ```
-./registerMatrixBatch.py -x 250 -p 1 -t 3 -b "TestBatch" -o output_file.xml -s -n 20  -u  <your CERN User>  
-     [switch -x, -p, -t, -b, -s, -n]
+python3 registerMatrixBatch.py -b TestBatch -x 250 -p 8 -t 2 -l Roma -o 20SingleXtalBars.xml -s -n 20 -w -u <your CERN User> -c '20 Fake Xtal Bars for test'
+[switch -b, -x, -p, -t, -l, -o, -s, -n, -w, -u, -c]
 ```
 
 ## 5. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch) 
