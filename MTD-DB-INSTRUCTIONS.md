@@ -101,6 +101,7 @@ PRE0000000017: Success
 ## 1. REGISTER ONE SINGLE ARRAY  
 (example: barcode 1 producer 1 type 3 batch TestBatch and comment '1Fake array just for test')
 
+`cd /home/cmsdaq/mtddbbin`
 ```
  python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -u <your CERN User>  -c '1Fake array just for test' -w -i
  [switch -b -x, -p, -t, -l, -o, -u, -c, -w, -i (this to write in int2r test DB)]
