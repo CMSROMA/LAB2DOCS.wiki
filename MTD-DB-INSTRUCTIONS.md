@@ -197,6 +197,12 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                  LYSO Part Type 1 = 3,75                                 
                  LYSO Part Type 2 = 3,00                                 
                  LYSO Part Type 3 = 2,40                                 
+ LYSOMatrix #1 for LYSO matrices of type 1 (3.75 mm nominal thickness)   
+ LYSOMatrix #2 for LYSO matrices of type 2 (3.00 mm nominal thickness)   
+ LYSOMatrix #3 for LYSO matrices of type 3 (2.40 mm nominal thickness)   
+ singleCrystal #1 for single bars 3.75 mm thick                          
+ singleCrystal #2 for single bars 3.00 mm thick                          
+ singleCrystal #3 for single bars 2.40 mm thick                          
 -------------------------------------------------------------------------
   pdata: fill with any information (tag/label/number) provided by vendor 
   serial number: this will be used during the production phase with same 
@@ -206,16 +212,17 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 How many LYSO Parts to register: 1
 ------> LYSO Part #: 1
 Producer: 1
-Type: 3,75
-Barcode: 1111222
-pdata - any number in tag/label/paper provided by vendor: AB4578
+Type: 3,75 (will be LYSOMatrix #1)
+Barcode: 23
+pdata - any number in tag/label/paper provided by vendor: test
 Serial number (to use in production phase for now leave it empty): 
-Comments: This is just an example
+Comments: test
 Location: Roma
 
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 ---- csv file to register LYSO Parts in MTDDB has been created: Bye Bye !! ----
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
 ```
  **Insert LYSO Part in DB**
 
