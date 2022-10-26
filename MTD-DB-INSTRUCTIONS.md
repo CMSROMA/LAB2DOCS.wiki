@@ -390,7 +390,7 @@ You need to place this two commands in a script that will get executed at login 
 
     k5start -b -f ~/.keytab -K 10 -l 7d -r CERN.CH -u username
 
-And with this, sir, you're good to go!
+And with this folks you're good to go!
 
 **On hpz4 this is done automatically for user mtdloadb, so you don't need to ever renew a token or input a password!**
 
