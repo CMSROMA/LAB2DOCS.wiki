@@ -386,7 +386,7 @@ Test if your keytab works. If you get no error message it means that everything 
 ### **The final step: FORGET about Kerberos**
 Now, this is the final step. We want the Kerberos token to be renewed automatically and the authentication done completely under the hood.
 
-You need to place this two commands in a script that will get executed at login or by a cronjob everyday under your user:
+You need to place this command in a script that will get executed at login or by a cronjob everyday under your user:
 
     k5start -b -f ~/.keytab -K 10 -l 7d -r CERN.CH -u username
 
