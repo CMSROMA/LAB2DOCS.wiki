@@ -349,7 +349,7 @@ Set the proxy in the preferences:
      - or install an extension for proxy management and set a new socks5 proxy with localhost as host and 8080 as port.       
        Alternatively you might consider possible extensions like "FoxyProxy Standard" 
 
-# Additional useful information: setup a keytab long term krb5 authentication 
+# Additional useful information: setup a keytab based long term krb5 authentication 
 
 ### **Entering the realm**
 Download the _CERN.CH_ realm configuration for Kerberos from [here](http://linux.web.cern.ch/linux/docs/krb5.conf) or from any lxplus machine and copy it all over!
