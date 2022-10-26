@@ -351,10 +351,11 @@ Set the proxy in the preferences:
 # Additional useful information: setup a keytab long term krb5 authentication 
 
 ## Entering the realm
-Download the _CERN.CH_ realm configuration for Kerberos from [here](http://linux.web.cern.ch/linux/docs/krb5.conf) and copy it all over!
+Download the _CERN.CH_ realm configuration for Kerberos from [here](http://linux.web.cern.ch/linux/docs/krb5.conf) or from any lxplus machine and copy it all over!
 
+    $ sudo cp -f /etc/krb5.conf /etc/krb5.conf.ori
     $ sudo cp -f ./krb5.conf /etc/krb5.conf
-
+    
 ## It's dangerous to go alone! Take your keys! 
 You need to generate the keytab for your *username@CERN.CH* in your home folder before proceeding your adventure.
     
