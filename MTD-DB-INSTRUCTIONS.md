@@ -7,7 +7,7 @@
 - [Read from OMS DB](#user-content-read-from-oms-db)
 - [X2Go Client to read OMS DB](#user-content-using-x2go-client-to-read-from-db)
 - [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
-- [Forget about kerberos](#user-content-additional-useful-information:-setup-a-keytab-long-term-krb5-authentication)
+- [Forget about kerberos](#user-content-entering-the-realm)
 
 # Preliminary information
 
@@ -351,13 +351,13 @@ Set the proxy in the preferences:
 
 # Additional useful information: setup a keytab long term krb5 authentication 
 
-## Entering the realm
+### **Entering the realm**
 Download the _CERN.CH_ realm configuration for Kerberos from [here](http://linux.web.cern.ch/linux/docs/krb5.conf) or from any lxplus machine and copy it all over!
 
     $ sudo cp -f /etc/krb5.conf /etc/krb5.conf.ori
     $ sudo cp -f ./krb5.conf /etc/krb5.conf
     
-## It's dangerous to go alone! Take your keys! 
+### **It's dangerous to go alone! Take your keys!** 
 You need to generate the keytab for your *username@CERN.CH* in your home folder before proceeding your adventure.
     
     $ ktutil
@@ -383,7 +383,7 @@ Test if your keytab works. If you get no error message it means that everything 
     
     $ kinit -kt .keytab username
 
-## Forget about Kerberos
+### **Forget about Kerberos**
 Now, this is the final step. We want the Kerberos token to be renewed automatically and the authentication done completely under the hood.
 
 You need to place this two commands in a script that will get executed on startup or by a cronjob everyday under your user:
