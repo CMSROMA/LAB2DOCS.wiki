@@ -383,7 +383,7 @@ Test if your keytab works. If you get no error message it means that everything 
     
     $ kinit -kt .keytab username
 
-### **Forget about Kerberos**
+### **The final step: FORGET about Kerberos**
 Now, this is the final step. We want the Kerberos token to be renewed automatically and the authentication done completely under the hood.
 
 You need to place this two commands in a script that will get executed at login or by a cronjob everyday under your user:
