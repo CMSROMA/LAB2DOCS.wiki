@@ -348,4 +348,47 @@ Set the proxy in the preferences:
      - or install an extension for proxy management and set a new socks5 proxy with localhost as host and 8080 as port.       
        Alternatively you might consider possible extensions like "FoxyProxy Standard" 
 
+# Additional useful information: setup a keytab long term krb5 authentication 
+
+## Entering the realm
+Download the _CERN.CH_ realm configuration for Kerberos from [here](http://linux.web.cern.ch/linux/docs/krb5.conf) and copy it all over!
+
+    $ sudo cp -f ./krb5.conf /etc/krb5.conf
+
+## It's dangerous to go alone! Take your keys! 
+You need to generate the keytab for your *username@CERN.CH* in your home folder before proceeding your adventure.
+    
+    $ ktutil
+    ktutil: addent -password -p username@CERN.CH -k 1 -e aes256-cts
+    ktutil: addent -password -p username@CERN.CH -k 1 -e arcfour-hmac-md5
+    ktutil: wkt .keytab
+    ktutil: q
+
+Check your file:
+
+    $ ktutil
+    ktutil: rkt .keytab
+    ktutil: list
+
+You should see something like this:
+
+    slot KVNO Principal
+    ---- ---- ---------------------------------------------------------------------
+       1    1                         username@CERN.CH
+       2    1                         username@CERN.CH
+
+Test if your keytab works. If you get no error message it means that everything is OK.
+    
+    $ kinit -kt .keytab username
+
+## Forget about Kerberos
+Now, this is the final step. We want the Kerberos token to be renewed automatically and the authentication done completely under the hood.
+
+You need to place this two commands in a script that will get executed on startup under your user:
+
+    k5start -b -f ~/.keytab -K 10 -l 7d -r CERN.CH -u username
+
+And with this, sir, you're good to go!
+
+On hpz4 this is done automatically for use mtdloadb, so you don't need to ever renew a token for this user
 
