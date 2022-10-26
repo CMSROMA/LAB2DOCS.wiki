@@ -392,5 +392,5 @@ You need to place this two commands in a script that will get executed on startu
 
 And with this, sir, you're good to go!
 
-On hpz4 this is done automatically for use mtdloadb, so you don't need to ever renew a token for this user
+*On hpz4 this is done automatically for use mtdloadb, so you don't need to ever renew a token for this user*
 
