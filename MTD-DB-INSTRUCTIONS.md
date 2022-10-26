@@ -392,5 +392,5 @@ You need to place this two commands in a script that will get executed at login 
 
 And with this folks you're good to go!
 
-**On hpz4 this is done automatically for user mtdloadb, so you don't need to EVER renew a token or input a password!**
+**On hpz4 this is done automatically for user mtdloadb at midnight, so you don't need to EVER renew a token or input a password!**
 
