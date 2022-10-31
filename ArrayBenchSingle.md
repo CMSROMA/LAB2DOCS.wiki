@@ -68,8 +68,8 @@ python3 testXYMover.py
 
 #  Turn on TOFPET
 
-- Switch on the TOFPET power: press the green "POWER" button in the white power unit inside the rack; the voltage is set by default to 12V.
-- Wait about 30 seconds for the system to warm up, until the current measured by the power unit is 1A.
+- Switch on the TOFPET power: press the green "POWER" button in the white power unit; the voltage is set by default to 12V.
+- Wait about 30 seconds for the system to warm up, until the current measured by the power unit is about 1.4A.
 - Connect TOFPET to pc:
 OPEN NEW TERMINAL
 ```
@@ -78,7 +78,7 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3
 ./connect_TOFPET.sh
 ```
 Note: keep this terminal always open.
-- Wait 60 min. for termal stability inside the box (within about 1/10 of degree).
+- Wait 60 min. for thermal stability inside the box (within about 1/10 of degree).
 NOTE: Wait 1 hour only the first time you turn on the system from scratch.
 
 #  Data acquisition
@@ -90,36 +90,32 @@ NOTE: Wait 1 hour only the first time you turn on the system from scratch.
 - Remove the Na22 radioactive source in its support from the box
 
 - Unplug / plug the crystal support in the TOFPET board:
-   * In order to unplug the support first remove the support of the Na22 radioactive source (and then plug it back at the end)
-   * Ask Francesco for instructions and recommendations on how to do unplug / plug the crystal in the support properly
-   * Plug the crystal bar support in the TOFPET board using the slot at the bottom. (BE VERY CAREFUL with the connector since the pins are very small and delicate!!!)
-   * Note: The reference crystal pixel should be already mounted on the other TOFPET board.
+   * Note: The reference crystal bar should be already mounted on the other TOFPET board and should not be touched.
+
+- Put back the Na22 source back in its support inside the box
 
 - **REMEMBER TO CLOSE THE BOX BEFORE STARTING ANY RUN !!!!**
 
 -  Turn on TOFPET (as in point 2):
    * turn-on the power
-   * wait 30 seconds to warm up, until the measured current is about 1A
+   * wait 30 seconds to warm up, until the measured current is about 1.4A
    * start the program "./connect_TOFPET.sh"
-- Wait 10 min. for system stability
 
-
-- Put back the Na22 source back in its support inside the box
+- Wait 15 min. for system stability
 
 - If not present, open the GUI:
 OPEN NEW TERMINAL (can use the same for following runs)
 ``` 
-cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET 
-~/startBenchGui.sh
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3
+./startBenchGui.sh
 ```
 - Once opened the GUI:    
-  * Select the BAR code  
+  * Select the BAR code for the array
   * For normal measurement make sure the Longitudinal scan box is not checked 
-
-
+  * Use the delay option in order to wait 15 min. before start
 
 NOTES:
-- typically you should only change the bar code (always keep 6 digits in the name). The run number will be automatically updated for every acquisition and used as label in the output file names.
+- typically you should only change the bar code. The run number will be automatically updated for every acquisition and used as label in the output file names.
 - the standard run sequence is:
    * PEDESTAL run (few seconds)
    * PHYSICS RUN (300 s)
