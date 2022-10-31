@@ -3,7 +3,7 @@
 - [Turn on xyz tables](#user-content-turn-on-cnc-motor)
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
 - [Data acquisition](#user-content-data-acquisition)
-- [Data Alignement](#user-content-alignement)
+- [Data Alignment](#user-content-alignment)
 - [Process data](#user-content-process-data)
 - [Data analysis](#user-content-data-analysis)
 - [Special runs](#user-content-special-runs)
@@ -123,7 +123,7 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
   * Select the Array code  (to skip a position insert -1)  
   * For normal measurement make sure the Longitudinal scan box is not checked 
   
-# Data Alignement
+# Data Alignment
 
 Edit config_main_array_0,1,2,3.txt and run_DAQ_multiarrays_align.py as needed  
 
