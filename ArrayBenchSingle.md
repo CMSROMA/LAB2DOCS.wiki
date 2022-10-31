@@ -273,7 +273,7 @@ AFTER DATA-TAKING:
    ```
 # Update the elog
 
-- Post a message on the arraybench elog ([elog](https://mtd-elog.web.cern.ch/tofpetbench/ , before Oct 2022 the page was used by the old TOFPET test bench for single bar measurement)):
+- Post a message on the arraybench ( [elog](https://mtd-elog.web.cern.ch/tofpetbench/) , before Oct 2022 the page was used by the old TOFPET test bench for single bar measurement) ):
   * run number (physics run), run type, bar code, configuration string
   * Light output measurements (at 511 keV peak): barCoinc peak 1
   * CTR (time resolution using pixel as reference): gaussian mean and sigma
