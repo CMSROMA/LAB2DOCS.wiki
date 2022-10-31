@@ -142,7 +142,7 @@ The new authentication key should be changed in ~/AutoProcess/setup.sh. Instead 
 Then restart the autoprocess service
 
 
-# Data Alignement
+# Data Alignment
 
 Edit config_main_array_1.txt and run_DAQ_multiarrays_align.py as needed  
 
