@@ -260,7 +260,7 @@ AFTER DATA-TAKING:
    cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
    source analysis/runCalib.sh
    ```
-# Overvoltage scan
+## Overvoltage scan
 
  To run an overvoltage scan edit file:
    ```
@@ -280,15 +280,16 @@ AFTER DATA-TAKING:
   * Time resolution (time resolution using time difference between two channels): gaussian mean and sigma
   * Example of elog entry:
 
-ARRAY000485 RUNS:  1011  -  
-LY_mean=     76.59  
-LY_RMS=      1.41  
-sigmaT_sigma_mean=     131.5 ps  
-sigmaT_sigma_RMS=       7.5 ps  
-CTR_sigma_mean=     201.3 ps  
-CTR_sigma_RMS=       7.2 ps  
-XT_mean=      0.07  
-XT_RMS=      0.01  
+ARRAY000405 RUNS: 202 - 
+LY_mean=     50.45
+LY_RMS=      1.21
+sigmaT_sigma_mean=     137.3 ps
+sigmaT_sigma_RMS=       5.8 ps
+CTR_sigma_mean=     179.0 ps
+CTR_sigma_RMS=       8.0 ps
+XT_mean=      0.02
+XT_RMS=      0.01
+http://10.0.0.33/ARRAYS/index.php?match=Run000202
 
 This is taken from MATTERMOST CERN [MATTER MOST - SIPM BENCH channel](https://mattermost.web.cern.ch/cms-roma-mtd/channels/sipm-bench)
 
