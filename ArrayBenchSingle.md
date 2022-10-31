@@ -4,6 +4,14 @@
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
 - [Data acquisition](#user-content-data-acquisition)
 - [Update airtable](#user-content-update-airtable)
+- [Data Alignement](#user-content-alignement)
+- [Process data](#user-content-process-data)
+- [Data analysis](#user-content-data-analysis)
+- [Special runs](#user-content-special-runs)
+  - [Calibration runs](#user-content-calibration-runs)
+  - [Overvoltage scan](#user-content-over)
+- [Update the elog](#user-content-update-the-elog)
+- [End of the day](#user-content-end-of-the-day)
 
 # Turn on cooling system
 
