@@ -122,7 +122,6 @@ NOTES:
    * PEDESTAL run (few seconds)
    The run numbers will be sequential.
 
-
 #  Update airtable
 
 When the maximum records value 1200 is reached do the following steps:
@@ -133,3 +132,170 @@ When the maximum records value 1200 is reached do the following steps:
 
 The new authentication key should be changed in ~/AutoProcess/setup.sh. Instead the appID should be changed into  ~/AutoProcess/runDB.py.
 Then restart the autoprocess service
+
+
+# Data Alignement
+
+Edit config_main_array_1.txt and run_DAQ_multiarrays_align.py as needed  
+
+Run daq:
+```
+python run_DAQ_multiarrays_align.py -c list_config_main_array.txt -o /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/data/align/LYSOARRAYALIGN_20xx_xx_xx -n 405
+```
+(substitute XXX with today's date)
+
+Find the range of run numbers in the output folder specified above (es. 1-34) 
+Create root files:
+```
+python process_runs.py -r 1-34 -d /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/data/align/LYSOARRAYALIGN_XXXX_XX_XX/
+```
+
+Analyze data:
+```
+python3 analysis/analyze_alignArray_with_barRef.py -i /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/data/align/LYSOARRAYALIGN_XXXX_XX_XX/ -o /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/data/align/LYSOARRAYALIGN_XXXX_XX_XX/
+```
+
+Check plots:
+display  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/data/align/LYSOARRAYALIGN_XXXX_XX_XX/*.png
+
+Finally edit run_DAQ_multiarrays.py with the positions of the arrays:
+```
+#xyz position of the center of the arrays (for example, position of bar 8 [counting from 0])                                                                          
+dict_array_x_y_z = {
+    0: np.array([18, 22, 0]),
+    #1: np.array([25.0, 25.0, 0.0])                                                                                                                                    
+    #2: np.array([216.1, 138.3, 23.]),                                                                                                                                 
+    #3: np.array([215.1, 42.5, 23.])                                                                                                                                   
+}
+```
+
+
+# Process data
+**THE PROCESS IS AUTOMATICALLY DONE, to check the status go on [airtable - Single Array Bench processing](https://airtable.com/)**  
+OPEN NEW TERMINAL (can use the same for following runs)
+
+- Process data:
+```
+python process_runs.py -r 1-34 -d /media/cmsdaq/ext/data/LYSOARRAYS_NEW/
+```
+NOTES:
+- indicate the range of all runs (pedestals and physics)
+
+
+# Data Analysis
+**THE ANALYSIS IS AUTOMATICALLY DONE, to check the status go on [airtable - Single Array Bench processing](https://airtable.com/)**  
+- Run analysis code:
+```  
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3
+python analysis/launch_analyze_run_array.py --firstRun 1 -i /media/cmsdaq/ext/data/LYSOARRAYS_NEW/ -o /media/cmsdaq/ext/data/LYSOARRAYS_NEW/RESULTS/ --arrayCode 0"
+```  
+NOTES:
+- indicate the PHYSICS run number (it is one minus the last run processed which should be a pedestal run) and the bar code.
+- the program will also analyze the corresponding PEDESTAL runs associated to the PHYSICS run.
+
+- Output:
+  * stored in /media/cmsdaq/ext/data/LYSOARRAYS_NEW/RESULTS/
+  * histo_RunXXXXXX_BARYYYYYY.root : histograms and canvases
+  * tree_RunXXXXXX_BARYYYYYY.root : measurements of light output and CTR stored in a root tree
+  * tree_RunXXXXXX_BARYYYYYY.root : measurements of light output and CTR stored in a root tree.
+  * the measurements with uncertainties are also printed out on airttable
+
+- Check fits on local pc (deprecated)
+```
+ display /media/cmsdaq/ext/data/LYSOARRAYS_NEW/RESULTS/*XXX*.png 
+``` 
+ (substitute XXX with run number)
+
+- Check fits on airtable:
+   * OPEN A NEW BROWSER
+   * go to [airtable](https://airtable.com/)
+   * open the Single Array bench page
+   * check for the result column and click on the link
+   * NOTE: substitute localhost with the PC ip 
+
+**After the processing is completed, always check the run and tag it as Validated or Failed**
+
+# Special runs
+
+## Calibration runs (TO BE CHECKED)
+
+Calibration runs have to be made when changing reference arrays
+
+BEFORE DATA-TAKING:
+- Edit file ``` /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/analysis/analyze_run_array_with_barRef.py``` 
+- Edit line L413 setting "default=0" for option applyCalib
+  ```
+  parser.add_option("-c", "--applyCalib", dest="applyCalib", default=1,
+                  help="apply calibrations")
+  ```
+
+DATA-TAKING:
+* Start with the ref. arrays in their default configuration and take 4 runs, shifting the arrays by one slot each time. 
+
+> Example: if the default configuraiton is:
+>
+>  * IARR0=405, IARR1=406, IARR2=407, IARR3=408
+>
+> then, the configuration for the second run will be:
+>
+>   * IARR0=408, IARR1=405, IARR2=406, IARR3=407
+>
+> And so on. 
+
+* Repeat the process with the arrays in the reversed position. The standard position has the bar code of the array facing the rear of the fridge, in the reversed position the bar code faces the fridge door and it is still visible (side up).
+
+AFTER DATA-TAKING:
+ * Edit ```/home/cmsd aq/Workspace/TOFPET/Timing-TOFPET2/analysis/makeCalib.py```
+ * Insert runs specifying run number, ref. and Reverse True/False position
+ * launch calibration:
+   ```
+   cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
+   source analysis/runCalib.sh
+   ```
+# Overvoltage scan
+
+ To run an overvoltage scan edit file:
+   ```
+   emacs -nw /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/run_DAQ_multiarrays.py
+   ```
+ comment/uncomment one of the following lines:
+   ```
+   #ov_values = [8,7,6,5,4,3] #V                                                                                                                         
+   ov_values = [8] #V    
+   ```
+# Update the elog
+
+- Post a message on the arraybench elog ([elog](https://mtd-elog.web.cern.ch/tofpetbench/ , before Oct 2022 the page was used by the old TOFPET test bench for single bar measurement)):
+  * run number (physics run), run type, bar code, configuration string
+  * Light output measurements (at 511 keV peak): barCoinc peak 1
+  * CTR (time resolution using pixel as reference): gaussian mean and sigma
+  * Time resolution (time resolution using time difference between two channels): gaussian mean and sigma
+  * Example of elog entry:
+
+ARRAY000485 RUNS:  1011  -  
+LY_mean=     76.59  
+LY_RMS=      1.41  
+sigmaT_sigma_mean=     131.5 ps  
+sigmaT_sigma_RMS=       7.5 ps  
+CTR_sigma_mean=     201.3 ps  
+CTR_sigma_RMS=       7.2 ps  
+XT_mean=      0.07  
+XT_RMS=      0.01  
+
+This is taken from MATTERMOST CERN [MATTER MOST - SIPM BENCH channel](https://mattermost.web.cern.ch/cms-roma-mtd/channels/sipm-bench)
+
+
+# End of the day
+- Turn off TOFPET:
+   * stop the program "./connect_TOFPET.sh" (CTRL-C in the terminal)
+   * turn-on the power (press green button)
+
+- Put the Na22 radioactive source inside the safe
+
+- Close the box
+
+- Leave the linux terminals used open for the next data taking
+
+- **Check if all the good run are tagged as validated on airtable**
+
+
