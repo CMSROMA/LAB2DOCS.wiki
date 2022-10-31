@@ -280,7 +280,7 @@ AFTER DATA-TAKING:
   * Time resolution (time resolution using time difference between two channels): gaussian mean and sigma
   * Example of elog entry:
 
-'''
+```
 ARRAY000405 RUNS: 202 - 
 LY_mean=     50.45
 LY_RMS=      1.21
@@ -291,7 +291,7 @@ CTR_sigma_RMS=       8.0 ps
 XT_mean=      0.02
 XT_RMS=      0.01
 http://10.0.0.33/ARRAYS/index.php?match=Run000202
-'''
+```
 
 This is taken from MATTERMOST CERN [MATTER MOST - SIPM BENCH channel](https://mattermost.web.cern.ch/cms-roma-mtd/channels/sipm-bench)
 
