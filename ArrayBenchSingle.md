@@ -59,18 +59,6 @@ cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/arduino/tablexy
 python3 testXYMover.py
 ```
 
-### To test the motors via a gui (TO BE TESTED):  
-OPEN NEW TERMINAL  
-ENLARGE THE TERMINAL TO ABOUTR HALF OF THE SCREEN  
-```
-cd  /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET/arduino/tablexy
-For MOTOR_0:
-python xyShell.py --port 8820
-For MOTOR_1:
-python xyShell.py --port 8821
-```
-A GUI will open.  
-At first, the "homing" procedure will be run (the guide moves to reach 0,0 position). Then you can test the movement of the table by changing x/y positions.
 
 **IMPORTANT:**
 
