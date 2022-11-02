@@ -9,7 +9,8 @@
 - [Data analysis](#user-content-data-analysis)
 - [Special runs](#user-content-special-runs)
   - [Calibration runs](#user-content-calibration-runs)
-  - [Overvoltage scan](#user-content-over)
+  - [Overvoltage scan](#user-content-overvoltage-scan)
+  - [Longitudinal scan](#user-content-longitudinal-scan)
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
 
