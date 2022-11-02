@@ -271,6 +271,17 @@ AFTER DATA-TAKING:
    #ov_values = [8,7,6,5,4,3] #V                                                                                                                         
    ov_values = [8] #V    
    ```
+
+# Longitudinal scan
+
+ Run a longitudinal scan checking the corresponding checkbox on the GUI and press Start Run <br>
+ After all data are processed and the summary for the individual runs are produced, run the script:
+   ```
+   cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3/
+   python3 analysis/launch_analyze_run_array_lscan_Bar0Missing.py --firstRun <first physics run of the scan> -i /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/RESULTS/ -o /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/RESULTS/ --arrayCode <array ID, ex. 405>
+   ```
+ *N.B.:* modified the script to work for Single Array bench, where bar 0 is not connected to TOFPET. 
+
 # Update the elog
 
 - Post a message on the arraybench ( [elog](https://mtd-elog.web.cern.ch/tofpetbench/) , before Oct 2022 the page was used by the old TOFPET test bench for single bar measurement) ):
