@@ -8,7 +8,8 @@
 - [Data analysis](#user-content-data-analysis)
 - [Special runs](#user-content-special-runs)
   - [Calibration runs](#user-content-calibration-runs)
-  - [Overvoltage scan](#user-content-over)
+  - [Overvoltage scan](#user-content-overvoltage-scan)
+  - [Longitudinal scan](#user-content-longitudinal-scan)
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
 
@@ -248,6 +249,15 @@ AFTER DATA-TAKING:
    #ov_values = [8,4] #V                                                                                                                           
    ov_values = [8] #V    
    ```
+# Longitudinal scan
+
+ Run a longitudinal scan checking the corresponding checkbox on the GUI and press Start Run <br>
+ After all data are processed and the summary for the individual runs are produced, run the script:
+   ```
+   cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
+   python analysis/launch_analyze_run_array_lscan.py --firstRun <first physics run of the scan> -i /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/RESULTS/ -o /data/cmsdaq/LYSOMULTIARRAYNEWLAB4ARRAYS/RESULTS/ --arrayCode <array ID, ex. 405>
+   ```
+
 # Update the elog
 
 - Post a message on the arraybench elog ([elog](https://mtd-elog.web.cern.ch/arraypbench/)):
