@@ -176,18 +176,16 @@ PRE0000000017: Success
 **Create csv file for LYSO Parts**
 
 ```
-+++++++++++++++++++++++++
-csv file for LYSO parts
-+++++++++++++++++++++++++
++++++++++++++++++++++++++++++++++++
+csv file for LYSO parts: Array&Bar
++++++++++++++++++++++++++++++++++++
 
 python3 CSV_To_Register_LYSO_Parts.py
-[Output: To_Register_LYSO_Arrays_2022_09_30_14_45_16.csv] if you wrote 'Arrays' as LYSO Part to register
-[Output: To_Register_LYSO_Bars_2022_09_30_14_45_16.csv] if you wrote 'Bars' as LYSO Part to register
+[Output: LYSO_Parts_2022_09_30_14_45_16.csv] 
 ```
  **Here is how the script behaves: the csv file will be create according to the given input**
 
 ```
-Please select the  LYSO PART to register (write Arrays or Bars): Arrays
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
    This script creates csv file to register LYSO Parts in MTDDB          
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -210,11 +208,19 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                  info as pdata (at the moment leave it empty
 -------------------------------------------------------------------------
                                                                          
-How many LYSO Parts to register: 1
+How many LYSO Parts to register: 2
 ------> LYSO Part #: 1
-Producer: 1
-Type: 3,75 (will be LYSOMatrix #1)
-Barcode: 23
+Producer: 10
+Type: LYSOMatrix #1
+Barcode: 100
+pdata - any number in tag/label/paper provided by vendor: 
+Serial number (to use in production phase for now leave it empty): 
+Comments: tets
+Location: Roma
+------> LYSO Part #: 2
+Producer: 10
+Type: singleCrystal #2
+Barcode: 101
 pdata - any number in tag/label/paper provided by vendor: test
 Serial number (to use in production phase for now leave it empty): 
 Comments: test
@@ -224,14 +230,12 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 ---- csv file to register LYSO Parts in MTDDB has been created: Bye Bye !! ----
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
+
 ```
  **Insert LYSO Part in DB**
 
- **switch -s for Single Crystals (Bars)**
 ```
-python3 registerMTDPart.py -b TestBatch -f LYSO_Parts_To_Register_MTDDB/To_Register_LYSO_Arrays_2022_10_08_14_09_56.csv -o 2Arrays_csv.xml -w -u <your CERN User> 
-[switch -b, -f, -o, -w, -u if we want to insert LYSO Arrays]
-[switch -b, -f, -s, -o, -w, -u if we want to insert Single Crystal Bars]
+python3 registerMTDPart.py -b TestBatch -f LYSO_Parts_2022_10_21_16_23_16.csv -o 2LYSO_Parts.xml -l Roma -u <your CERN User> -w -i
 ```
 
 # Register LYSO Optical Measurements
@@ -246,11 +250,12 @@ python3 registerMTDPart.py -b TestBatch -f LYSO_Parts_To_Register_MTDDB/To_Regis
 * switch -a for Array Bench measurements 
 * switch -p for PMT Bench measurements
 * switch -w for writing in DB
+* switch -i for writing in test DB (int2r)
 
 ```
-python3 registerLYBenchData.py -f TofpetBench/lyDB_SiPM_Tofpet.csv -t -u  <your CERN User>  
-python3 registerLYBenchData.py -f ArrayBench/lyDB_SiPM_Array.csv -a -u  <your CERN User>  
-python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <your CERN User>  
+python3 registerLYBenchData.py -f TofpetBench/lyDB_SiPM_Tofpet.csv -t -u  <your CERN User> -w -i 
+python3 registerLYBenchData.py -f ArrayBench/lyDB_SiPM_Array.csv -a -u  <your CERN User>  -w -i 
+python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <your CERN User>  -w -i 
 ```
 # Register LYSO Mechanical Measurements
  **In order to ship data to CERN, you need to setup a tunnel as follows:**
@@ -259,8 +264,28 @@ python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <yo
  ssh -Y <your-cern-username>@lxplus.cern.ch
  ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
 ```
+**Help for all available switch**
+```
+ python 3 register3DMeasurements.py -h  
 
-* switch -g if we want to register Galaxy data
+       ./register3DMeasurements.py 
+
+       h (help): shows this help
+       d (dryrun): activate debug mode (automatically set a dryrun)
+       f (file=<value>): sets the csv filename to read from
+       m (mitutoyo): sets the source of data as Mitutoyo
+       g (galaxy_array): sets the source of data as Galaxy3D (default)
+       b (galaxy_bar): sets the source of data as Galaxy3D for Single Crystal Bars
+       o (output=<value>): the filename of the XML output file
+       w (write): the CERN username authorised to permanently write data to DB 
+         (default to current username)
+       u (user=<value>): activate debug mode (automatically set a dryrun)
+       D (debug): activate debugging mode
+       i (int2r): use test database int2r
+
+```
+* switch -g if we want to register Galaxy data for Array
+* switch -b if we want to register Galaxy data for Bars
 * switch -m if we want to register Mitutoyo data
 * switch -d dryrun/debug: we see the xml output on the screen 
 * switch -o output file
@@ -268,16 +293,19 @@ python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <yo
 * switch -w write in DB
 
 
+
 ## Galaxy 
 ```
-python3 register3DMeasurements.py  -f 1Mis_OPT2_Array_2022_09_20_14_21_47.csv -g (Array)
-python3 register3DMeasurements.py  -f 1Mis_OPT2_Bar_2022_09_20_14_22_09.csv -g (Bar)
+python3 register3DMeasurements.py -d -f Array_2022_09_20_16_00_21.csv -o Array_2022_09_20_16_00_21.xml -g -u <your CERN User>  -w -i (Array)
+python3 register3DMeasurements.py -d -f 1110.csv -o 1110.xml -b -u <your CERN User>  -w -i (Bar)
+
 [swicth -d for dryrun/debug]
 ```
 
 ## Mitutoyo 
 ```
-python3 register3DMeasurements_new.py  -f MS3_Mitutoyo_Array.csv -m
+python3 register3DMeasurements.py -d -f MS3_Mitutoyo_Array.csv -o MS3_Mitutoyo_Array.xml -m  -u <your CERN User>  -w -i (Array/Bars)
+
 [swicth -d for dryrun/debug]
 ```
  
