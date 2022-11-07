@@ -12,7 +12,8 @@
 
 # MACHINE START
 
-* Start the machine from the switch on the cabinet on the machine left (IMPORTANT: ONLY AFTER STARTING COMPRESSOR SUPPLY!!!)
+* Start the machine from the switch on the cabinet on the machine left 
+  * **IMPORTANT: ONLY AFTER STARTING COMPRESSOR SUPPLY!!!**
 
 ![gal3](https://user-images.githubusercontent.com/5815049/200288666-c476cae1-3490-44d2-9399-e8ae84853619.png)
 
@@ -35,7 +36,7 @@
 5. File → Apri → Find the routine (File name: LYSO_array.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
 6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD” 
 
-# STARTING MEASUREMENT:
+# STARTING MEASUREMENT
 
 * Select everything (“Seleziona tutto” or Maiusc+F3)
 * Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
@@ -49,18 +50,18 @@
 
 The order is (as shown in the picture):
 
-* array1=array in the position (row,column)=(3,2) ; 
-* array2=array in the position (3,1); 
-* array3=array in the position (2,2); 
-* array4=array in the position (2,1);
-* array5=array in the position (1,2); 
-* array6=array in the position (1,1)) 
+* array1=array in the position (row,column)=(3,2)  
+* array2=array in the position (3,1) 
+* array3=array in the position (2,2) 
+* array4=array in the position (2,1)
+* array5=array in the position (1,2) 
+* array6=array in the position (1,1) 
 
 ![gal5](https://user-images.githubusercontent.com/5815049/200290624-ab85a084-b2fa-4a9e-9df5-6913a335867e.png)
 
 
+# AFTER THE MEASUREMENT
 
-# AFTER THE MEASUREMENT:
 * Bring the probe manually to a safe position
 * Turn the machine OFF
 * Turn the compressor supply OFF from the valve (ONLY AFTER TURNING OFF THE MACHINE)
