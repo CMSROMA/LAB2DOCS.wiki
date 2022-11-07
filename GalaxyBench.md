@@ -19,7 +19,8 @@
 
 * When the light on the controller are stable, press and hold “MACH.START” button (Only lights on: Jog Mode on MACH, SLOW, MOVEMENTS; PROBES ENABLE)
 
-* If the machine doesn’t start, check the safety buttons are unlocked. There are two of them: one on the cabinet on the left, one on the controller
+* If the machine doesn’t start, check the safety buttons are unlocked. 
+  * There are two of them: one on the cabinet on the left, one on the controller
 
 * Place the grid and the probe on the right position
 
