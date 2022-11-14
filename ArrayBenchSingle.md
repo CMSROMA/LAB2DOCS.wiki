@@ -29,6 +29,7 @@ sudo service autoprocess start
 to check the status do:
 ```
 sudo service autoprocess status
+```
 
 # Turn on cooling system
 
