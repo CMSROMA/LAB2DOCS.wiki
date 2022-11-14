@@ -1,4 +1,5 @@
 # Table of Contents
+- [Restart Autoprocess](#user-content-restart-autoprocess)
 - [Turn on cooling system](#user-content-turn-on-cooling-system)
 - [Turn on xy tables](#user-content-turn-on-xy-tables)
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
@@ -13,6 +14,21 @@
   - [Longitudinal scan](#user-content-longitudinal-scan)
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
+
+# Restart Autoprocess
+how to restart automatic process
+OPEN NEW TERMINAL
+```
+sudo service autoprocess stop
+ps aux | grep process.py
+```
+kill all process if any, then:  
+```
+sudo service autoprocess start
+```
+to check the status do:
+```
+sudo service autoprocess status
 
 # Turn on cooling system
 
@@ -74,6 +90,7 @@ python3 testXYMover.py
 - IN CASE THE XY STOPS AND MAKES A STRANGE NOISE, IMMEDIATELY UNPLUG THE POWER (CABLE WITH "GUIDA MOBILE" LABEL). STOP THE GRBLSERVERS, PLUG THE POWER CABLE BACK AND RESTART FROM THE BEGINNING.
 
 - IN CASE, THE XY TABLE DOES NOT WORK DURING A RUN (NO RESPONSE, BUT WITHOUT MAKING NOISE) SIMPLY STOP AND RESTART THE SERVER AND TRY AGAIN.
+
 
 #  Turn on TOFPET
 
