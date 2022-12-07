@@ -314,6 +314,7 @@ python3 register3DMeasurements.py -d -f MS3_Mitutoyo_Array.csv -o MS3_Mitutoyo_A
 
 To get arrays and single crystal bars information:
 
+From Lab workstation:
 1. `Open X2Go and select the session:` (already installed on workstation with proxy properly set)
    * click on hpz4 small window on right side
    * select session  (mtd)
@@ -324,11 +325,20 @@ To get arrays and single crystal bars information:
 ```
 ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
 ```
-3. `Open Firefox to navigate`
+
+3. `Open Firefox to navigate.`<br> `Change Firefox proxy settings:`
+
 4. `Go to OMS MTD section web page` ([https://vocms0184.cern.ch/mtd](https://vocms0184.cern.ch/mtd)):
 
    * [List of LYSO parts](https://vocms0184.cern.ch/mtd/test/no_controller)
    * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
+
+From your PC:
+   * Same as above, except that you should edit Firefox proxy settings:
+      * Select "Manual configuration"
+      * Host SOCKS: localhost
+      * Port: 8080
+      * Select "SOCKS v5"
 
 # Additional useful information: how to use X2Go for the workstation
  
