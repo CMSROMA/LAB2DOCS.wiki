@@ -335,10 +335,7 @@ ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
 
 From your PC:
    * Same as above, except that you should edit Firefox proxy settings:
-      * Select "Manual configuration"
-      * Host SOCKS: localhost
-      * Port: 8080
-      * Select "SOCKS v5"
+     
 
 # Additional useful information: how to use X2Go for the workstation
  
