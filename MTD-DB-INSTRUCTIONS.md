@@ -314,7 +314,7 @@ python3 register3DMeasurements.py -d -f MS3_Mitutoyo_Array.csv -o MS3_Mitutoyo_A
 
 To get arrays and single crystal bars information:
 
-From Lab workstation:
+**From Lab workstation:**
 1. `Open X2Go and select the session:` (already installed on workstation with proxy properly set)
    * click on hpz4 small window on right side
    * select session  (mtd)
@@ -326,15 +326,26 @@ From Lab workstation:
 ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
 ```
 
-3. `Open Firefox to navigate.`<br> `Change Firefox proxy settings:`
+3. `Open Firefox to navigate.`
 
 4. `Go to OMS MTD section web page` ([https://vocms0184.cern.ch/mtd](https://vocms0184.cern.ch/mtd)):
 
    * [List of LYSO parts](https://vocms0184.cern.ch/mtd/test/no_controller)
    * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
 
-From your PC:
-   * Same as above, except that you should edit Firefox proxy settings (see [Setting Proxy](#user-content-how-setup-proxy-to-read-db))
+**From your PC:**
+1. `from a terminal  open a tunnel to CERN`
+
+```
+ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
+```
+
+2. `Edit proxy settings of your system (MAC user) or browser (others) as shown in [Setting Proxy](#user-content-how-setup-proxy-to-read-db)`
+3. `Go to OMS MTD section web page` ([https://vocms0184.cern.ch/mtd](https://vocms0184.cern.ch/mtd)):
+
+   * [List of LYSO parts](https://vocms0184.cern.ch/mtd/test/no_controller)
+   * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
+
      
 
 # Additional useful information: how to use X2Go for the workstation
