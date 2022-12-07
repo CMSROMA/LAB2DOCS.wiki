@@ -334,7 +334,7 @@ ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
    * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
 
 From your PC:
-   * Same as above, except that you should edit Firefox proxy settings:
+   * Same as above, except that you should edit Firefox proxy settings (see [Setting Proxy](#user-content-how-setup-proxy-to-read-db))
      
 
 # Additional useful information: how to use X2Go for the workstation
