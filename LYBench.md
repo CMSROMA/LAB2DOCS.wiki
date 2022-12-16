@@ -195,7 +195,7 @@ Typical configuration:
 Conf SOURCE  
 Nevt 50000  
 Spill 10000  
-Interspill 0  
+Interspill 2  
 LEDSCAN **not** checked  
 Crystal BAR0**** (your BAR ID)
 MeasCond WS3-NW-NC-P2-SL-H* (H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1))  
