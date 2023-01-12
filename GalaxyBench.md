@@ -64,7 +64,7 @@ Raw data are saved as "barcode_day-time.TXT" format in the directory C:\Users\An
 
 * Open Windows command prompt 
 * Go to the directory -> cd C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
-* Copy raw data in the workstation hpz4 -> pscp -P 3333 *.TXT cmsdaq@pccmsdaq.roma1.infn.it://data/cmsdaq/DimensionBench/Arrays/ArrayData
+* Copy raw data in the workstation hpz4 -> pscp -P 3333 *.TXT ************://data/cmsdaq/DimensionBench/Arrays/ArrayData
 * Copy raw data from dir Array to dir Processati -> pscp *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 * Delete raw data from dir Array -> del *.TXT
 
@@ -75,3 +75,4 @@ Raw data are saved as "barcode_day-time.TXT" format in the directory C:\Users\An
 * Turn the compressor supply OFF from the valve (ONLY AFTER TURNING OFF THE MACHINE)
 
 
+************ see path in txt file "INSTRUZIONI" in C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO
