@@ -59,6 +59,14 @@ The order is (as shown in the picture):
 
 ![gal5](https://user-images.githubusercontent.com/5815049/200290624-ab85a084-b2fa-4a9e-9df5-6913a335867e.png)
 
+# COPY RAW DATA IN WORKSTATION HPZ4
+Raw data are saved as "barcode_day-time.TXT" format in the directory C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
+
+* Open Windows command prompt 
+* Go to the directory -> cd C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
+* Copy raw data in the workstation hpz4 -> pscp -P 3333 *.TXT cmsdaq@pccmsdaq.roma1.infn.it://data/cmsdaq/DimensionBench/Arrays/ArrayData
+* Copy raw data from dir Array to dir Processati -> pscp *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
+* Delete raw data from dir Array -> del *.TXT
 
 # AFTER THE MEASUREMENT
 
