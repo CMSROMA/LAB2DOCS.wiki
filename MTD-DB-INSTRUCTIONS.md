@@ -64,6 +64,9 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 [cmsdaq@hpz4 ~]$ 
 ```
 # Register LYSO Parts
+
+ **NOW WE DON'T NEED ANY TUNNEL SO SKIP THIS PART AN GO TO 1. REGISTER ONE SINGLE ARRAY**
+
  **In order to ship data to CERN, you need to setup a tunnel as follows:**
 
  **1. Open a terminal and login on lxplus**
@@ -73,6 +76,7 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 **2. From the same lxplus terminal open a tunnel to dbloader**
 
  `ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch`
+
 
  ### LYSO Parts: Arrays/Single Crystals
 ```
