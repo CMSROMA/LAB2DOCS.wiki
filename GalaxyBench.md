@@ -63,11 +63,23 @@ The order is (as shown in the picture):
 Raw data are saved as "barcode_day-time.TXT" format in the directory C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
 
 * Open Windows command prompt 
-* Go to the directory -> cd C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
-* Copy raw data in the workstation hpz4 -> pscp -P 3333 *.TXT cmsdaq@pccmsdaq01.roma1.infn.it://data/cmsdaq/DimensionBench/Arrays/ArrayData
-* Copy raw data from dir Array to dir Processati -> pscp *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
-* Delete raw data from dir Array -> del *.TXT
+* Go to the directory Array
 
+```
+cd C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
+```
+* Copy raw data in the workstation hpz4
+```
+pscp -P 3333 *.TXT cmsdaq@pccmsdaq01.roma1.infn.it://data/cmsdaq/DimensionBench/Arrays/ArrayData
+```
+* Copy raw data from dir Array to dir Processati
+```
+pscp *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
+```
+* Delete raw data from dir Array 
+```
+del *.TXT
+```
 # AFTER THE MEASUREMENT
 
 * Bring the probe manually to a safe position
