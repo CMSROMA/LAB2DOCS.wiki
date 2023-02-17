@@ -68,9 +68,9 @@ Raw data are saved as "barcode_day-time.TXT" format in the directory C:\Users\An
 ```
 cd C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
 ```
-* Copy raw data in the workstation hpz4
+* Copy raw data in the workstation hpz4: directory ArrayData_tmp
 ```
-pscp -P 3333 *.TXT cmsdaq@pccmsdaq01.roma1.infn.it://data/cmsdaq/DimensionBench/Arrays/ArrayData
+pscp -P 3333 *.TXT cmsdaq@pccmsdaq01.roma1.infn.it://data/cmsdaq/DimensionBench/Arrays/ArrayData_tmp
 ```
 * Copy raw data from dir Array to dir Processati
 ```
