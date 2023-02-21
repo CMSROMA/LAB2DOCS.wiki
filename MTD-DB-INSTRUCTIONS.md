@@ -288,6 +288,18 @@ python3 registerLYBenchData.py -f TofpetBench/lyDB_SiPM_Tofpet.csv -t -u  <your 
 python3 registerLYBenchData.py -f ArrayBench/lyDB_SiPM_Array.csv -a -u  <your CERN User>  -w -i 
 python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <your CERN User>  -w -i 
 ```
+
+## 6. SYNC PARTS LIST ON AIRTABLE
+
+After registration of parts on OMS DB, you must update the list of parts on AirTable *BEFORE* any measurement of the part properties.
+From the workstation (HPZ4):
+
+```
+cd /home/cmsdaq/AirTableTools
+./registerNewPartsFromCDB.sh
+```
+
+
 # Register LYSO Mechanical Measurements
  **In order to ship data to CERN, you need to setup a tunnel as follows:**
 
@@ -304,7 +316,7 @@ python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <yo
        h (help): shows this help
        d (dryrun): activate debug mode (automatically set a dryrun)
        f (file=<value>): sets the csv filename to read from
-       m (mitutoyo): sets the source of data as Mitutoyo
+       m (Mitutoyo): sets the source of data as Mitutoyo
        g (galaxy_array): sets the source of data as Galaxy3D (default)
        b (galaxy_bar): sets the source of data as Galaxy3D for Single Crystal Bars
        o (output=<value>): the filename of the XML output file
@@ -330,14 +342,14 @@ python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <yo
 python3 register3DMeasurements.py -d -f Array_2022_09_20_16_00_21.csv -o Array_2022_09_20_16_00_21.xml -g -u <your CERN User>  -w -i (Array)
 python3 register3DMeasurements.py -d -f 1110.csv -o 1110.xml -b -u <your CERN User>  -w -i (Bar)
 
-[swicth -d for dryrun/debug]
+[switch -d for dryrun/debug]
 ```
 
 ## Mitutoyo 
 ```
 python3 register3DMeasurements.py -d -f MS3_Mitutoyo_Array.csv -o MS3_Mitutoyo_Array.xml -m  -u <your CERN User>  -w -i (Array/Bars)
 
-[swicth -d for dryrun/debug]
+[switch -d for dryrun/debug]
 ```
  
 
