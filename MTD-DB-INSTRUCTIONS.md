@@ -7,8 +7,8 @@
 - [Read from OMS DB](#user-content-read-from-oms-db)
 - [X2Go Client to read OMS DB](#user-content-using-x2go-client-to-read-from-db)
 - [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
-- [Forget about kerberos](#additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
-- [Obsolete instructions](#obsolete-instructions)
+- [Forget about Kerberos](#additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
+- [Obsolete Instructions](#obsolete-instructions)
 
 # Preliminary information
 
