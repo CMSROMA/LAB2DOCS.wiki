@@ -93,7 +93,7 @@ Operation summary:
 PRE0000000017: Success
 ```
 
-BEFORE taking measurements for new parts registered on OMS DB, you should first SYNC AIRTABLE part list (see Sec #sync-part-list-on-airtable)
+**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see Sec (#sync-part-list-on-airtable))
 
 **Convention used to define crystal type**
 ```
