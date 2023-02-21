@@ -263,7 +263,7 @@ python3 registerLYBenchData.py -f ArrayBench/lyDB_SiPM_Array.csv -a -u  <your CE
 python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <your CERN User>  -w -i 
 ```
 
-## 6. SYNC PARTS LIST ON AIRTABLE
+## 6. SYNC PART LIST ON AIRTABLE
 
 After registration of parts on OMS DB, you must update the list of parts on AirTable *BEFORE* any measurement of the part properties.
 From the workstation (HPZ4):
