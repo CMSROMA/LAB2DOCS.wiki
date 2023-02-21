@@ -8,6 +8,7 @@
 - [X2Go Client to read OMS DB](#user-content-using-x2go-client-to-read-from-db)
 - [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
 - [Forget about kerberos](#additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
+- [Obsolete instructions](#obsolete-instructions)
 
 # Preliminary information
 
@@ -17,7 +18,7 @@
 
 > **User must be authorised** (please contact giovanni.organtini@roma1.infn.it for that must declare you as belonging to the CERN e-group cms-mtd-db in https://e-groups.cern.ch/e-groups/)
 
-* **hpz4 dedicated machine** (Mac PC in lab) with  miniconda installed and the environment “mtddb” created/maintened)
+* **hpz4 dedicated machine** (Mac PC in lab) with  miniconda installed and the environment “mtddb” created/maintained)
 ```
 +++++++++++++++++++++++++
   hpz4 workstation INFO
@@ -45,7 +46,7 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
 # Login on workstation
 
-* Connect to INFN VPN if working remotly
+* Connect to INFN VPN if working remotely
 * Login to workstation
 ```
  ssh -p3333 cmsdaq@pccmsdaq01.roma1.infn.it 
@@ -65,56 +66,17 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 ```
 # Register LYSO Parts
 
- **NOW WE DON'T NEED ANY TUNNEL SO SKIP THIS PART AN GO TO 1. REGISTER ONE SINGLE ARRAY**
-
- **In order to ship data to CERN, you need to setup a tunnel as follows:**
-
- **1. Open a terminal and login on lxplus**
-
- `ssh -Y <your-cern-username>@lxplus.cern.ch`
-
-**2. From the same lxplus terminal open a tunnel to dbloader**
-
- `ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch`
-
-
- ### LYSO Parts: Arrays/Single Crystals
-```
-* Using the switch -w (=write) (this is not included in the examples so you can test them in a safe mode without writing on DB) the XML file is automatically generated&transfered to dbloader to be loaded on DB
-* The script try to transfer the first file: if it fails is because the tunnel is not open so it opens it and try with another attempt
-* This is the reason why it could ask the pwd three times (the pwd is the one you are using at CERN):
-	1. to open the tunnel
-	2. to start the transfer session
-	3. to terminate the transfer session 
-* The switch -u sets the user who is doing the operation: the user has to be your same CERN username and it's needed:
-        1. to register the operation you are doing 
-        2. to open the tunnel   
-* At the end of the session an automatic check of all barcodes sent is done reading data from DB
-* In case of SUCCESS you will get this output message:
-```
-```
-File uploaded...waiting for completion...done ed...waiting for completion...  
-.....!    SUCCESS    
-done
-=== terminating session...
-Exit request sent.
-Operation summary:
-PRE0000000017: Success
-```
-**Depending on which LYSO parts to register and the way to insert them in the DB, below are listed few examples explaining how to do:**
+You can insert two types of LYSO parts: bars and arrays. If you have multiple parts of the same type, you can upload them one-by-one or all at once.
+**Below are listed few examples explaining how to do:**
 
 ## 1. REGISTER ONE SINGLE ARRAY  
 (example: barcode 1 producer 1 type 3 batch TestBatch and comment '1Fake array just for test')
 
-`cd /home/cmsdaq/mtddbbin`
+From Workstation (HPZ4):
 
-**Obsolete**
 ```
- python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -u <your CERN User>  -c '1Fake array just for test' -w -i 
- [switch -b -x, -p, -t, -l, -o, -u, -c, -d, -w, -i (this to write in int2r test DB)]
- ```
-**New command to use**
-```
+cd /home/cmsdaq/mtddbbin
+
  python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -c '1Fake array just for test'  -d 'pdata info' -w -T mtdloadb
  [switch -b -x, -p, -t, -l, -o, -u, -c, -d, -w, -i (this to write in int2r test DB)]
  ```
@@ -158,6 +120,19 @@ PRE0000000017: Success
        c (comment=<value>): operator comments
        D (debug): activate debugging mode
        i (int2r): use test database int2r
+```
+* At the end of the session an automatic check of all barcodes sent is done reading data from DB
+* In case of SUCCESS you will get this output message:
+```
+
+```
+File uploaded...waiting for completion...done ed...waiting for completion...  
+.....!    SUCCESS    
+done
+=== terminating session...
+Exit request sent.
+Operation summary:
+PRE0000000017: Success
 ```
 
 ## 2. REGISTER 20 ARRAYS with consecutive barcodes 
@@ -481,5 +456,44 @@ You need to place this command in a script that will get executed at login or by
 
 And with this folks you're good to go!
 
+# Obsolete Instructions
+
+OPEN SSH TUNNEL
+
 **On hpz4 this is done automatically for user mtdloadb at midnight, so you don't need to EVER renew a token or input a password!**
 
+ **NOW WE DON'T NEED ANY TUNNEL SO SKIP THIS PART AN GO TO 1. REGISTER ONE SINGLE ARRAY**
+
+ **In order to ship data to CERN, you need to setup a tunnel as follows:**
+
+ **1. Open a terminal and login on lxplus**
+
+ `ssh -Y <your-cern-username>@lxplus.cern.ch`
+
+**2. From the same lxplus terminal open a tunnel to dbloader**
+
+ `ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch`
+
+
+ ### LYSO Parts: Arrays/Single Crystals
+```
+* Using the switch -w (=write) (this is not included in the examples so you can test them in a safe mode without writing on DB) the XML file is automatically generated&transfered to dbloader to be loaded on DB
+* The script try to transfer the first file: if it fails is because the tunnel is not open so it opens it and try with another attempt
+* This is the reason why it could ask the pwd three times (the pwd is the one you are using at CERN):
+	1. to open the tunnel
+	2. to start the transfer session
+	3. to terminate the transfer session 
+* The switch -u sets the user who is doing the operation: the user has to be your same CERN username and it's needed:
+        1. to register the operation you are doing 
+        2. to open the tunnel   
+* At the end of the session an automatic check of all barcodes sent is done reading data from DB
+* In case of SUCCESS you will get this output message:
+```
+
+REGISTER A SINGLE ARRAY ON TEST DB
+
+**Obsolete**
+```
+ python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -u <your CERN User>  -c '1Fake array just for test' -w -i 
+ [switch -b -x, -p, -t, -l, -o, -u, -c, -d, -w, -i (this to write in int2r test DB)]
+ ```
