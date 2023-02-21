@@ -1,4 +1,4 @@
-# Table of Contents
+r# Table of Contents
 - [Preliminary Infos](#preliminary-information)
 - [Login on workstation](#login-on-workstation)
 - [How to register LYSO Parts](#user-content-register-lyso-parts)
@@ -239,77 +239,55 @@ cd /home/cmsdaq/AirTableTools
 The synchronization is automatically done every night at 23:59, so you may skip this step if you don't want to measure the new LYSO parts the same day.
 
 # Register LYSO Optical Measurements
- **In order to ship data to CERN, you need to setup a tunnel as follows:**
 
-
- `ssh -Y <your-cern-username>@lxplus.cern.ch`
-
- `ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch`
-
-* switch -t for Tofpet Bench measurements
-* switch -a for Array Bench measurements 
-* switch -p for PMT Bench measurements
-* switch -w for writing in DB
-* switch -i for writing in test DB (int2r)
+Optical measurements of LYSO parts properties are automatically uploaded on OMS DB every night. 
+The summary of the measurement of the day is stored in a .csv file named after the day the measurements were taken (format: YYYY_MM_DD.csv).
+The uploaded files are stored on the workstation in:
 
 ```
-python3 registerLYBenchData.py -f TofpetBench/lyDB_SiPM_Tofpet.csv -t -u  <your CERN User> -w -i 
-python3 registerLYBenchData.py -f ArrayBench/lyDB_SiPM_Array.csv -a -u  <your CERN User>  -w -i 
-python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <your CERN User>  -w -i 
+/home/cmsdaq/MTDDB/uploader/files_uploaded/udoodaq01   (Absolute LY and DT of LYSO bars - PMT bench)
+/home/cmsdaq/MTDDB/uploader/files_uploaded/pccmsdaq01  (Relative LY,XT,sigmaT of LYSO arrays grease-coupled with SiPMs - Single Array bench)
+/home/cmsdaq/MTDDB/uploader/files_uploaded/pccmsdaq03  (Relative LY,XT,sigmaT of LYSO arrays dry-coupled with SiPMs - Array bench)
+```
+
+If the automatic upload did not work, un-sended files should be saved in the files_to_upload directory of the workstation:
+```
+/home/cmsdaq/MTDDB/uploader/files_to_upload/udoodaq01   (Absolute LY and DT of LYSO bars - PMT bench)
+/home/cmsdaq/MTDDB/uploader/files_to_upload/pccmsdaq01  (Relative LY,XT,sigmaT of LYSO arrays grease-coupled with SiPMs - Single Array bench)
+/home/cmsdaq/MTDDB/uploader/files_to_upload/pccmsdaq03  (Relative LY,XT,sigmaT of LYSO arrays dry-coupled with SiPMs - Array bench)
+```
+
+If there are files in any of these directories, you can manually launch the upload running the corresponding script:
+```
+cd /home/cmsdaq/MTDDB/uploader/
+python3 upload-udoodaq01.py    (to upload PMT bench measurements)
+python3 upload-pccmsdaq01.py   (to upload Single Array bench measurements)
+python3 upload-pccmsdaq03.py   (to upload Array bench measurements)
 ```
 
 # Register LYSO Mechanical Measurements
- **In order to ship data to CERN, you need to setup a tunnel as follows:**
+
+Measurements of LYSO parts dimensions are automatically uploaded on OMS DB every night. 
+The summary of the measurement of the day is stored in a .csv file named after the day the measurements were taken (format: YYYY_MM_DD.csv).
+The uploaded files are stored on the workstation in:
 
 ```
- ssh -Y <your-cern-username>@lxplus.cern.ch
- ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
-```
-**Help for all available switch**
-```
- python 3 register3DMeasurements.py -h  
-
-       ./register3DMeasurements.py 
-
-       h (help): shows this help
-       d (dryrun): activate debug mode (automatically set a dryrun)
-       f (file=<value>): sets the csv filename to read from
-       m (Mitutoyo): sets the source of data as Mitutoyo
-       g (galaxy_array): sets the source of data as Galaxy3D (default)
-       b (galaxy_bar): sets the source of data as Galaxy3D for Single Crystal Bars
-       o (output=<value>): the filename of the XML output file
-       w (write): the CERN username authorised to permanently write data to DB 
-         (default to current username)
-       u (user=<value>): activate debug mode (automatically set a dryrun)
-       D (debug): activate debugging mode
-       i (int2r): use test database int2r
-
-```
-* switch -g if we want to register Galaxy data for Array
-* switch -b if we want to register Galaxy data for Bars
-* switch -m if we want to register Mitutoyo data
-* switch -d dryrun/debug: we see the xml output on the screen 
-* switch -o output file
-* switch -u user
-* switch -w write in DB
-
-
-
-## Galaxy 
-```
-python3 register3DMeasurements.py -d -f Array_2022_09_20_16_00_21.csv -o Array_2022_09_20_16_00_21.xml -g -u <your CERN User>  -w -i (Array)
-python3 register3DMeasurements.py -d -f 1110.csv -o 1110.xml -b -u <your CERN User>  -w -i (Bar)
-
-[switch -d for dryrun/debug]
+/home/cmsdaq/MTDDB/uploader/files_uploaded/galaxy-bars   (Measurements of LYSO bars dimensions)
+/home/cmsdaq/MTDDB/uploader/files_uploaded/galaxy-arrays (Measurements of LYSO arrays dimensions)
 ```
 
-## Mitutoyo 
+If the automatic upload did not work, un-sended files should be saved in the files_to_upload directory of the workstation:
 ```
-python3 register3DMeasurements.py -d -f MS3_Mitutoyo_Array.csv -o MS3_Mitutoyo_Array.xml -m  -u <your CERN User>  -w -i (Array/Bars)
+/home/cmsdaq/MTDDB/uploader/files_to_upload/galaxy-bars   (Measurements of LYSO bars dimensions)
+/home/cmsdaq/MTDDB/uploader/files_to_upload/galaxy-arrays (Measurements of LYSO arrays dimensions)
+```
 
-[switch -d for dryrun/debug]
+If there are files in any of these directories, you can manually launch the upload running the corresponding script:
 ```
- 
+cd /home/cmsdaq/MTDDB/uploader/
+python3 upload-galaxy-bars.py     (to upload measurmements of LYSO bar dimensions)
+python3 upload-galaxy-arrays.py   (to upload measurmements of LYSO array dimensions)
+``` 
 
 # Read from OMS DB
 
@@ -484,4 +462,56 @@ python3 registerMTDPart.py -b TestBatch  -x 250 -p 8 -t 'LYSOMatrix #2' -l Roma 
 ```
  python3 registerMTDPart.py -b TestBatch  -x 250 -p 8 -t 'singleCrystal #2' -l Roma -o 20SingleXtalBars.xml -n 20 -u <your CERN User> -c '20 Fake Xtal Bars for test' -w -i 
  [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
+```
+
+## REGISTER GALAXY/MITUTOYO MEASUREMENTS
+ **In order to ship data to CERN, you need to setup a tunnel as follows:**
+
+```
+ ssh -Y <your-cern-username>@lxplus.cern.ch
+ ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch
+```
+**Help for all available switch**
+```
+ python 3 register3DMeasurements.py -h  
+
+       ./register3DMeasurements.py 
+
+       h (help): shows this help
+       d (dryrun): activate debug mode (automatically set a dryrun)
+       f (file=<value>): sets the csv filename to read from
+       m (Mitutoyo): sets the source of data as Mitutoyo
+       g (galaxy_array): sets the source of data as Galaxy3D (default)
+       b (galaxy_bar): sets the source of data as Galaxy3D for Single Crystal Bars
+       o (output=<value>): the filename of the XML output file
+       w (write): the CERN username authorised to permanently write data to DB 
+         (default to current username)
+       u (user=<value>): activate debug mode (automatically set a dryrun)
+       D (debug): activate debugging mode
+       i (int2r): use test database int2r
+
+```
+* switch -g if we want to register Galaxy data for Array
+* switch -b if we want to register Galaxy data for Bars
+* switch -m if we want to register Mitutoyo data
+* switch -d dryrun/debug: we see the xml output on the screen 
+* switch -o output file
+* switch -u user
+* switch -w write in DB
+
+
+
+## Galaxy 
+```
+python3 register3DMeasurements.py -d -f Array_2022_09_20_16_00_21.csv -o Array_2022_09_20_16_00_21.xml -g -u <your CERN User>  -w -i (Array)
+python3 register3DMeasurements.py -d -f 1110.csv -o 1110.xml -b -u <your CERN User>  -w -i (Bar)
+
+[switch -d for dryrun/debug]
+```
+
+## Mitutoyo 
+```
+python3 register3DMeasurements.py -d -f MS3_Mitutoyo_Array.csv -o MS3_Mitutoyo_Array.xml -m  -u <your CERN User>  -w -i (Array/Bars)
+
+[switch -d for dryrun/debug]
 ```
