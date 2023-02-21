@@ -123,7 +123,6 @@ cd /home/cmsdaq/mtddbbin
 ```
 * At the end of the session an automatic check of all barcodes sent is done reading data from DB
 * In case of SUCCESS you will get this output message:
-```
 
 ```
 File uploaded...waiting for completion...done ed...waiting for completion...  
