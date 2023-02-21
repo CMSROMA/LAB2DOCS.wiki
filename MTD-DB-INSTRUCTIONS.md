@@ -133,49 +133,32 @@ PRE0000000017: Success
        i (int2r): use test database int2r
 ```
 
-
 ## 2. REGISTER 20 ARRAYS with consecutive barcodes 
 (example: starting from barcode 250)
 
-**Obsolete**
-```
-python3 registerMTDPart.py -b TestBatch  -x 250 -p 8 -t 'LYSOMatrix #2' -l Roma -o 20Fake_Arrays.xml -n 20 -u <your CERN User>  -c '20 Fake arrays for test purpose' -w -i 
- [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
-```
-**New command to use**
 ```
 python3 registerMTDPart.py -b TestBatch -x 250 -p 8 -t 'LYSOMatrix #2' -l Roma -o 20Fake_Arrays.xml -n 20 -c '20Fake array just for test'  -d 'pdata info' -w -T mtdloadb
  [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
 ```
+**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
+
 ## 3. REGISTER ONE SINGLE CRYSTAL BAR
 **switch -s for Single Crystals (Bars)**
-
-**Obsolete**
-```
- python3 registerMTDPart.py -b TestBatch -x 4 -p 8 -t 'singleCrystal #1' -l Roma -o 1SingleXtalBar1.xml -u <your CERN User>  -c '1 Fake Xtal Bar just to test purpose' -w -i 
- [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
-```
-**New command to use**
 ```
  python3 registerMTDPart.py -b TestBatch -x 4 -p 8 -t 'singleCrystal #1' -l Roma -o 1SingleXtalBar1.xml -c '1 Fake Xtal Bar just for test purpose'  -d 'pdata info' -w -T mtdloadb
  [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
 ```
+**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
  
 ## 4. REGISTER 20 SINGLE CRYSTAL BARS with consecutive barcodes 
 (example: starting from barcode 250)
-
 **switch -s for Single Crystals (Bars)**
 
-**Obsolete**
-```
- python3 registerMTDPart.py -b TestBatch  -x 250 -p 8 -t 'singleCrystal #2' -l Roma -o 20SingleXtalBars.xml -n 20 -u <your CERN User> -c '20 Fake Xtal Bars for test' -w -i 
- [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
-```
-**New command to use**
 ```
 python3 registerMTDPart.py -b TestBatch -x 250 -p 8 -t 'singleCrystal #2' -l Roma -o 20SingleXtalBars.xml -n 20 -c '20 Fake Xtal Bars just for test purpose'  -d 'pdata info' -w -T mtdloadb
  [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
 ```
+**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
 
 ## 5. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch) - To Check -
 **Create csv file for LYSO Parts**
@@ -242,9 +225,10 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 ```
 python3 registerMTDPart.py -b TestBatch -f LYSO_Parts_2022_10_21_16_23_16.csv -o 2LYSO_Parts.xml -l Roma -u <your CERN User> -w -i
 ```
+
 ## 6. SYNC PART LIST ON AIRTABLE
 
-After registration of parts on OMS DB, you must update the list of parts on AirTable *BEFORE* any measurement of the part properties.
+After registration of all new parts on OMS DB, you must update the list of parts on AirTable *BEFORE* any measurement of the part properties.
 From the workstation (HPZ4):
 
 ```
@@ -252,6 +236,7 @@ cd /home/cmsdaq/AirTableTools
 ./registerNewPartsFromCDB.sh
 ```
 
+The synchronization is automatically done every night at 23:59, so you may skip this step if you don't want to measure the new LYSO parts the same day.
 
 # Register LYSO Optical Measurements
  **In order to ship data to CERN, you need to setup a tunnel as follows:**
@@ -484,3 +469,19 @@ In order to ship data to OMS DB, you need to setup a tunnel as follows:
  python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -u <your CERN User>  -c '1Fake array just for test' -w -i 
  [switch -b -x, -p, -t, -l, -o, -u, -c, -d, -w, -i (this to write in int2r test DB)]
  ```
+
+## REGISTER 20 ARRAYS WITH CONSECUTIVE BARCODES ON TEST DB
+```
+python3 registerMTDPart.py -b TestBatch  -x 250 -p 8 -t 'LYSOMatrix #2' -l Roma -o 20Fake_Arrays.xml -n 20 -u <your CERN User>  -c '20 Fake arrays for test purpose' -w -i 
+ [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
+```
+## REGISTER SINGLE CRYSTAL BAR ON TEST DB
+```
+ python3 registerMTDPart.py -b TestBatch -x 4 -p 8 -t 'singleCrystal #1' -l Roma -o 1SingleXtalBar1.xml -u <your CERN User>  -c '1 Fake Xtal Bar just to test purpose' -w -i 
+ [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
+``
+## REGISTER 20 BARS WITH CONSECUTIVE BARCODES ON TEST DB
+```
+ python3 registerMTDPart.py -b TestBatch  -x 250 -p 8 -t 'singleCrystal #2' -l Roma -o 20SingleXtalBars.xml -n 20 -u <your CERN User> -c '20 Fake Xtal Bars for test' -w -i 
+ [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
+```
