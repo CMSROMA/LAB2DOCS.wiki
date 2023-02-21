@@ -93,7 +93,7 @@ Operation summary:
 PRE0000000017: Success
 ```
 
-**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see Sec (#6.-sync-part-list-on-airtable))
+**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see Sec (#6-sync-part-list-on-airtable))
 
 **Convention used to define crystal type**
 ```
@@ -242,6 +242,16 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 ```
 python3 registerMTDPart.py -b TestBatch -f LYSO_Parts_2022_10_21_16_23_16.csv -o 2LYSO_Parts.xml -l Roma -u <your CERN User> -w -i
 ```
+## 6. SYNC PART LIST ON AIRTABLE
+
+After registration of parts on OMS DB, you must update the list of parts on AirTable *BEFORE* any measurement of the part properties.
+From the workstation (HPZ4):
+
+```
+cd /home/cmsdaq/AirTableTools
+./registerNewPartsFromCDB.sh
+```
+
 
 # Register LYSO Optical Measurements
  **In order to ship data to CERN, you need to setup a tunnel as follows:**
@@ -262,17 +272,6 @@ python3 registerLYBenchData.py -f TofpetBench/lyDB_SiPM_Tofpet.csv -t -u  <your 
 python3 registerLYBenchData.py -f ArrayBench/lyDB_SiPM_Array.csv -a -u  <your CERN User>  -w -i 
 python3 registerLYBenchData.py -f PMTBench/crystalsDB_LYBench_PMT.csv -p -u  <your CERN User>  -w -i 
 ```
-
-## 6. SYNC PART LIST ON AIRTABLE
-
-After registration of parts on OMS DB, you must update the list of parts on AirTable *BEFORE* any measurement of the part properties.
-From the workstation (HPZ4):
-
-```
-cd /home/cmsdaq/AirTableTools
-./registerNewPartsFromCDB.sh
-```
-
 
 # Register LYSO Mechanical Measurements
  **In order to ship data to CERN, you need to setup a tunnel as follows:**
