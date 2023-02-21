@@ -77,15 +77,26 @@ From Workstation (HPZ4):
 ```
 cd /home/cmsdaq/mtddbbin
 
- python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -c '1Fake array just for test'  -d 'pdata info' -w -T mtdloadb
- [switch -b -x, -p, -t, -l, -o, -u, -c, -d, -w, -i (this to write in int2r test DB)]
- ```
+python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -c '1Fake array just for test'  -d 'pdata info' -w -T mtdloadb
+[switch -b -x, -p, -t, -l, -o, -u, -c, -d, -w, -i (this to write in int2r test DB)]
+```
+* At the end of the session an automatic check of all barcodes sent is done reading data from DB
+* In case of SUCCESS you will get this output message:
+
+```
+File uploaded...waiting for completion...done ed...waiting for completion...  
+.....!    SUCCESS    
+done
+=== terminating session...
+Exit request sent.
+Operation summary:
+PRE0000000017: Success
+```
+
+BEFORE taking measurements for new parts registered on OMS DB, you should first SYNC AIRTABLE part list (see Sec #sync-part-list-on-airtable)
+
 **Convention used to define crystal type**
 ```
-    Type 1 = 3,75 mm
-    Type 2 = 3,00 mm
-    Type 3 = 2,40 mm 
-
     LYSOMatrix #1 for LYSO matrices of type 1 (the thickest ones: 3.75 mm nominal thickness)
     LYSOMatrix #2 for LYSO matrices of type 2 (the intermediated ones: 3.00 mm nominal thickness)
     LYSOMatrix #3 for LYSO matrices of type 3 (the thinnest ones: 2.40 mm nominal thickness)
@@ -121,18 +132,7 @@ cd /home/cmsdaq/mtddbbin
        D (debug): activate debugging mode
        i (int2r): use test database int2r
 ```
-* At the end of the session an automatic check of all barcodes sent is done reading data from DB
-* In case of SUCCESS you will get this output message:
 
-```
-File uploaded...waiting for completion...done ed...waiting for completion...  
-.....!    SUCCESS    
-done
-=== terminating session...
-Exit request sent.
-Operation summary:
-PRE0000000017: Success
-```
 
 ## 2. REGISTER 20 ARRAYS with consecutive barcodes 
 (example: starting from barcode 250)
@@ -400,7 +400,7 @@ This part is to setup Proxy in your browser
 3. `Configuring Firefox`
 
 Set the proxy in the preferences: 
-1. Go to about:preferences 
+1. Go to about: preferences 
 2. Search for "Proxy" 
 3. Click on "Settings..." 
 
@@ -457,24 +457,17 @@ And with this folks you're good to go!
 
 # Obsolete Instructions
 
-OPEN SSH TUNNEL
+## OPEN SSH TUNNEL
 
-**On hpz4 this is done automatically for user mtdloadb at midnight, so you don't need to EVER renew a token or input a password!**
+On hpz4 this is done automatically for user mtdloadb at midnight, so you don't need to EVER renew a token or input a password!
+In order to ship data to OMS DB, you need to setup a tunnel as follows:
 
- **NOW WE DON'T NEED ANY TUNNEL SO SKIP THIS PART AN GO TO 1. REGISTER ONE SINGLE ARRAY**
-
- **In order to ship data to CERN, you need to setup a tunnel as follows:**
-
- **1. Open a terminal and login on lxplus**
-
+1. Open a terminal and login on lxplus
  `ssh -Y <your-cern-username>@lxplus.cern.ch`
 
-**2. From the same lxplus terminal open a tunnel to dbloader**
-
+2. From the same lxplus terminal open a tunnel to dbloader
  `ssh -L 50022:dbloader-mtd.cern.ch:22 <your-cern-username>@lxplus.cern.ch`
 
-
- ### LYSO Parts: Arrays/Single Crystals
 ```
 * Using the switch -w (=write) (this is not included in the examples so you can test them in a safe mode without writing on DB) the XML file is automatically generated&transfered to dbloader to be loaded on DB
 * The script try to transfer the first file: if it fails is because the tunnel is not open so it opens it and try with another attempt
@@ -485,13 +478,9 @@ OPEN SSH TUNNEL
 * The switch -u sets the user who is doing the operation: the user has to be your same CERN username and it's needed:
         1. to register the operation you are doing 
         2. to open the tunnel   
-* At the end of the session an automatic check of all barcodes sent is done reading data from DB
-* In case of SUCCESS you will get this output message:
 ```
 
-REGISTER A SINGLE ARRAY ON TEST DB
-
-**Obsolete**
+## REGISTER A SINGLE ARRAY ON TEST DB
 ```
  python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -u <your CERN User>  -c '1Fake array just for test' -w -i 
  [switch -b -x, -p, -t, -l, -o, -u, -c, -d, -w, -i (this to write in int2r test DB)]
