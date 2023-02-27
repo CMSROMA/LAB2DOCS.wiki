@@ -1,4 +1,4 @@
-r# Table of Contents
+# Table of Contents
 - [Preliminary Infos](#preliminary-information)
 - [Login on workstation](#login-on-workstation)
 - [How to register LYSO Parts](#user-content-register-lyso-parts)
