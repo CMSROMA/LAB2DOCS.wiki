@@ -54,11 +54,6 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 [cmsdaq@hpz4 ~]$ conda activate mtddb
 (mtddb) [cmsdaq@hpz4 ~]$  cd /home/cmsdaq/mtddbbin
 ```
-* `TO UPDATE MTDDB REPOSITORY`
-```
- cd /home/cmsdaq/MTDDB 
- git pull
-```
 * Exit from mtddb when finished 
 ```
 (mtddb) [cmsdaq@hpz4 ~]$ conda deactivate
