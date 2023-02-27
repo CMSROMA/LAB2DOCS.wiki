@@ -238,6 +238,8 @@ cd /home/cmsdaq/AirTableTools
 
 The synchronization is automatically done every night at 23:59, so you may skip this step if you don't want to measure the new LYSO parts the same day.
 
+
+
 # Register LYSO Optical Measurements
 
 Optical measurements of LYSO parts properties are automatically uploaded on OMS DB every night. 
