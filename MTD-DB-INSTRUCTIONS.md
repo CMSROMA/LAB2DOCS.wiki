@@ -40,7 +40,7 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 > DB content can be browsed (tunnel is mandatory):
   * using DCA https://cmsdcadev.cern.ch/  (it's slow, be patient)
 
-  * using OMS https://vocms0184.cern.ch/mtd/ (faster, best option to read from DB)
+  * using OMS https://vocms0183.cern.ch/mtd/ (faster, best option to read from DB)
 
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
 
