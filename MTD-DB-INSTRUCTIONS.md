@@ -304,10 +304,10 @@ ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
 
 3. `Open Firefox to navigate.`
 
-4. `Go to OMS MTD section web page` ([https://vocms0184.cern.ch/mtd](https://vocms0184.cern.ch/mtd)):
+4. `Go to OMS MTD section web page` ([https://vocms0183.cern.ch/mtd](https://vocms0183.cern.ch/mtd)):
 
-   * [List of LYSO parts](https://vocms0184.cern.ch/mtd/test/no_controller)
-   * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
+   * [List of LYSO parts](https://vocms0183.cern.ch/mtd/test/no_controller)
+   * [List of LYSO optical measurements](https://vocms0183.cern.ch/mtd/test/xtalk )
 
 **From your PC:**
 1. `from a terminal  open a tunnel to CERN`
@@ -317,10 +317,10 @@ ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
 ```
 
 2. `Edit proxy settings of your system (MAC user) or browser (others) as shown in [Setting Proxy](#user-content-how-setup-proxy-to-read-db)`
-3. `Go to OMS MTD section web page` ([https://vocms0184.cern.ch/mtd](https://vocms0184.cern.ch/mtd)):
+3. `Go to OMS MTD section web page` ([https://vocms0183.cern.ch/mtd](https://vocms0183.cern.ch/mtd)):
 
-   * [List of LYSO parts](https://vocms0184.cern.ch/mtd/test/no_controller)
-   * [List of LYSO optical measurements](https://vocms0184.cern.ch/mtd/test/xtalk )
+   * [List of LYSO parts](https://vocms0183.cern.ch/mtd/test/no_controller)
+   * [List of LYSO optical measurements](https://vocms0183.cern.ch/mtd/test/xtalk )
 
      
 
