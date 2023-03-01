@@ -42,7 +42,6 @@
 * Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
   * If the grid is in another position, select “Yes” and follow the instructions for the manual movements after the Run
 * Select “Esegui” or Ctrl+Q
-* Using the controller, manually touch the upper point of the calibration sphere and than click DONE 
 * The calibration starts and then the probing is automatic
 * Before the actual probing, there will be 12 windows to be filled: one window to be filled with the array code and the other one with its type, this couple of windows for each array
 
