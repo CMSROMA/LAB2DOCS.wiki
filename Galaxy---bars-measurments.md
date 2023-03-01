@@ -1,0 +1,81 @@
+# BEFORE STARTING THE MACHINE
+
+* Check if the compressor is ON (otherwise turn it ON: compressor room next to the workshop)
+
+* Check if the compressor switch in the electical cabinet is on ON (otherwise turn it ON)
+
+![gal1](https://user-images.githubusercontent.com/5815049/200286856-4c6b46d4-b359-48ab-bf91-e4bb5d79dd51.png)
+
+* Start supply from the compressor to the machine (black valve on the wall behind the machine)
+
+![gal2](https://user-images.githubusercontent.com/5815049/200287482-1f4b6905-f2a0-476f-8667-8600e0473794.png)
+
+# MACHINE START
+
+* Start the machine from the switch on the cabinet on the machine left 
+  * **IMPORTANT: ONLY AFTER STARTING COMPRESSOR SUPPLY!!!**
+
+![gal3](https://user-images.githubusercontent.com/5815049/200288666-c476cae1-3490-44d2-9399-e8ae84853619.png)
+
+
+* When the light on the controller are stable, press and hold “MACH.START” button (Only lights on: Jog Mode on MACH, SLOW, MOVEMENTS; PROBES ENABLE)
+
+* If the machine doesn’t start, check the safety buttons are unlocked. 
+  * There are two of them: one on the cabinet on the left, one on the controller
+
+* Place the grid and the probe on the right position
+
+* Mount the bars on the grid (possibly with 3.12 mm dimension on the vertical direction)
+
+* Block the bars
+
+# MEASURMENT ROUTINE SELECTION
+
+1. Start PC-DMIS 2019
+2. In “Seleziona file tastatore” window, leave “ROBERTA” and press ok
+3. Press ok in the window “Avviare macchina se necessario”
+4. Close the “PCDLRN” window
+5. File → Apri → Find the routine (File name: LYSO_bar.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
+6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD” 
+
+# STARTING MEASUREMENT
+
+* Select everything (“Seleziona tutto” or Maiusc+F3)
+* Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
+  * If the grid is in another position, select “Yes” and follow the instructions for the manual movements after the Run
+* Select “Esegui” or Ctrl+Q
+* The calibration starts and then the probing is automatic
+* Before the probing, there will be 7 windows to be filled: for each bar, from the one on the top to the one on the bottom, insert the corresponding barcode
+
+![gal4](https://user-images.githubusercontent.com/5815049/200290169-1e36da7b-e8fa-43e3-a9e8-78b524daeb4a.png) 
+
+The order is as shown in the picture:
+
+![Immagine1](https://user-images.githubusercontent.com/99965083/222190719-0817a67f-a80b-4ebd-b7f3-e5bcca618b73.png)
+
+# COPY RAW DATA IN WORKSTATION HPZ4
+Raw data are saved as "barcode_day-time.TXT" format in the directory C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Bar
+
+* Open Windows command prompt 
+* Go to the directory Bar
+
+```
+cd C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Bar
+```
+* Copy raw data in the workstation hpz4: directory BarData_tmp
+```
+pscp -P 3333 *.TXT cmsdaq@pccmsdaq01.roma1.infn.it://data/cmsdaq/DimensionBench/Bars/BarData_tmp
+```
+* Copy raw data from dir Bar to dir Processati
+```
+pscp *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
+```
+* Delete raw data from dir Bar 
+```
+del *.TXT
+```
+# AFTER THE MEASUREMENT
+
+* Bring the probe manually to a safe position
+* Turn the machine OFF
+* Turn the compressor supply OFF from the valve (ONLY AFTER TURNING OFF THE MACHINE)
