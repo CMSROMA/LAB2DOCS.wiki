@@ -33,7 +33,7 @@
 2. In “Seleziona file tastatore” window, leave “ROBERTA” and press ok
 3. Press ok in the window “Avviare macchina se necessario”
 4. Close the “PCDLRN” window
-5. File → Apri → Find the routine (File name: LYSO_array.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
+5. File → Apri → Find the routine (File name: LYSO_array_PREIRR.PRG/LYSO_array_POSTIRR.PRG/LYSO_array_TEST.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
 6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD” 
 
 # STARTING MEASUREMENT
