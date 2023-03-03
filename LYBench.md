@@ -141,7 +141,7 @@ Tag LED_DAILY
 ```
 
 Press Start and wait until the end of the run.  
-Check the LED run/processing status at [Airtable - LY Bench](https://airtable.com/appQ2YoOIQFBKKIpG/tbl1WoI6LYZ9W5Bp7/viwIXAkAWocyscMSi?blocks=hide).  
+Check the LED run/processing status at [Airtable - LY Bench](https://airtable.com/appHg8tg1Vs4GWqod/tblSayNy43MCShjoE/viwWm1xLDR2wBaUnM?blocks=hide).  
 **MANDATORY:** when summary is complete **VALIDATE THE RUN** (in order to start the automatic process for following runs)  
 Check the ongoing run on airtable.  
 If you are outside pccmsdaq01 follow these [instructions](#open-airtable-link-from-outside-pccmsdaq01)
