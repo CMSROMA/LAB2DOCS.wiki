@@ -113,9 +113,9 @@ The NIM power supply is the first one on the left in the NIM crate below the box
 Nominal voltage is 1500V, current ~350mA  
 **** NEW SETTING SINCE 2021/02/01: 1450V, giving PE ~16 ADC counts. @1350V PE signal very small  
 **IMPORTANT: DO NOT CHANGE CONFIG UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
-<img src="https://user-images.githubusercontent.com/6369309/222679533-efca4148-67cd-4126-80b9-4a498f136bc6.jpg" width="100">
-**TO TURN HV ON:** use the switch on the NIM power supply (put right switch on the central position of HV ON)  
+**TO TURN HV ON:** use the switch on the NIM power supply (see picture below): put right switch on the central position of HV ON.  
 For the moment the HV is not controlled by the DCS GUI (the yellow 'HV OFF' button is not working), but should be operated manually.  
+<img src="https://user-images.githubusercontent.com/6369309/222679533-efca4148-67cd-4126-80b9-4a498f136bc6.jpg" width="30%">
 
 # LED run
 A LED run should be done both at the begin and at the end of each day of datataking.
