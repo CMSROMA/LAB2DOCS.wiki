@@ -160,6 +160,7 @@ The holder must be placed on the PMT support such that the crystal is in the Nor
 **Always rotate the holder such as the crystal lies in this position on the PMT photocathode**
 
 # REF Run
+At least **ONE REF RUN REQUIRED** every day of measurements. Two REF runs (begin-end of measurements) are recommended
 **BEFORE OPENING THE BOX, ALWAYS TURN OFF HV**  
 Put the REFBAR in the NE corner of the crystal holder following previous [instructions](#user-content-insertion-of-crystal-inside-the-box).  
 REFBAR is the BAR #30, usually stored in a plastic bag inside the box.  
