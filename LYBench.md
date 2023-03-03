@@ -12,6 +12,7 @@
 - [Open airtable link from outside pccmsdaq01](#user-content-open-airtable-link-from-outside-pccmsdaq01)
 
 # Check List
+0. **BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))   
 1. **BEFORE opening the box**, check if the HV is OFF, otherwise turn it OFF
 2. Always put an eye on the chiller conditions in the GUI (localhost:8888). COOLING OK and green
 3. if a LED run:  
@@ -197,9 +198,9 @@ Nevt 50000
 Spill 10000  
 Interspill 2  
 LEDSCAN **not** checked  
-Crystal BAR0**** (your BAR ID)
-MeasCond WS3-NW-NC-P2-SL-H* (H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1))  
-Tag PREIRR_0 (POSTIRR_0 for irradiated bars)
+Crystal BAR0**** (your BAR ID. If BAR ID not shown in the dropdown list [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable) then restart GUI)   
+MeasCond WS3-NW-NC-P2-SL-H* (H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1))   
+Tag PREIRR_0 (POSTIRR_0 for irradiated bars)  
 
 Check the run/processing status at [Airtable - LY Bench](https://airtable.com/appHg8tg1Vs4GWqod/tblSayNy43MCShjoE/viwWm1xLDR2wBaUnM?blocks=hide).  
 Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
