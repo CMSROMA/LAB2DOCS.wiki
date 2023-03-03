@@ -12,7 +12,7 @@
 - [Open airtable link from outside pccmsdaq01](#user-content-open-airtable-link-from-outside-pccmsdaq01)
 
 # Check List
-0. **BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))   
+0. **Check** if the parts you want to measure are listed on [Airtable - LY Bench](https://airtable.com/appHg8tg1Vs4GWqod/tblSayNy43MCShjoE/viwWm1xLDR2wBaUnM?blocks=hide). If not [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable)   
 1. **BEFORE opening the box**, check if the HV is OFF, otherwise turn it OFF
 2. Always put an eye on the chiller conditions in the GUI (localhost:8888). COOLING OK and green
 3. if a LED run:  
