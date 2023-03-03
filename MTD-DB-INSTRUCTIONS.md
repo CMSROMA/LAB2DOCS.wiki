@@ -233,8 +233,20 @@ cd /home/cmsdaq/AirTableTools
 
 The synchronization is automatically done every night at 23:59, so you may skip this step if you don't want to measure the new LYSO parts the same day.
 
+## 7. HOW TO SKIP A LYSO PART FROM MEASUREMENTS
 
+In case there is a LYSO Part that for some reason we won't measure we need to skip it and it won't be visible anymore in the list of part to measure.
 
+```
+python3 ./registerMTDPart.py -x PRE0000000002 -t 'LYSOMatrix #3' -S -w -D -T mtdloadb
+```
+```
+switch info:
+-x --> Barcode (mandatory)
+-t --> Part type (mandatory)
+-D --> Debug (in case of dryrun)
+-T --> Tunnel (you need to add your CERN username) (mandatory)
+```
 # Register LYSO Optical Measurements
 
 Optical measurements of LYSO parts properties are automatically uploaded on OMS DB every night. 
