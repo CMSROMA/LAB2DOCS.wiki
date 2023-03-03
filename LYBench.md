@@ -16,6 +16,7 @@
 1. **BEFORE opening the box**, check if the HV is OFF, otherwise turn it OFF
 2. Always put an eye on the chiller conditions in the GUI (localhost:8888). COOLING OK and green
 3. if a LED run:  
+* is the LED fiber (black cable from top of the box) inserted in the PMT window?  
 * is the PULSER ON (LED ON red button in the GUI)?  
 * is the HV ON and set at the nominal value?  
 * is the LEDSCAN checked if starting a LEDSCAN run?  
@@ -144,8 +145,9 @@ Tag LED_DAILY
 Press Start and wait until the end of the run.  
 Check the LED run/processing status at [Airtable - LY Bench](https://airtable.com/appHg8tg1Vs4GWqod/tblSayNy43MCShjoE/viwWm1xLDR2wBaUnM?blocks=hide).  
 **MANDATORY:** when summary is complete **VALIDATE THE RUN** (in order to start the automatic process for following runs)  
-Check the ongoing run on airtable.  
+Check the results of the run on airtable. They should look like [this](http://10.0.0.44/process/LED-SCAN-20210318-1/). In case of problem look at the [Check List](#user-content-check-list).
 If you are outside pccmsdaq01 follow these [instructions](#open-airtable-link-from-outside-pccmsdaq01)
+* is the LED fiber (black cable from top of the box) inserted in the PMT window?
 
 # Insertion of crystal inside the box
 The crystal to be measured must be placed in the crystal holder.
