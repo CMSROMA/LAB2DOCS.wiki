@@ -198,7 +198,7 @@ Nevt 50000
 Spill 10000  
 Interspill 2  
 LEDSCAN **not** checked  
-Crystal BAR0**** (your BAR ID. If BAR ID not shown in the dropdown list [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable) then restart GUI)   
+Crystal BAR0**** (your BAR ID. If BAR ID not shown in the dropdown list [SYNC PART LIST ON AIRTABLE](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTIONS#6-sync-part-list-on-airtable) then restart GUI)   
 MeasCond WS3-NW-NC-P2-SL-H* (H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1))   
 Tag PREIRR_0 (POSTIRR_0 for irradiated bars)  
 
