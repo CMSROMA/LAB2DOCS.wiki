@@ -17,7 +17,6 @@
 
 ![gal3](https://user-images.githubusercontent.com/5815049/200288666-c476cae1-3490-44d2-9399-e8ae84853619.png)
 
-
 * When the light on the controller are stable, press and hold “MACH.START” button (Only lights on: Jog Mode on MACH, SLOW, MOVEMENTS; PROBES ENABLE)
 
 * If the machine doesn’t start, check the safety buttons are unlocked. 
@@ -25,9 +24,15 @@
 
 * Place the grid and the probe on the right position
 
+![image](https://user-images.githubusercontent.com/99965083/236218342-a3287b1d-a9a7-4cb2-ae68-34122fc6f9ca.png)
+
 * Mount the bars on the grid (possibly with 3.12 mm dimension on the vertical direction)
 
+![image](https://user-images.githubusercontent.com/99965083/236220246-c4971377-4e1c-4e54-bdce-21fd000e4012.png)
+
 * Block the bars
+
+![image](https://user-images.githubusercontent.com/99965083/236220310-c11c9ee6-175e-4894-a72a-6e79c081de88.png)
 
 # MEASURMENT ROUTINE SELECTION
 
@@ -42,16 +47,17 @@
 
 * Select everything (“Seleziona tutto” or Maiusc+F3)
 * Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
-  * If the grid is in another position, select “Yes” and follow the instructions for the manual movements after the Run
+  * If the grid is in another position, select “Yes” and follow the instructions for the manual movements after the Run (TO BE AVOIDED)
 * Select “Esegui” or Ctrl+Q
 * The calibration starts and then the probing is automatic
 * Before the probing, there will be 7 windows to be filled: for each bar, from the one on the top to the one on the bottom, insert the corresponding barcode
 
-![gal4](https://user-images.githubusercontent.com/5815049/200290169-1e36da7b-e8fa-43e3-a9e8-78b524daeb4a.png) 
+![image](https://user-images.githubusercontent.com/99965083/236223271-67fea03c-502b-43ea-9d93-794661013178.png)
 
 The order is as shown in the picture:
 
-![Immagine1](https://user-images.githubusercontent.com/99965083/222190719-0817a67f-a80b-4ebd-b7f3-e5bcca618b73.png)
+![image](https://user-images.githubusercontent.com/99965083/236222180-bbbc2f9a-3c98-4cf0-9d73-b0a1ede1605e.png)
+
 
 # COPY RAW DATA IN WORKSTATION HPZ4
 Raw data are saved as "barcode_day-time.TXT" format in the directory C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Bar
