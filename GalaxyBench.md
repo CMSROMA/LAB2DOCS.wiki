@@ -25,7 +25,12 @@
 
 * Place the grid and the probe on the right position
 
+![image](https://user-images.githubusercontent.com/99965083/236236265-0b05a167-1818-41a4-a731-9cec807d57c4.png)
+
 * Mount the arrays on the grid (barcode on the right bottom of the upper surface)
+
+![image](https://user-images.githubusercontent.com/99965083/236236529-92fdaee2-993a-46c9-be4d-300bf331f873.png)
+
 
 # MEASURMENT ROUTINE SELECTION
 
