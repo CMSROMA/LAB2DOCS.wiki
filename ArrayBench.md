@@ -3,6 +3,7 @@
 - [Turn on xyz tables](#user-content-turn-on-cnc-motor)
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
 - [Data acquisition](#user-content-data-acquisition)
+  - [Reference Runs](#user-reference-runs) 
 - [Data Alignment](#user-content-data-alignment)
 - [Process data](#user-content-process-data)
 - [Data analysis](#user-content-data-analysis)
@@ -123,7 +124,22 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
 - Once opened the GUI:    
   * Select the Array code  (to skip a position insert -1)  
   * For normal measurement make sure the Longitudinal scan box is not checked 
-  
+  * Select run tag (REFDAILY, PREIRR, POSTIRR) *Do at least 1 ref run each day (see*
+
+## Reference run
+
+A reference run is a measurement run with tag REFDAILY and the 4 reference arrays placed in corresponding slots:
+
+ - 32110000200049 in slot IARR0 (North-Est)
+ - 32110000200050 in slot IARR1 (South-Est)
+ - 32110000200051 in slot IARR2 (South-West)
+ - 32110000200052 in slot IARR3 (North-West)
+
+At least *one VALIDATED REFDAILY run is required each day*, otherwise end-of-data analysis and loading to DB will fail.
+In case of multiple VALIDATE REFDAILY runs, the results of theese runs will be averaged. 
+You can take a REFDAILY run whenever you want, at begin, middle or end of the day.
+
+
 # Data Alignment
 
 Edit config_main_array_0,1,2,3.txt and run_DAQ_multiarrays_align.py as needed  
