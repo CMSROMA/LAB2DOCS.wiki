@@ -124,7 +124,7 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
 - Once opened the GUI:    
   * Select the Array code  (to skip a position insert -1)  
   * For normal measurement make sure the Longitudinal scan box is not checked 
-  * Select run tag (REFDAILY, PREIRR, POSTIRR) *Do at least 1 ref run each day (see [Reference Runs](#user-reference-runs))
+  * Select run tag (REFDAILY, PREIRR, POSTIRR) *Do at least 1 ref run each day (see [Reference Runs](#user-content-reference-runs))
 
 ## Reference runs
 
@@ -135,11 +135,11 @@ Reference runs have tag REFDAILY and the 4 reference arrays placed in correspond
  - 32110000200051 in slot IARR2 (South-West)
  - 32110000200052 in slot IARR3 (North-West)
 
-At least *one VALIDATED REFDAILY run is required each day*, otherwise end-of-data analysis and loading to DB will fail.
+At **one VALIDATED REFDAILY run is required each day**, otherwise end-of-data analysis and loading to DB will fail.
 In case of multiple VALIDATE REFDAILY runs, the results of theese runs will be averaged. 
 You can take a REFDAILY run whenever you want, at begin, middle or end of the day.
 
-*If you need to change* the reference arrays, you should modify the script ```/home/cmedaq/Workspace/DBAnalysis/fillDB.py``` in the array bench PC. *DO IT ONLY IF YOU KNOW WHAT YOU ARE DOING*
+**If you need to change** the reference arrays, you should modify the script ```/home/cmedaq/Workspace/DBAnalysis/fillDB.py``` in the array bench PC. **DO IT ONLY IF YOU KNOW WHAT YOU ARE DOING**
 
 # Data Alignment
 
