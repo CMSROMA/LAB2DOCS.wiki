@@ -139,6 +139,7 @@ At least *one VALIDATED REFDAILY run is required each day*, otherwise end-of-dat
 In case of multiple VALIDATE REFDAILY runs, the results of theese runs will be averaged. 
 You can take a REFDAILY run whenever you want, at begin, middle or end of the day.
 
+*If you need to change* the reference arrays, you should modify the script ```/home/cmedaq/Workspace/DBAnalysis/fillDB.py``` in the array bench PC. *DO IT ONLY IF YOU KNOW WHAT YOU ARE DOING*
 
 # Data Alignment
 
