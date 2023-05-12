@@ -124,11 +124,11 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
 - Once opened the GUI:    
   * Select the Array code  (to skip a position insert -1)  
   * For normal measurement make sure the Longitudinal scan box is not checked 
-  * Select run tag (REFDAILY, PREIRR, POSTIRR) *Do at least 1 ref run each day (see*
+  * Select run tag (REFDAILY, PREIRR, POSTIRR) *Do at least 1 ref run each day (see [Reference Runs](#user-reference-runs))
 
-## Reference run
+## Reference runs
 
-A reference run is a measurement run with tag REFDAILY and the 4 reference arrays placed in corresponding slots:
+Reference runs have tag REFDAILY and the 4 reference arrays placed in corresponding slots:
 
  - 32110000200049 in slot IARR0 (North-Est)
  - 32110000200050 in slot IARR1 (South-Est)
