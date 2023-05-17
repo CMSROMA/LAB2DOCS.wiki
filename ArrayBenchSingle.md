@@ -100,9 +100,9 @@ python3 testXYMover.py
 6) RESTART GrblServer.py scripts AND TRY AGAIN
 
 #  Turn on TOFPET
-[Screenshot 2023-05-17 at 14-35-25 IMG20230517142840 jpg (JPEG Image 1000 × 500 pixels) — Scaled (`50`%)](https://github.com/CMSROMA/LAB2DOCS/assets/6369309/91702a7c-eb52-427a-ac26-95970aabffed )
 
-- Switch on the TOFPET power: press the green "POWER" button in the power unit behind the black box (see img above); the voltage is set by default to 12V.
+
+- Switch on the TOFPET power: press the green "POWER" button in the power unit behind the black box ([photo](https://github.com/CMSROMA/LAB2DOCS/assets/6369309/91702a7c-eb52-427a-ac26-95970aabffed )); the voltage is set by default to 12V.
 - Wait about 30 seconds for the system to warm up, until the current measured by the power unit is about 1.4A.
 - Connect TOFPET to pc:
 OPEN NEW TERMINAL
