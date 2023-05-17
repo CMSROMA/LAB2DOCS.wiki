@@ -133,30 +133,29 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3
 
 #  Data acquisition
 
-- Turn off TOFPET:
+- If not already done, turn off TOFPET:
    * stop the program "./connect_TOFPET.sh" (CTRL-C in the terminal)
-   * turn-on the power (press green button)
-
+   * turn-off the power (press green button on the power supply behind the black box (see photo))
 - Remove the Na22 radioactive source in its support from the box
-
-- Unplug / plug the crystal support in the TOFPET board:
+- Insert array in its support inside the box
    * Note: The reference crystal bar should be already mounted on the other TOFPET board and should not be touched.
-
 - Put back the Na22 source back in its support inside the box
-
 - **REMEMBER TO CLOSE THE BOX BEFORE STARTING ANY RUN !!!!**
-
 -  Turn on TOFPET (as in point 2):
    * turn-on the power
    * wait 30 seconds to warm up, until the measured current is about 1.4A
    * start the program "./connect_TOFPET.sh"
-
-- Wait 15 min. for system stability
-
+- If its the first measurement of the day, wait 15 min. for system stability
 - If not already done, [open the GUI](#user-content-open-gui):
-  * Select the BAR code for the array
-  * For normal measurement make sure the Longitudinal scan box is not checked 
-  * Use the delay option in order to wait 15 min. before start
+  * **Select the BARCODE** for the array
+  * For normal measurement make sure the **Longitudinal scan box is not checked** 
+  * Use the **delay option** in order to wait 15 min. before start
+  * **Select Tag** from Drop-down list (REFDAILY, PREIRR-GR, TEST)
+  * At least **one Reference run is required daily**:
+    * Place ARRAY406 in the box
+    * Tag set to REFDAILY
+  * Data acquisition/processing is then automatic. See [Analyze data](#user-content-analyze-data)
+
 
 NOTES:
 - typically you should only change the bar code. The run number will be automatically updated for every acquisition and used as label in the output file names.
@@ -355,5 +354,3 @@ This is taken from MATTERMOST CERN [MATTER MOST - SIPM BENCH channel](https://ma
 - Leave the linux terminals used open for the next data taking
 
 - **Check if all the good run are tagged as validated on airtable**
-
-
