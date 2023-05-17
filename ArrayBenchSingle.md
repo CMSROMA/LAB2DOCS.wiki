@@ -3,6 +3,7 @@
 - [Turn on cooling system](#user-content-turn-on-cooling-system)
 - [Turn on xy tables](#user-content-turn-on-xy-tables)
 - [Turn on TOFPET](#user-content-turn-on-tofpet)
+- [Open GUI](#user-content-open-gui)
 - [Data acquisition](#user-content-data-acquisition)
 - [Update airtable](#user-content-update-airtable)
 - [Data Alignment](#user-content-data-alignment)
@@ -113,6 +114,23 @@ Note: keep this terminal always open.
 - Wait 60 min. for thermal stability inside the box (within about 1/10 of degree).
 NOTE: Wait 1 hour only the first time you turn on the system from scratch.
 
+# Open GUI
+
+**N.B. You cannot open the GUI from x2go window of SiPM Bench**.
+
+Open terminal on any desktop PC and connect with ssh on Single Array bench laptop:
+
+``` 
+ssh -Y 10.0.0.33
+```
+Only then, open the GUI (need conda env)
+``` 
+conda activate tofpet_new
+cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3
+./startBenchGui.sh
+```
+
+
 #  Data acquisition
 
 - Turn off TOFPET:
@@ -135,13 +153,7 @@ NOTE: Wait 1 hour only the first time you turn on the system from scratch.
 
 - Wait 15 min. for system stability
 
-- If not present, open the GUI:
-OPEN NEW TERMINAL (can use the same for following runs)
-``` 
-cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3
-./startBenchGui.sh
-```
-- Once opened the GUI:    
+- If not already done, [open the GUI](#user-content-open-gui):
   * Select the BAR code for the array
   * For normal measurement make sure the Longitudinal scan box is not checked 
   * Use the delay option in order to wait 15 min. before start
