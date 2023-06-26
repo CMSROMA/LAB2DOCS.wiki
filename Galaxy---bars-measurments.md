@@ -42,6 +42,7 @@
 4. Close the “PCDLRN” window
 5. File → Apri → Find the routine (File name: LYSO_bar.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
 6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD” 
+7. Check the speed on the controller is at maximum
 
 # STARTING MEASUREMENT
 
@@ -49,8 +50,9 @@
 * Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
   * If the grid is in another position, select “Yes” and follow the instructions for the manual movements after the Run (TO BE AVOIDED)
 * Select “Esegui” or Ctrl+Q
+* Select "Ok" in the window "Avviare movimento del polso"
 * The calibration starts and then the probing is automatic
-* Before the probing, there will be 7 windows to be filled: for each bar, from the one on the top to the one on the bottom, insert the corresponding barcode
+* Before the probing, there will be 7 windows to be filled: for each bar, from the one on the top to the one on the bottom, insert the corresponding barcode **(LAST 6 DIGITS)**
 
 ![image](https://user-images.githubusercontent.com/99965083/236223271-67fea03c-502b-43ea-9d93-794661013178.png)
 
