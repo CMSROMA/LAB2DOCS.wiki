@@ -39,7 +39,8 @@
 3. Press ok in the window “Avviare macchina se necessario”
 4. Close the “PCDLRN” window
 5. File → Apri → Find the routine (File name: LYSO_array_PREIRR.PRG/LYSO_array_POSTIRR.PRG/LYSO_array_TEST.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
-6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD” 
+6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD”
+7. Check speed on the controller is at maximum
 
 # STARTING MEASUREMENT
 
@@ -47,8 +48,9 @@
 * Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
   * If the grid is in another position, select “Yes” and follow the instructions for the manual movements after the Run
 * Select “Esegui” or Ctrl+Q
+* Select "Ok" in the window "Avviare movimento del polso"
 * The calibration starts and then the probing is automatic
-* Before the actual probing, there will be 12 windows to be filled: one window to be filled with the array code and the other one with its type, this couple of windows for each array
+* Before the actual probing, there will be 12 windows to be filled: one window to be filled with the array code (LAST 6 DIGITS) and the other one with its type, this couple of windows for each array
 
 ![gal4](https://user-images.githubusercontent.com/5815049/200290169-1e36da7b-e8fa-43e3-a9e8-78b524daeb4a.png)
 
