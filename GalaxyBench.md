@@ -50,7 +50,7 @@
 * Select “Esegui” or Ctrl+Q
 * Select "Ok" in the window "Avviare movimento del polso"
 * The calibration starts and then the probing is automatic
-* Before the actual probing, there will be 12 windows to be filled: one window to be filled with the array code (LAST 6 DIGITS) and the other one with its type, this couple of windows for each array
+* Before the actual probing, there will be 12 windows to be filled: one window to be filled with the array code (**LAST 6 DIGITS**) and the other one with its type, this couple of windows for each array
 
 ![gal4](https://user-images.githubusercontent.com/5815049/200290169-1e36da7b-e8fa-43e3-a9e8-78b524daeb4a.png)
 
