@@ -7,9 +7,9 @@
 
 # BEFORE STARTING THE MACHINE
 
-* Check if the compressor is ON (otherwise turn it ON: compressor room next to the workshop)
+* Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
 
-* Check if the compressor switch in the electical cabinet is on ON (otherwise turn it ON)
+* Check if the compressor switch in the electical cabinet is on **ON** (otherwise turn it **ON**)
 
 ![gal1](https://user-images.githubusercontent.com/5815049/200286856-4c6b46d4-b359-48ab-bf91-e4bb5d79dd51.png)
 
@@ -41,10 +41,10 @@
 
 # MEASURMENT ROUTINE SELECTION
 
-1. Start PC-DMIS 2019
-2. In “Seleziona file tastatore” window, leave “ROBERTA” and press ok
-3. Press ok in the window “Avviare macchina se necessario”
-4. Close the “PCDLRN” window
+1. Start **PC-DMIS 2019**
+2. In **“Seleziona file tastatore”** window, leave **“ROBERTA”** and press **OK**
+3. Press ok in the window **“Avviare macchina se necessario”**
+4. Close the **“PCDLRN”** window
 5. File → Apri → Find the routine (File name: LYSO_array_PREIRR.PRG/LYSO_array_POSTIRR.PRG/LYSO_array_TEST.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
 6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD”
 7. Check speed on the controller is at maximum
@@ -52,10 +52,10 @@
 # STARTING MEASUREMENT
 
 * Select everything (“Seleziona tutto” or Maiusc+F3)
-* Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
-  * If the grid is in another position, select “Yes” and follow the instructions for the manual movements after the Run
-* Select “Esegui” or Ctrl+Q
-* Select "Ok" in the window "Avviare movimento del polso"
+* Select **“NO”** on the window **“OK a contrassegnare gli elem. Dell’allineam. manuale?”** if the grid is positioned in the right position.
+  * If the grid is in another position, select **“YES”** and follow the instructions for the manual movements after the Run
+* Select **“Esegui”** or **Ctrl+Q**
+* Select **"OK"** in the window **"Avviare movimento del polso"**
 * The calibration starts and then the probing is automatic
 * Before the actual probing, there will be 12 windows to be filled: one window to be filled with the array code (**LAST 6 DIGITS**) and the other one with its type, this couple of windows for each array
 
@@ -73,7 +73,7 @@ The order is (as shown in the picture):
 ![gal5](https://user-images.githubusercontent.com/5815049/200290624-ab85a084-b2fa-4a9e-9df5-6913a335867e.png)
 
 # COPY RAW DATA IN WORKSTATION HPZ4
-Raw data are saved as "barcode_day-time.TXT" format in the directory C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
+Raw data are saved as **"barcode_day-time.TXT"** format in the directory C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
 
 * Open Windows command prompt 
 * Go to the directory Array
@@ -96,16 +96,16 @@ del *.TXT
 # AFTER THE MEASUREMENT
 
 * Bring the probe manually to a safe position
-* Turn the machine OFF
-* Turn the compressor supply OFF from the valve (ONLY AFTER TURNING OFF THE MACHINE)
+* Turn the machine **OFF**
+* Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
 
 # BAR MEASUREMENTS 
 
 # BEFORE STARTING THE MACHINE
 
-* Check if the compressor is ON (otherwise turn it ON: compressor room next to the workshop)
+* Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
 
-* Check if the compressor switch in the electical cabinet is on ON (otherwise turn it ON)
+* Check if the compressor switch in the electical cabinet is on **ON** (otherwise turn it **ON**)
 
 ![gal1](https://user-images.githubusercontent.com/5815049/200286856-4c6b46d4-b359-48ab-bf91-e4bb5d79dd51.png)
 
@@ -139,10 +139,10 @@ del *.TXT
 
 # MEASURMENT ROUTINE SELECTION
 
-1. Start PC-DMIS 2019
-2. In “Seleziona file tastatore” window, leave “ROBERTA” and press ok
-3. Press ok in the window “Avviare macchina se necessario”
-4. Close the “PCDLRN” window
+1. Start **PC-DMIS 2019**
+2. In **“Seleziona file tastatore”** window, leave **“ROBERTA”** and press **OK**
+3. Press ok in the window **“Avviare macchina se necessario”**
+4. Close the **“PCDLRN”** window
 5. File → Apri → Find the routine (File name: LYSO_bar.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
 6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD” 
 7. Check the speed on the controller is at maximum
@@ -152,8 +152,8 @@ del *.TXT
 * Select everything (“Seleziona tutto” or Maiusc+F3)
 * Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
   * If the grid is in another position, select “Yes” and follow the instructions for the manual movements after the Run (TO BE AVOIDED)
-* Select “Esegui” or Ctrl+Q
-* Select "Ok" in the window "Avviare movimento del polso"
+* Select **“Esegui”** or **Ctrl+Q**
+* Select **"OK"** in the window **"Avviare movimento del polso"**
 * The calibration starts and then the probing is automatic
 * Before the probing, there will be 7 windows to be filled: for each bar, from the one on the top to the one on the bottom, insert the corresponding barcode **(LAST 6 DIGITS)**
 
@@ -188,8 +188,8 @@ del *.TXT
 # AFTER THE MEASUREMENT
 
 * Bring the probe manually to a safe position
-* Turn the machine OFF
-* Turn the compressor supply OFF from the valve (ONLY AFTER TURNING OFF THE MACHINE)
+* Turn the machine **OFF**
+* Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
 
 
 
