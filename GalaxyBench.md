@@ -1,9 +1,9 @@
 # Table of Contents
-- [Array Measurement](#user-content-Array)
+- [Array Measurement](#user-content-array-measurement)
 - [Bar Measurement](#user-content-Bar)
 
 
-
+# ARRAY MEASUREMENT
 # BEFORE STARTING THE MACHINE
 
 * Check if the compressor is ON (otherwise turn it ON: compressor room next to the workshop)
