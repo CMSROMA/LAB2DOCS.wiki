@@ -3,7 +3,7 @@
 - [Bar Measurement](#user-content-bar-measurement)
 
 
-# --- ARRAY MEASUREMENT ---
+# ARRAY MEASUREMENT
 
 # BEFORE STARTING THE MACHINE
 
@@ -99,7 +99,7 @@ del *.TXT
 * Turn the machine OFF
 * Turn the compressor supply OFF from the valve (ONLY AFTER TURNING OFF THE MACHINE)
 
-# --- BAR MEASUREMENT ---
+# BAR MEASUREMENT 
 
 # BEFORE STARTING THE MACHINE
 
