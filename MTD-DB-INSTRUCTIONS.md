@@ -1,7 +1,7 @@
 # Table of Contents
 - [Preliminary Infos](#preliminary-information)
 - [Login on workstation (HPZ4)](#login-on-workstation-hpz4)
-- [How to register LYSO Parts](#user-content-register-lyso-parts)
+- [How to register LYSO Parts](#user-content-register-lyso-parts-on-oms-db)
 - [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements)
 - [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
 - [Read from OMS DB](#user-content-read-from-oms-db)
@@ -80,7 +80,7 @@ python3 Tianle-STP/produce-STP-csv.py -f Tianle-STP/<file-name>.xlsx -b # for LY
 ```
 /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/
 ```
-* to upload LYSO parts on OMS db launch the script:
+* to upload LYSO parts on OMS DB launch the script:
 ```
 python3 registerMTDPart.py -f /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/<batch>_STP_LYSO_Arrays.csv -o <batch>_STP_LYSO_Arrays.xml -w -T mtdloadb
 ```
@@ -88,167 +88,9 @@ python3 registerMTDPart.py -f /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/<b
 * in addition, .csv files containing producer measurements of array/bar dimensions and optical properties are created in the corresponding directory for the upload (further instruction in #user-content-register-lyso-optical-measurements and #user-content-register-lyso-mechanical-measurements)
 
 
-You can insert two types of LYSO parts: bars and arrays. If you have multiple parts of the same type, you can upload them one-by-one or all at once.
-**Below are listed few examples explaining how to do:**
-
-## 1. REGISTER ONE SINGLE ARRAY  
-(example: barcode 1 producer 1 type 3 batch TestBatch and comment '1Fake array just for test')
-
-From Workstation (HPZ4):
-
-```
-cd /home/cmsdaq/mtddbbin
-
-python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -c '1Fake array just for test'  -d 'pdata info' -w -T mtdloadb
-[switch -b -x, -p, -t, -l, -o, -u, -c, -d, -w, -i (this to write in int2r test DB)]
-```
-* At the end of the session an automatic check of all barcodes sent is done reading data from DB
-* In case of SUCCESS you will get this output message:
-
-```
-File uploaded...waiting for completion...done ed...waiting for completion...  
-.....!    SUCCESS    
-done
-=== terminating session...
-Exit request sent.
-Operation summary:
-PRE0000000017: Success
-```
-
-**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
-
-**Convention used to define crystal type**
-```
-    LYSOMatrix #1 for LYSO matrices of type 1 (the thickest ones: 3.75 mm nominal thickness)
-    LYSOMatrix #2 for LYSO matrices of type 2 (the intermediated ones: 3.00 mm nominal thickness)
-    LYSOMatrix #3 for LYSO matrices of type 3 (the thinnest ones: 2.40 mm nominal thickness)
-    singleCrystal #1 for single bars 3.75 mm thick
-    singleCrystal #2 for single bars 3.00 mm thick
-    singleCrystal #3 for single bars 2.40 mm thick
-```
-**Help for all available switch**
-```
- python 3 registerMTDPart.py -h  
-
-       ./registerMTDPart.py
-
-       h (help): shows this help
-       b (batch=<value>): specify the batch to which the part belongs
-       x (barcode=<value>): specify the barcode of the part
-       s (serial=<value>): specify the serial number of the part
-       p (producer=<value>): specify the producer
-       t (type=<value>): specify the part type
-       l (lab=<value>): specify the laboratory in which the registration is done
-       f (file=<value>): the filename of a CSV file formatted such as the barcodes are under the 
-         "Barcode" column while the type is given in a column named "Type".
-         The producer is expected in column "Producer". An optional column
-         "Serial Number" is expected to contain the corresponding information.
-         It can be left blank.
-       o (output=<value>): the filename of the XML output file
-       n (n=<value>): the number of barcodes to generate
-       w (write): upload the XML file automatically at the end of the processing (requires --file)
-       u (user=<value>): the CERN username authorised to permanently write data to DB 
-         (default to current username)
-       d (data=<value>): producer provided data to be associated to the part
-       c (comment=<value>): operator comments
-       D (debug): activate debugging mode
-       i (int2r): use test database int2r
-```
-
-## 2. REGISTER 20 ARRAYS with consecutive barcodes 
-(example: starting from barcode 250)
-
-```
-python3 registerMTDPart.py -b TestBatch -x 250 -p 8 -t 'LYSOMatrix #2' -l Roma -o 20Fake_Arrays.xml -n 20 -c '20Fake array just for test'  -d 'pdata info' -w -T mtdloadb
- [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
-```
-**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
-
-## 3. REGISTER A SINGLE CRYSTAL BAR
-**switch -s for Single Crystals (Bars)**
-```
- python3 registerMTDPart.py -b TestBatch -x 4 -p 8 -t 'singleCrystal #1' -l Roma -o 1SingleXtalBar1.xml -c '1 Fake Xtal Bar just for test purpose'  -d 'pdata info' -w -T mtdloadb
- [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
-```
-**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
- 
-## 4. REGISTER 20 SINGLE CRYSTAL BARS with consecutive barcodes 
-(example: starting from barcode 250)
-**switch -s for Single Crystals (Bars)**
-
-```
-python3 registerMTDPart.py -b TestBatch -x 250 -p 8 -t 'singleCrystal #2' -l Roma -o 20SingleXtalBars.xml -n 20 -c '20 Fake Xtal Bars just for test purpose'  -d 'pdata info' -w -T mtdloadb
- [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
-```
-**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
-
-## 5. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch) - To Check -
-**Create csv file for LYSO Parts**
-
-```
-+++++++++++++++++++++++++++++++++++
-csv file for LYSO parts: Array&Bar
-+++++++++++++++++++++++++++++++++++
-
-python3 CSV_To_Register_LYSO_Parts.py
-[Output: LYSO_Parts_2022_09_30_14_45_16.csv] 
-```
- **Here is how the script behaves: the csv file will be create according to the given input**
-
-```
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-   This script creates csv file to register LYSO Parts in MTDDB          
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
-                                                                         
--------------------------------------------------------------------------
-          *********   BEFORE TO START    **********                      
--------------------------------------------------------------------------
-                 LYSO Part Type 1 = 3,75                                 
-                 LYSO Part Type 2 = 3,00                                 
-                 LYSO Part Type 3 = 2,40                                 
- LYSOMatrix #1 for LYSO matrices of type 1 (3.75 mm nominal thickness)   
- LYSOMatrix #2 for LYSO matrices of type 2 (3.00 mm nominal thickness)   
- LYSOMatrix #3 for LYSO matrices of type 3 (2.40 mm nominal thickness)   
- singleCrystal #1 for single bars 3.75 mm thick                          
- singleCrystal #2 for single bars 3.00 mm thick                          
- singleCrystal #3 for single bars 2.40 mm thick                          
--------------------------------------------------------------------------
-  pdata: fill with any information (tag/label/number) provided by vendor 
-  serial number: this will be used during the production phase with same 
-                 info as pdata (at the moment leave it empty
--------------------------------------------------------------------------
-                                                                         
-How many LYSO Parts to register: 2
-------> LYSO Part #: 1
-Producer: 10
-Type: LYSOMatrix #1
-Barcode: 100
-pdata - any number in tag/label/paper provided by vendor: 
-Serial number (to use in production phase for now leave it empty): 
-Comments: tets
-Location: Roma
-------> LYSO Part #: 2
-Producer: 10
-Type: singleCrystal #2
-Barcode: 101
-pdata - any number in tag/label/paper provided by vendor: test
-Serial number (to use in production phase for now leave it empty): 
-Comments: test
-Location: Roma
-
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
----- csv file to register LYSO Parts in MTDDB has been created: Bye Bye !! ----
-$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 
 
-```
- **Insert LYSO Part in DB**
-
-```
-python3 registerMTDPart.py -b TestBatch -f LYSO_Parts_2022_10_21_16_23_16.csv -o 2LYSO_Parts.xml -l Roma -u <your CERN User> -w -i
-```
-
-## 6. SYNC PART LIST ON AIRTABLE
+## SYNC PART LIST ON AIRTABLE
 
 After registration of all new parts on OMS DB, you must update the list of parts on AirTable *BEFORE* any measurement of the part properties.
 From the workstation (HPZ4):
@@ -260,7 +102,7 @@ cd /home/cmsdaq/AirTableTools
 
 The synchronization is automatically done every night at 23:59, so you may skip this step if you don't want to measure the new LYSO parts the same day.
 
-## 7. HOW TO SKIP A LYSO PART FROM MEASUREMENTS
+## HOW TO SKIP A LYSO PART FROM MEASUREMENTS
 
 In case there is a LYSO Part that for some reason we won't measure we need to skip it and it won't be visible anymore in the list of part to measure.
 
@@ -454,6 +296,166 @@ You need to place this command in a script that will get executed at login or by
 And with this folks you're good to go!
 
 # Obsolete Instructions
+
+You can insert two types of LYSO parts: bars and arrays. If you have multiple parts of the same type, you can upload them one-by-one or all at once.
+**Below are listed few examples explaining how to do:**
+
+## 1. REGISTER ONE SINGLE ARRAY  
+(example: barcode 1 producer 1 type 3 batch TestBatch and comment '1Fake array just for test')
+
+From Workstation (HPZ4):
+
+```
+cd /home/cmsdaq/mtddbbin
+
+python3 registerMTDPart.py -b TestBatch -x 1 -p 8 -t 'LYSOMatrix #3' -l Roma -o 1Fake_Array.xml -c '1Fake array just for test'  -d 'pdata info' -w -T mtdloadb
+[switch -b -x, -p, -t, -l, -o, -u, -c, -d, -w, -i (this to write in int2r test DB)]
+```
+* At the end of the session an automatic check of all barcodes sent is done reading data from DB
+* In case of SUCCESS you will get this output message:
+
+```
+File uploaded...waiting for completion...done ed...waiting for completion...  
+.....!    SUCCESS    
+done
+=== terminating session...
+Exit request sent.
+Operation summary:
+PRE0000000017: Success
+```
+
+**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
+
+**Convention used to define crystal type**
+```
+    LYSOMatrix #1 for LYSO matrices of type 1 (the thickest ones: 3.75 mm nominal thickness)
+    LYSOMatrix #2 for LYSO matrices of type 2 (the intermediated ones: 3.00 mm nominal thickness)
+    LYSOMatrix #3 for LYSO matrices of type 3 (the thinnest ones: 2.40 mm nominal thickness)
+    singleCrystal #1 for single bars 3.75 mm thick
+    singleCrystal #2 for single bars 3.00 mm thick
+    singleCrystal #3 for single bars 2.40 mm thick
+```
+**Help for all available switch**
+```
+ python 3 registerMTDPart.py -h  
+
+       ./registerMTDPart.py
+
+       h (help): shows this help
+       b (batch=<value>): specify the batch to which the part belongs
+       x (barcode=<value>): specify the barcode of the part
+       s (serial=<value>): specify the serial number of the part
+       p (producer=<value>): specify the producer
+       t (type=<value>): specify the part type
+       l (lab=<value>): specify the laboratory in which the registration is done
+       f (file=<value>): the filename of a CSV file formatted such as the barcodes are under the 
+         "Barcode" column while the type is given in a column named "Type".
+         The producer is expected in column "Producer". An optional column
+         "Serial Number" is expected to contain the corresponding information.
+         It can be left blank.
+       o (output=<value>): the filename of the XML output file
+       n (n=<value>): the number of barcodes to generate
+       w (write): upload the XML file automatically at the end of the processing (requires --file)
+       u (user=<value>): the CERN username authorised to permanently write data to DB 
+         (default to current username)
+       d (data=<value>): producer provided data to be associated to the part
+       c (comment=<value>): operator comments
+       D (debug): activate debugging mode
+       i (int2r): use test database int2r
+```
+
+## 2. REGISTER 20 ARRAYS with consecutive barcodes 
+(example: starting from barcode 250)
+
+```
+python3 registerMTDPart.py -b TestBatch -x 250 -p 8 -t 'LYSOMatrix #2' -l Roma -o 20Fake_Arrays.xml -n 20 -c '20Fake array just for test'  -d 'pdata info' -w -T mtdloadb
+ [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
+```
+**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
+
+## 3. REGISTER A SINGLE CRYSTAL BAR
+**switch -s for Single Crystals (Bars)**
+```
+ python3 registerMTDPart.py -b TestBatch -x 4 -p 8 -t 'singleCrystal #1' -l Roma -o 1SingleXtalBar1.xml -c '1 Fake Xtal Bar just for test purpose'  -d 'pdata info' -w -T mtdloadb
+ [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
+```
+**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
+ 
+## 4. REGISTER 20 SINGLE CRYSTAL BARS with consecutive barcodes 
+(example: starting from barcode 250)
+**switch -s for Single Crystals (Bars)**
+
+```
+python3 registerMTDPart.py -b TestBatch -x 250 -p 8 -t 'singleCrystal #2' -l Roma -o 20SingleXtalBars.xml -n 20 -c '20 Fake Xtal Bars just for test purpose'  -d 'pdata info' -w -T mtdloadb
+ [switch -b -x, -p, -t, -l, -o, -n, -u, -c, -d, -w, -i (this to write in int2r test DB)]
+```
+**BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
+
+## 5. REGISTER PARTS (Arrays/Single Crystals) using file.csv (one file per batch) - To Check -
+**Create csv file for LYSO Parts**
+
+```
++++++++++++++++++++++++++++++++++++
+csv file for LYSO parts: Array&Bar
++++++++++++++++++++++++++++++++++++
+
+python3 CSV_To_Register_LYSO_Parts.py
+[Output: LYSO_Parts_2022_09_30_14_45_16.csv] 
+```
+ **Here is how the script behaves: the csv file will be create according to the given input**
+
+```
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+   This script creates csv file to register LYSO Parts in MTDDB          
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+                                                                         
+-------------------------------------------------------------------------
+          *********   BEFORE TO START    **********                      
+-------------------------------------------------------------------------
+                 LYSO Part Type 1 = 3,75                                 
+                 LYSO Part Type 2 = 3,00                                 
+                 LYSO Part Type 3 = 2,40                                 
+ LYSOMatrix #1 for LYSO matrices of type 1 (3.75 mm nominal thickness)   
+ LYSOMatrix #2 for LYSO matrices of type 2 (3.00 mm nominal thickness)   
+ LYSOMatrix #3 for LYSO matrices of type 3 (2.40 mm nominal thickness)   
+ singleCrystal #1 for single bars 3.75 mm thick                          
+ singleCrystal #2 for single bars 3.00 mm thick                          
+ singleCrystal #3 for single bars 2.40 mm thick                          
+-------------------------------------------------------------------------
+  pdata: fill with any information (tag/label/number) provided by vendor 
+  serial number: this will be used during the production phase with same 
+                 info as pdata (at the moment leave it empty
+-------------------------------------------------------------------------
+                                                                         
+How many LYSO Parts to register: 2
+------> LYSO Part #: 1
+Producer: 10
+Type: LYSOMatrix #1
+Barcode: 100
+pdata - any number in tag/label/paper provided by vendor: 
+Serial number (to use in production phase for now leave it empty): 
+Comments: tets
+Location: Roma
+------> LYSO Part #: 2
+Producer: 10
+Type: singleCrystal #2
+Barcode: 101
+pdata - any number in tag/label/paper provided by vendor: test
+Serial number (to use in production phase for now leave it empty): 
+Comments: test
+Location: Roma
+
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+---- csv file to register LYSO Parts in MTDDB has been created: Bye Bye !! ----
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+
+
+```
+ **Insert LYSO Part in DB**
+
+```
+python3 registerMTDPart.py -b TestBatch -f LYSO_Parts_2022_10_21_16_23_16.csv -o 2LYSO_Parts.xml -l Roma -u <your CERN User> -w -i
+```
 
 ## OPEN SSH TUNNEL
 
