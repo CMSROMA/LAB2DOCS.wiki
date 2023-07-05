@@ -58,13 +58,16 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
  ssh -p3333 cmsdaq@pccmsdaq01.roma1.infn.it 
 ```
 
-# Register LYSO Parts
+# Register LYSO Parts on OMS DB
 
-Part list is provided by producer in CERN box shared folder: [Rome-Tianle CERN box](https://cernbox.cern.ch/files/link/public/qWhXKfOfdpiXGlq?tiles-size=1&items-per-page=100&view-mode=resource-table)
+Whenever a new batch of LYSO arrives: 
 
 * Dowload .xlsx file from [Rome-Tianle CERN box](https://cernbox.cern.ch/files/link/public/qWhXKfOfdpiXGlq?tiles-size=1&items-per-page=100&view-mode=resource-table) and copy it on workstation folder:
 ```
+#(if working remotely)
 scp -p 3333 <path-to-.xlsx-file> cmsdaq@pccmsdaq01.roma1.infn.it:/home/cmsdaq/mtddbbin/Tianle-STP
+#(if working from lab)
+scp <path-to-.xlsx-file> 10.0.0.43:/home/cmsdaq/mtddbbin/Tianle-STP
 ```
 * Run the script on workstation to produce .csv files
 ```
