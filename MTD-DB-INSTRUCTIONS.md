@@ -1,6 +1,6 @@
 # Table of Contents
 - [Preliminary Infos](#preliminary-information)
-- [Login on workstation](#login-on-workstation)
+- [Login on workstation (HPZ4)](#login-on-workstation-hpz4)
 - [How to register LYSO Parts](#user-content-register-lyso-parts)
 - [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements)
 - [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
@@ -44,22 +44,46 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
 
-# Login on workstation
+# Login on workstation (HPZ4)
 
-* Connect to INFN VPN if working remotely
-* Login to workstation
+* From lab PCs
+```
+ ssh 10.0.0.43
+```
+
+* If working remotely
+   * Connect with INFN [OpenVPN service ](https://www.roma1.infn.it/servizi/sicr/vpn.html)
+   * Login to workstation
 ```
  ssh -p3333 cmsdaq@pccmsdaq01.roma1.infn.it 
- cmsdaq@pccmsdaq01.roma1.infn.it's password: 
-[cmsdaq@hpz4 ~]$ conda activate mtddb
-(mtddb) [cmsdaq@hpz4 ~]$  cd /home/cmsdaq/mtddbbin
 ```
-* Exit from mtddb when finished 
-```
-(mtddb) [cmsdaq@hpz4 ~]$ conda deactivate
-[cmsdaq@hpz4 ~]$ 
-```
+
 # Register LYSO Parts
+
+Part list is provided by producer in CERN box shared folder: [Rome-Tianle CERN box](https://cernbox.cern.ch/files/link/public/qWhXKfOfdpiXGlq?tiles-size=1&items-per-page=100&view-mode=resource-table)
+
+* Dowload .xlsx file from [Rome-Tianle CERN box](https://cernbox.cern.ch/files/link/public/qWhXKfOfdpiXGlq?tiles-size=1&items-per-page=100&view-mode=resource-table) and copy it on workstation folder:
+```
+scp -p 3333 <path-to-.xlsx-file> cmsdaq@pccmsdaq01.roma1.infn.it:/home/cmsdaq/mtddbbin/Tianle-STP
+```
+* Run the script on workstation to produce .csv files
+```
+cd /home/cmsdaq/mtddbbin
+conda activate mtddbin
+python3 Tianle-STP/produce-STP-csv.py -f Tianle-STP/<file-name>.xlsx -a # for LYSO arrays
+python3 Tianle-STP/produce-STP-csv.py -f Tianle-STP/<file-name>.xlsx -b # for LYSO bars
+```
+* the script will produce .csv files with list of parts to be loaded in dir
+```
+/home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/
+```
+* to upload LYSO parts on OMS db launch the script:
+```
+python3 registerMTDPart.py -f /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/<batch>_STP_LYSO_Arrays.csv -o <batch>_STP_LYSO_Arrays.xml -w -T mtdloadb
+```
+
+* in addition, .csv files containing producer measurements of array/bar dimensions and optical properties are created in the corresponding directory for the upload (further instruction in #user-content-register-lyso-optical-measurements and #user-content-register-lyso-mechanical-measurements)
+
 
 You can insert two types of LYSO parts: bars and arrays. If you have multiple parts of the same type, you can upload them one-by-one or all at once.
 **Below are listed few examples explaining how to do:**
@@ -137,7 +161,7 @@ python3 registerMTDPart.py -b TestBatch -x 250 -p 8 -t 'LYSOMatrix #2' -l Roma -
 ```
 **BEFORE** taking measurements for new parts registered on OMS DB, you should first **SYNC AIRTABLE** part list (see [SYNC PART LIST ON AIRTABLE](#6-sync-part-list-on-airtable))
 
-## 3. REGISTER ONE SINGLE CRYSTAL BAR
+## 3. REGISTER A SINGLE CRYSTAL BAR
 **switch -s for Single Crystals (Bars)**
 ```
  python3 registerMTDPart.py -b TestBatch -x 4 -p 8 -t 'singleCrystal #1' -l Roma -o 1SingleXtalBar1.xml -c '1 Fake Xtal Bar just for test purpose'  -d 'pdata info' -w -T mtdloadb
