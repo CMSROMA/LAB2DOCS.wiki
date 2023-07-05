@@ -1,9 +1,9 @@
 # Table of Contents
-- [Array Measurement](#user-content-array-measurement)
-- [Bar Measurement](#user-content-bar-measurement)
+- [LYSO ARRAY Measurements](#user-content-array-measurements)
+- [LYSO SINGLE BAR Measurements](#user-content-bar-measurements)
 
 
-# ARRAY MEASUREMENT
+# ARRAY MEASUREMENTS
 
 # BEFORE STARTING THE MACHINE
 
@@ -99,7 +99,7 @@ del *.TXT
 * Turn the machine OFF
 * Turn the compressor supply OFF from the valve (ONLY AFTER TURNING OFF THE MACHINE)
 
-# BAR MEASUREMENT 
+# BAR MEASUREMENTS 
 
 # BEFORE STARTING THE MACHINE
 
