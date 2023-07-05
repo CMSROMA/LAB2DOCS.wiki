@@ -80,7 +80,7 @@ pscp -P 3333 *.TXT cmsdaq@pccmsdaq01.roma1.infn.it://data/cmsdaq/DimensionBench/
 ```
 * Copy raw data from dir Array to dir Processati
 ```
-pscp *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
+copy *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 ```
 * Delete raw data from dir Array 
 ```
