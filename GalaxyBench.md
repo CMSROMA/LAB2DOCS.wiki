@@ -5,7 +5,7 @@
 
 # :warning: BEFORE TO START :warning:
 
-##  **MANDATORY STEP**: **to be done everytime before starting to measure any LYSO Part**
+##  **MANDATORY STEP**: **to be done everytime before to measure any LYSO Part**
 
 > # ‼️  BEFORE STARTING THE MACHINE ‼️ 
 
