@@ -5,9 +5,9 @@
 
 # :warning: BEFORE TO START :warning:
 
-##  **MANDATORY STEP**: **has to be done before to start to measure any LYSO Part**
+##  **MANDATORY STEP**: **this step has to be done EVERYTIME before to start to measure any LYSO Part**
 
-> # :bangbang: BEFORE STARTING THE MACHINE
+> # ‼️  BEFORE STARTING THE MACHINE
 
 * Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
 
@@ -55,7 +55,7 @@
 6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD”
 7. Check speed on the controller is at maximum
 
-# STARTING MEASUREMENT
+# DATA ACQUISITION 
 
 * Select everything (“Seleziona tutto” or Maiusc+F3)
 * Select **“NO”** on the window **“OK a contrassegnare gli elem. Dell’allineam. manuale?”** if the grid is positioned in the right position.
@@ -130,7 +130,7 @@ del *.TXT
 6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD” 
 7. Check the speed on the controller is at maximum
 
-# STARTING MEASUREMENT
+# DATA ACQUISITION 
 
 * Select everything (“Seleziona tutto” or Maiusc+F3)
 * Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
