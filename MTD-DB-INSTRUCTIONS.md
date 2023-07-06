@@ -1,23 +1,14 @@
 # Table of Contents
-:atom:  [Preliminary Infos](#preliminary-information)
-
-:atom:  [Remote login on workstation (HPZ4)](#user-content-remote-login-on-workstation-hpz4)
-
-:atom:  [How to register LYSO Parts](#user-content-register-lyso-parts-on-oms-db)
-
-:atom:  [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements)
-
-:atom:  [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
-
-:atom: [Read from OMS DB](#user-content-read-from-oms-db)
-
-:atom: [X2Go Client to read OMS DB](#user-content-using-x2go-client-to-read-from-db)
-
-:atom: [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
-
-:atom: [Forget about Kerberos](#additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
-
-:atom: [Obsolete Instructions](#obsolete-instructions)
+- [Preliminary Infos](#preliminary-information)
+- [Remote login on workstation (HPZ4)](#user-content-remote-login-on-workstation-hpz4)
+- [How to register LYSO Parts](#user-content-register-lyso-parts-on-oms-db)
+- [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements)
+- [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
+- [Read from OMS DB](#user-content-read-from-oms-db)
+- [X2Go Client to read OMS DB](#user-content-using-x2go-client-to-read-from-db)
+- [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
+- [Forget about Kerberos](#additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
+- [Obsolete Instructions](#obsolete-instructions)
 
 # ℹ️ Preliminary information ℹ️ 
 
