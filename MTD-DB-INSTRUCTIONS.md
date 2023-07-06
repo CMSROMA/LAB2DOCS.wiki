@@ -12,7 +12,7 @@
 
 # ℹ️ Preliminary information ℹ️ 
 
-> **Python 3.7 required**  
+> **Python 3.7 required** 
 
 > **Code repository**: git clone https://github.com/CMSROMA/MTDDB.git
 
