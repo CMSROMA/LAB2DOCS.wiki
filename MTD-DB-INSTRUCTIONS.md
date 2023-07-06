@@ -140,7 +140,9 @@ switch info:
 # ®️ Register LYSO Optical Measurements
 
 Optical measurements of LYSO parts properties are automatically uploaded on OMS DB every night. 
+
 The summary of the measurement of the day is stored in a .csv file named after the day the measurements were taken (format: YYYY_MM_DD.csv).
+
 The uploaded files are stored on the workstation in:
 
 ```
@@ -167,7 +169,9 @@ python3 upload-pccmsdaq03.py   (to upload Array bench measurements)
 # ®️ Register LYSO Mechanical Measurements
 
 Measurements of LYSO parts dimensions are automatically uploaded on OMS DB every night. 
+
 The summary of the measurement of the day is stored in a .csv file named after the day the measurements were taken (format: YYYY_MM_DD.csv).
+
 The uploaded files are stored on the workstation in:
 
 ```
