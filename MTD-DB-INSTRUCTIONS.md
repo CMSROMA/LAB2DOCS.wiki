@@ -78,7 +78,13 @@ python3 Tianle-STP/produce-STP-csv.py -f Tianle-STP/<file-name>.xlsx -b # for LY
 python3 registerMTDPart.py -f /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/<batch>_STP_LYSO_Arrays.csv -o <batch>_STP_LYSO_Arrays.xml -w -T mtdloadb
 ```
 
-🔴 **EXTRA INFO**: .csv files containing producer measurements of array/bar dimensions and optical properties are created in the corresponding directory for the upload: further instruction in [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements) and [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
+🔴 **EXTRA INFO**: .csv files containing producer measurements of array/bar dimensions and optical properties are created in the corresponding directory for the upload.
+
+🔘 Further instruction in 
+
+🔹 [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements) 
+
+🔹 [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
 
 
 
