@@ -100,7 +100,7 @@ cd /home/cmsdaq/AirTableTools
 
 The synchronization is automatically done every night at 23:59, so you may skip this step if you don't want to measure the new LYSO parts the same day.
 
-## 🔎  HOW TO ADD COMMENT AFTER VISUAL INSPECTION
+## 🔎 👀   HOW TO ADD COMMENT AFTER VISUAL INSPECTION 🔎 
 If during the visual inspection some LYSO Parts seem damaged, have some scratches or something else you will have to take note of this:
 
 ```
@@ -109,7 +109,7 @@ If during the visual inspection some LYSO Parts seem damaged, have some scratche
 2️⃣  python3 visualInspection.py -x <barcode> -c ''comment''
 ```
 
-## 📦 HOW TO UPDATE LOCATION AFTER SHIPPING
+## 📦 🏬 HOW TO UPDATE LOCATION AFTER SHIPPING 📦 🏬 
 After any shipment you will need to update the location
 ```
 1️⃣ cd /home/cmsdaq/MTDDB
