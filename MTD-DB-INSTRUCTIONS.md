@@ -107,7 +107,6 @@ If during the visual inspection some LYSO Parts seem damaged, have some scratche
 1️⃣ cd /home/cmsdaq/MTDDB
 
 2️⃣  python3 visualInspection.py -x <barcode> -c ''comment''
-
 ```
 
 ## 📦 HOW TO UPDATE LOCATION AFTER SHIPPING
@@ -123,7 +122,6 @@ After any shipment you will need to update the location
 to_location ='Bicocca'): write new location where LYSO parts will be delivered
 
 3️⃣ python3 testship.py  
-
 ```
 ## ❌  HOW TO SKIP A LYSO PART FROM MEASUREMENTS
 
