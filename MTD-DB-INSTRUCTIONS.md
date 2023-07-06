@@ -1,6 +1,6 @@
 # Table of Contents
 - [Preliminary Infos](#preliminary-information)
-- [Login on workstation (HPZ4)](#login-on-workstation-hpz4)
+- [Remote login on workstation (HPZ4)](#user-content-remote-login-on-workstation-hpz4)
 - [How to register LYSO Parts](#user-content-register-lyso-parts-on-oms-db)
 - [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements)
 - [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
@@ -44,16 +44,9 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
 
-# Login on workstation (HPZ4)
-
-* From lab PCs
-```
- ssh 10.0.0.43
-```
-
-* If working remotely
-   * Connect with INFN [OpenVPN service ](https://www.roma1.infn.it/servizi/sicr/vpn.html)
-   * Login to workstation
+# Remote login on workstation (HPZ4)
+* Connect with INFN [OpenVPN service ](https://www.roma1.infn.it/servizi/sicr/vpn.html)
+* Login to workstation
 ```
  ssh -p3333 cmsdaq@pccmsdaq01.roma1.infn.it 
 ```
@@ -66,8 +59,6 @@ Whenever a new batch of LYSO arrives:
 ```
 #(if working remotely)
 scp -p 3333 <path-to-.xlsx-file> cmsdaq@pccmsdaq01.roma1.infn.it:/home/cmsdaq/mtddbbin/Tianle-STP
-#(if working from lab)
-scp <path-to-.xlsx-file> 10.0.0.43:/home/cmsdaq/mtddbbin/Tianle-STP
 ```
 * Run the script on workstation to produce .csv files
 ```
