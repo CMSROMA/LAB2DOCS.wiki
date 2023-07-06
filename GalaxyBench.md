@@ -1,11 +1,13 @@
 # Table of Contents
+- [BEFORE TO START](#user-content-mandatory)
 - [LYSO ARRAY Measurements](#user-content-array-measurements)
 - [LYSO SINGLE BAR Measurements](#user-content-bar-measurements)
 
+# :warning: BEFORE TO START :warning:
 
-# ARRAY MEASUREMENTS
+##  **This step is **MANDATORY** and has to be done before to start to measure any LYSO Part**
 
-# BEFORE STARTING THE MACHINE
+> # :bangbang: BEFORE STARTING THE MACHINE
 
 * Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
 
@@ -17,19 +19,23 @@
 
 ![gal2](https://user-images.githubusercontent.com/5815049/200287482-1f4b6905-f2a0-476f-8667-8600e0473794.png)
 
-# MACHINE START
+> #  :unlock: MACHINE START
 
 * Start the machine from the switch on the cabinet on the machine left 
   * **IMPORTANT: ONLY AFTER STARTING COMPRESSOR SUPPLY!!!**
 
 ![gal3](https://user-images.githubusercontent.com/5815049/200288666-c476cae1-3490-44d2-9399-e8ae84853619.png)
 
-
 * When the light on the controller are stable, press and hold “MACH.START” button (Only lights on: Jog Mode on MACH, SLOW, MOVEMENTS; PROBES ENABLE)
 
 * If the machine doesn’t start, check the safety buttons are unlocked. 
   * There are two of them: one on the cabinet on the left, one on the controller
 
+* **NOW YOU ARE READY TO MEASURE**
+
+# LYSO ARRAY MEASUREMENTS
+
+# :bangbang: How to place the grid for LYSO Arrays :bangbang:
 * Place the grid and the probe on the right position
 
 ![image](https://user-images.githubusercontent.com/99965083/236236265-0b05a167-1818-41a4-a731-9cec807d57c4.png)
@@ -39,7 +45,7 @@
 ![image](https://user-images.githubusercontent.com/99965083/236236529-92fdaee2-993a-46c9-be4d-300bf331f873.png)
 
 
-# MEASURMENT ROUTINE SELECTION
+# MEASUREMENT ROUTINE SELECTION
 
 1. Start **PC-DMIS 2019**
 2. In **“Seleziona file tastatore”** window, leave **“ROBERTA”** and press **OK**
@@ -93,38 +99,15 @@ copy *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 ```
 del *.TXT
 ```
-# AFTER THE MEASUREMENT
+# :lock: AFTER THE MEASUREMENT
 
 * Bring the probe manually to a safe position
 * Turn the machine **OFF**
 * Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
 
-# BAR MEASUREMENTS 
+# LYSO BAR MEASUREMENTS 
 
-# BEFORE STARTING THE MACHINE
-
-* Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
-
-* Check if the compressor switch in the electical cabinet is on **ON** (otherwise turn it **ON**)
-
-![gal1](https://user-images.githubusercontent.com/5815049/200286856-4c6b46d4-b359-48ab-bf91-e4bb5d79dd51.png)
-
-* Start supply from the compressor to the machine (black valve on the wall behind the machine)
-
-![gal2](https://user-images.githubusercontent.com/5815049/200287482-1f4b6905-f2a0-476f-8667-8600e0473794.png)
-
-# MACHINE START
-
-* Start the machine from the switch on the cabinet on the machine left 
-  * **IMPORTANT: ONLY AFTER STARTING COMPRESSOR SUPPLY!!!**
-
-![gal3](https://user-images.githubusercontent.com/5815049/200288666-c476cae1-3490-44d2-9399-e8ae84853619.png)
-
-* When the light on the controller are stable, press and hold “MACH.START” button (Only lights on: Jog Mode on MACH, SLOW, MOVEMENTS; PROBES ENABLE)
-
-* If the machine doesn’t start, check the safety buttons are unlocked. 
-  * There are two of them: one on the cabinet on the left, one on the controller
-
+# :bangbang: How to place the grid for LYSO Bars :bangbang:
 * Place the grid and the probe on the right position
 
 ![image](https://user-images.githubusercontent.com/99965083/236218342-a3287b1d-a9a7-4cb2-ae68-34122fc6f9ca.png)
@@ -137,7 +120,7 @@ del *.TXT
 
 ![image](https://user-images.githubusercontent.com/99965083/236220310-c11c9ee6-175e-4894-a72a-6e79c081de88.png)
 
-# MEASURMENT ROUTINE SELECTION
+# MEASUREMENT ROUTINE SELECTION
 
 1. Start **PC-DMIS 2019**
 2. In **“Seleziona file tastatore”** window, leave **“ROBERTA”** and press **OK**
@@ -185,7 +168,7 @@ copy *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 ```
 del *.TXT
 ```
-# AFTER THE MEASUREMENT
+# :lock: AFTER THE MEASUREMENT
 
 * Bring the probe manually to a safe position
 * Turn the machine **OFF**
