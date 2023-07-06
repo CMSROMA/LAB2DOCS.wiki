@@ -10,7 +10,7 @@
 - [Forget about Kerberos](#additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
 - [Obsolete Instructions](#obsolete-instructions)
 
-# Preliminary information
+# ℹ️ Preliminary information ℹ️ 
 
 > **Python 3.7 required**  
 
@@ -44,20 +44,22 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
 
-# Remote login on workstation (HPZ4)
+# :computer: Remote login on workstation (HPZ4)
 * Connect with INFN [OpenVPN service ](https://www.roma1.infn.it/servizi/sicr/vpn.html)
 * Login to workstation
 ```
  ssh -p3333 cmsdaq@pccmsdaq01.roma1.infn.it 
 ```
 
-# Register LYSO Parts on OMS DB
+# ®️ Register LYSO Parts on OMS DB
 
 Whenever a new batch of LYSO arrives: 
 
 * Dowload .xlsx file from [Rome-Tianle CERN box](https://cernbox.cern.ch/files/link/public/qWhXKfOfdpiXGlq?tiles-size=1&items-per-page=100&view-mode=resource-table) and copy it on workstation folder:
+
 ```
-#(if working remotely)
+**if working remotely**
+
 scp -p 3333 <path-to-.xlsx-file> cmsdaq@pccmsdaq01.roma1.infn.it:/home/cmsdaq/mtddbbin/Tianle-STP
 ```
 * Run the script on workstation to produce .csv files
@@ -71,17 +73,16 @@ python3 Tianle-STP/produce-STP-csv.py -f Tianle-STP/<file-name>.xlsx -b # for LY
 ```
 /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/
 ```
-* to upload LYSO parts on OMS DB launch the script:
+* to **upload LYSO parts on OMS DB** launch the script:
 ```
 python3 registerMTDPart.py -f /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/<batch>_STP_LYSO_Arrays.csv -o <batch>_STP_LYSO_Arrays.xml -w -T mtdloadb
 ```
 
-* in addition, .csv files containing producer measurements of array/bar dimensions and optical properties are created in the corresponding directory for the upload (further instruction in #user-content-register-lyso-optical-measurements and #user-content-register-lyso-mechanical-measurements)
+🔴 **EXTRA INFO**: .csv files containing producer measurements of array/bar dimensions and optical properties are created in the corresponding directory for the upload: further instruction in [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements) and [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
 
 
 
-
-## SYNC PART LIST ON AIRTABLE
+## ⚠️ SYNC PART LIST ON AIRTABLE ⚠️ 
 
 After registration of all new parts on OMS DB, you must update the list of parts on AirTable *BEFORE* any measurement of the part properties.
 From the workstation (HPZ4):
@@ -93,9 +94,9 @@ cd /home/cmsdaq/AirTableTools
 
 The synchronization is automatically done every night at 23:59, so you may skip this step if you don't want to measure the new LYSO parts the same day.
 
-## HOW TO SKIP A LYSO PART FROM MEASUREMENTS
+## :x: HOW TO SKIP A LYSO PART FROM MEASUREMENTS
 
-In case there is a LYSO Part that for some reason we won't measure we need to skip it and it won't be visible anymore in the list of part to measure.
+In case there is a LYSO Part that for some reasons we won't measure we need to skip it and it won't be visible anymore in the list of part to measure.
 
 ```
 python3 ./registerMTDPart.py -x PRE0000000002 -t 'LYSOMatrix #3' -S -w -D -T mtdloadb
@@ -107,7 +108,7 @@ switch info:
 -D --> Debug (in case of dryrun)
 -T --> Tunnel (you need to add your CERN username) (mandatory)
 ```
-# Register LYSO Optical Measurements
+# ®️ Register LYSO Optical Measurements
 
 Optical measurements of LYSO parts properties are automatically uploaded on OMS DB every night. 
 The summary of the measurement of the day is stored in a .csv file named after the day the measurements were taken (format: YYYY_MM_DD.csv).
@@ -134,7 +135,7 @@ python3 upload-pccmsdaq01.py   (to upload Single Array bench measurements)
 python3 upload-pccmsdaq03.py   (to upload Array bench measurements)
 ```
 
-# Register LYSO Mechanical Measurements
+# ®️ Register LYSO Mechanical Measurements
 
 Measurements of LYSO parts dimensions are automatically uploaded on OMS DB every night. 
 The summary of the measurement of the day is stored in a .csv file named after the day the measurements were taken (format: YYYY_MM_DD.csv).
@@ -158,68 +159,76 @@ python3 upload-galaxy-bars.py     (to upload measurmements of LYSO bar dimension
 python3 upload-galaxy-arrays.py   (to upload measurmements of LYSO array dimensions)
 ``` 
 
-# Read from OMS DB
+# 🤓  Read from OMS DB
 
 To get arrays and single crystal bars information:
 
 **From Lab workstation:**
-1. `Open X2Go and select the session:` (already installed on workstation with proxy properly set)
+
+1️⃣  `Open X2Go and select the session:` (already installed on workstation with proxy properly set)
    * click on hpz4 small window on right side
    * select session  (mtd)
    * click on resume (to close X2Go session click on X on the top right corner but **NEVER click on terminate**)  
    * you will see the display of hpz4 machine 
-2. `from a terminal  open a tunnel to CERN`
+
+2️⃣  `from a terminal  open a tunnel to CERN`
 
 ```
 ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
 ```
 
-3. `Open Firefox to navigate.`
+3️⃣  `Open Firefox to navigate.`
 
-4. `Go to OMS MTD section web page` ([https://vocms0183.cern.ch/mtd](https://vocms0183.cern.ch/mtd)):
+4️⃣  `Go to OMS MTD section web page` ([https://vocms0183.cern.ch/mtd](https://vocms0183.cern.ch/mtd)):
 
    * [List of LYSO parts](https://vocms0183.cern.ch/mtd/test/no_controller)
    * [List of LYSO optical measurements](https://vocms0183.cern.ch/mtd/test/xtalk )
 
 **From your PC:**
-1. `from a terminal  open a tunnel to CERN`
+
+1️⃣  `from a terminal  open a tunnel to CERN`
 
 ```
 ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>
 ```
 
-2. `Edit proxy settings of your system (MAC user) or browser (others) as shown in [Setting Proxy](#user-content-how-setup-proxy-to-read-db)`
-3. `Go to OMS MTD section web page` ([https://vocms0183.cern.ch/mtd](https://vocms0183.cern.ch/mtd)):
+2️⃣  `Edit proxy settings of your system (MAC user) or browser (others) as shown in [Setting Proxy](#user-content-how-setup-proxy-to-read-db)`
 
-   * [List of LYSO parts](https://vocms0183.cern.ch/mtd/test/no_controller)
-   * [List of LYSO optical measurements](https://vocms0183.cern.ch/mtd/test/xtalk )
+3️⃣  `Go to OMS MTD section web page` ([https://vocms0183.cern.ch/mtd](https://vocms0183.cern.ch/mtd)):
+
+   * [List of LYSO parts](https://vocms0183.cern.ch/mtd/detector_c/partList)
+   * [List of LYSO optical measurements](https://vocms0183.cern.ch/mtd/cmsroma_sh/array_tofpet_w_contr?mtd_location=Roma)
 
      
 
-# Additional useful information: how to use X2Go for the workstation
+# ❇️ Additional useful information: how to use X2Go for the workstation
  
 ### **Download X2Go Client and setting**
 This part is to install X2Go on your personal pc with proper setting
 
-1. Download X2Go Client [X2Go](https://wiki.x2go.org)
-2. Setting
+1️⃣  Download X2Go Client [X2Go](https://wiki.x2go.org)
+
+2️⃣  Setting
    * **Session name: HPZ4**
    * **Host: pccmsdaq01.roma1.infn.it**  
    * **Login: cmsdaq**
    * **SSH Port: 3333**
    * **Session Type: XFCE**
-3. Open X2Go and select the session: 
+
+3️⃣  Open X2Go and select the session: 
    * The session to resume is the number 52 (mtd)
    * click on resume (to close X2Go session click on suspend **NEVER on terminate**)
-4. you will see the display of hpz4 machine and from here you can navigate using Firefox
+
+4️⃣  you will see the display of hpz4 machine and from here you can navigate using Firefox
 
 ### **How Setup Proxy to read DB**
 This part is to setup Proxy in your browser 
 
 > You need this to access DCA/OMS to read DB
-1. `ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>`
 
-2. `macOS setting`
+1️⃣  `ssh -D 8080 lxtunnel.cern.ch -N -l <your CERN User>`
+
+2️⃣  `macOS setting`
 
 * Open the Network Preferences ("System Preferences" -> "Network")
 * Select your Interface which you are using and click on "Advanced..."
@@ -228,12 +237,15 @@ This part is to setup Proxy in your browser
 * Enter localhost and 8080 in 
 * Click "OK" 
 
-3. `Configuring Firefox`
+3️⃣  `Configuring Firefox`
 
 Set the proxy in the preferences: 
-1. Go to about: preferences 
-2. Search for "Proxy" 
-3. Click on "Settings..." 
+
+1️⃣   Go to about: preferences 
+
+2️⃣     Search for "Proxy" 
+
+3️⃣   Click on "Settings..." 
 
      - Select "Manual proxy configuration" 
      - Insert localhost for "SOCKS Host" and 8080 for "Port" 
@@ -243,7 +255,7 @@ Set the proxy in the preferences:
      - or install an extension for proxy management and set a new socks5 proxy with localhost as host and 8080 as port.       
        Alternatively you might consider possible extensions like "FoxyProxy Standard" 
 
-# Additional useful information: setup a keytab based long term krb5 authentication 
+# ❇️ Additional useful information: setup a keytab based long term krb5 authentication 
 
 ### **Entering the realm**
 Download the _CERN.CH_ realm configuration for Kerberos from [here](http://linux.web.cern.ch/linux/docs/krb5.conf) or from any lxplus machine and copy it all over!
@@ -286,7 +298,7 @@ You need to place this command in a script that will get executed at login or by
 
 And with this folks you're good to go!
 
-# Obsolete Instructions
+# ⏹️ Obsolete Instructions
 
 You can insert two types of LYSO parts: bars and arrays. If you have multiple parts of the same type, you can upload them one-by-one or all at once.
 **Below are listed few examples explaining how to do:**
