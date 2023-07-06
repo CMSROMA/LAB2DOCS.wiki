@@ -7,40 +7,40 @@
 
 ##  **MANDATORY STEP**: **this step has to be done EVERYTIME before to start to measure any LYSO Part**
 
-> # ‼️  BEFORE STARTING THE MACHINE
+> # ‼️  BEFORE STARTING THE MACHINE ‼️ 
 
-* Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
+ 1️⃣  Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
 
-* Check if the compressor switch in the electical cabinet is on **ON** (otherwise turn it **ON**)
+ 2️⃣ Check if the compressor switch in the electical cabinet is on **ON** (otherwise turn it **ON**)
 
 ![gal1](https://user-images.githubusercontent.com/5815049/200286856-4c6b46d4-b359-48ab-bf91-e4bb5d79dd51.png)
 
-* Start supply from the compressor to the machine (black valve on the wall behind the machine)
+ 3️⃣ Start supply from the compressor to the machine (black valve on the wall behind the machine)
 
 ![gal2](https://user-images.githubusercontent.com/5815049/200287482-1f4b6905-f2a0-476f-8667-8600e0473794.png)
 
 > #  :unlock: MACHINE START
 
-* Start the machine from the switch on the cabinet on the machine left 
+1️⃣  Start the machine from the switch on the cabinet on the machine left 
   * **IMPORTANT: ONLY AFTER STARTING COMPRESSOR SUPPLY!!!**
 
 ![gal3](https://user-images.githubusercontent.com/5815049/200288666-c476cae1-3490-44d2-9399-e8ae84853619.png)
 
-* When the light on the controller are stable, press and hold “MACH.START” button (Only lights on: Jog Mode on MACH, SLOW, MOVEMENTS; PROBES ENABLE)
+2️⃣  When the light on the controller are stable, press and hold “MACH.START” button (Only lights on: Jog Mode on MACH, SLOW, MOVEMENTS; PROBES ENABLE)
 
-* If the machine doesn’t start, check the safety buttons are unlocked. 
+3️⃣  If the machine doesn’t start, check the safety buttons are unlocked. 
   * There are two of them: one on the cabinet on the left, one on the controller
 
-* **NOW YOU ARE READY TO MEASURE**
+4️⃣  **NOW YOU ARE READY TO MEASURE**
 
 # LYSO ARRAY MEASUREMENTS
 
-# :bangbang: How to place the grid for LYSO Arrays :bangbang:
-* Place the grid and the probe on the right position
+# ‼️  How to place the grid for LYSO Arrays ‼️ 
+1️⃣  Place the grid and the probe on the right position
 
 ![image](https://user-images.githubusercontent.com/99965083/236236265-0b05a167-1818-41a4-a731-9cec807d57c4.png)
 
-* Mount the arrays on the grid (barcode on the right bottom of the upper surface)
+2️⃣  Mount the arrays on the grid (barcode on the right bottom of the upper surface)
 
 ![image](https://user-images.githubusercontent.com/99965083/236236529-92fdaee2-993a-46c9-be4d-300bf331f873.png)
 
@@ -57,13 +57,18 @@
 
 # DATA ACQUISITION 
 
-* Select everything (“Seleziona tutto” or Maiusc+F3)
-* Select **“NO”** on the window **“OK a contrassegnare gli elem. Dell’allineam. manuale?”** if the grid is positioned in the right position.
+1️⃣  Select everything (“Seleziona tutto” or Maiusc+F3)
+
+2️⃣  Select **“NO”** on the window **“OK a contrassegnare gli elem. Dell’allineam. manuale?”** if the grid is positioned in the right position.
   * If the grid is in another position, select **“YES”** and follow the instructions for the manual movements after the Run
-* Select **“Esegui”** or **Ctrl+Q**
-* Select **"OK"** in the window **"Avviare movimento del polso"**
-* The calibration starts and then the probing is automatic
-* Before the actual probing, there will be 12 windows to be filled: one window to be filled with the array code (**LAST 6 DIGITS**) and the other one with its type, this couple of windows for each array
+
+3️⃣  Select **“Esegui”** or **Ctrl+Q**
+
+4️⃣  Select **"OK"** in the window **"Avviare movimento del polso"**
+
+5️⃣  The calibration starts and then the probing is automatic
+
+6️⃣  Before the actual probing, there will be 12 windows to be filled: one window to be filled with the array code (**LAST 6 DIGITS**) and the other one with its type, this couple of windows for each array
 
 ![gal4](https://user-images.githubusercontent.com/5815049/200290169-1e36da7b-e8fa-43e3-a9e8-78b524daeb4a.png)
 
@@ -79,7 +84,7 @@ The order is (as shown in the picture):
 ![gal5](https://user-images.githubusercontent.com/5815049/200290624-ab85a084-b2fa-4a9e-9df5-6913a335867e.png)
 
 # COPY RAW DATA IN WORKSTATION HPZ4
-Raw data are saved as **"barcode_day-time.TXT"** format in the directory C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
+Raw data are saved as **"barcode_day-time.TXT"** format in the directory **C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array**
 
 * Open Windows command prompt 
 * Go to the directory Array
@@ -101,22 +106,24 @@ del *.TXT
 ```
 # :lock: AFTER THE MEASUREMENT
 
-* Bring the probe manually to a safe position
-* Turn the machine **OFF**
-* Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
+1️⃣  Bring the probe manually to a safe position
+
+2️⃣  Turn the machine **OFF**
+
+3️⃣  Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
 
 # LYSO BAR MEASUREMENTS 
 
-# :bangbang: How to place the grid for LYSO Bars :bangbang:
-* Place the grid and the probe on the right position
+# ‼️  How to place the grid for LYSO Bars ‼️ 
+1️⃣  Place the grid and the probe on the right position
 
 ![image](https://user-images.githubusercontent.com/99965083/236218342-a3287b1d-a9a7-4cb2-ae68-34122fc6f9ca.png)
 
-* Mount the bars on the grid (possibly with 3.12 mm dimension on the vertical direction)
+2️⃣  Mount the bars on the grid (possibly with 3.12 mm dimension on the vertical direction)
 
 ![image](https://user-images.githubusercontent.com/99965083/236220246-c4971377-4e1c-4e54-bdce-21fd000e4012.png)
 
-* Block the bars
+3️⃣  Block the bars
 
 ![image](https://user-images.githubusercontent.com/99965083/236220310-c11c9ee6-175e-4894-a72a-6e79c081de88.png)
 
@@ -132,13 +139,18 @@ del *.TXT
 
 # DATA ACQUISITION 
 
-* Select everything (“Seleziona tutto” or Maiusc+F3)
-* Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
+1️⃣  Select everything (“Seleziona tutto” or Maiusc+F3)
+
+2️⃣  Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
   * If the grid is in another position, select “Yes” and follow the instructions for the manual movements after the Run (TO BE AVOIDED)
-* Select **“Esegui”** or **Ctrl+Q**
-* Select **"OK"** in the window **"Avviare movimento del polso"**
-* The calibration starts and then the probing is automatic
-* Before the probing, there will be 7 windows to be filled: for each bar, from the one on the top to the one on the bottom, insert the corresponding barcode **(LAST 6 DIGITS)**
+
+3️⃣ Select **“Esegui”** or **Ctrl+Q**
+
+4️⃣  Select **"OK"** in the window **"Avviare movimento del polso"**
+
+5️⃣  The calibration starts and then the probing is automatic
+
+6️⃣  Before the probing, there will be 7 windows to be filled: for each bar, from the one on the top to the one on the bottom, insert the corresponding barcode **(LAST 6 DIGITS)**
 
 ![image](https://user-images.githubusercontent.com/99965083/236223271-67fea03c-502b-43ea-9d93-794661013178.png)
 
@@ -148,7 +160,7 @@ The order is as shown in the picture:
 
 
 # COPY RAW DATA IN WORKSTATION HPZ4
-Raw data are saved as "barcode_day-time.TXT" format in the directory C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Bar
+Raw data are saved as **"barcode_day-time.TXT"** format in the directory **C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Bar**
 
 * Open Windows command prompt 
 * Go to the directory Bar
@@ -168,11 +180,13 @@ copy *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 ```
 del *.TXT
 ```
-# :lock: AFTER THE MEASUREMENT
+# 🔒  AFTER THE MEASUREMENT
 
-* Bring the probe manually to a safe position
-* Turn the machine **OFF**
-* Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
+1️⃣  Bring the probe manually to a safe position
+
+2️⃣  Turn the machine **OFF**
+
+3️⃣  Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
 
 
 
