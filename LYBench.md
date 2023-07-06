@@ -40,7 +40,7 @@ Double click on PMT_real
 User: cmsdaq  
 Password: \<lab password\>
 
-you are now connected to the udoo: 10.0.0.44
+you are now connected to the udoo
 
 To connect to udoo via ssh simply do:
 ```
