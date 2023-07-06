@@ -100,7 +100,32 @@ cd /home/cmsdaq/AirTableTools
 
 The synchronization is automatically done every night at 23:59, so you may skip this step if you don't want to measure the new LYSO parts the same day.
 
-## :x: HOW TO SKIP A LYSO PART FROM MEASUREMENTS
+## 🔎  HOW TO ADD COMMENT AFTER VISUAL INSPECTION
+If during the visual inspection some LYSO Parts seem damaged, have some scratches or something else you will have to take note of this:
+
+```
+1️⃣ cd /home/cmsdaq/MTDDB
+
+2️⃣  python3 visualInspection.py -x <barcode> -c ''comment''
+
+```
+
+## 📦 HOW TO UPDATE LOCATION AFTER SHIPPING
+After any shipment you will need to update the location
+```
+1️⃣ cd /home/cmsdaq/MTDDB
+
+2️⃣ edit file testship.py
+
+ 🅰️ modifify barcodes = range(842,852,1): add barcode list for which you have to change location
+
+ 🅱️ modify xml = mtdcdb.xml2ship(barcodes, from_institution = 'Roma', from_location = 'Roma',to_institution = 'Bicocca', 
+to_location ='Bicocca'): write new location where LYSO parts will be delivered
+
+3️⃣ python3 testship.py  
+
+```
+## ❌  HOW TO SKIP A LYSO PART FROM MEASUREMENTS
 
 In case there is a LYSO Part that for some reasons we won't measure we need to skip it and it won't be visible anymore in the list of part to measure.
 
