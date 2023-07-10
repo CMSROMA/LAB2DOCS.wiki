@@ -114,9 +114,11 @@ After any shipment you will need to update the location
 
 2️⃣ edit file testship.py
 
- 🅰️ modifify barcodes = range(842,852,1): add barcode list for which you have to change location
+ 🟣   modifify barcodes = range(842,852,1): add barcode list for which you have to change location
 
- 🅱️ modify xml = mtdcdb.xml2ship(barcodes, from_institution = 'Roma', from_location = 'Roma',to_institution = 'Bicocca', 
+ 🟣   modify tracking_number = '' # PLEASE insert shipping tracking number!!!!!
+
+ 🟣   modify xml = mtdcdb.xml2ship(barcodes, from_institution = 'Roma', from_location = 'Roma',to_institution = 'Bicocca', 
 to_location ='Bicocca'): write new location where LYSO parts will be delivered
 
 3️⃣ python3 testship.py  
