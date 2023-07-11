@@ -118,6 +118,8 @@ After any shipment you will need to update the location
 
  🟣   modify tracking_number = '' # PLEASE insert shipping tracking number!!!!!
 
+ 🟣  modify  shipping_company = '' # PLEASE add shipping company name: DHL for shipping to USA and CHINA UPS for shipping to Italy
+
  🟣   modify xml = mtdcdb.xml2ship(barcodes, from_institution = 'Roma', from_location = 'Roma',to_institution = 'Bicocca', 
 to_location ='Bicocca'): write new location where LYSO parts will be delivered
 
