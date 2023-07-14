@@ -13,6 +13,7 @@
   - [Longitudinal scan](#user-content-longitudinal-scan)
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
+- [Trouble-shooting](#user-content-trouble-shooting)
 
 # READ CAREFULLY BEFORE START
 
@@ -307,3 +308,25 @@ XT_RMS=      0.01
 - Leave the linux terminals used open for the next data taking
 
 - **Check if all the good run are tagged as validated on airtable**
+
+# Trouble-shooting
+
+## In case of reboot
+ - login on ArrayBench PC and restart autoprocess:
+```
+sudo systemctl stop autoprocess 
+ps aux | grep process.py
+sudo systemctl start autoprocess
+```
+ - setup root:
+```
+cd ~
+root_6_22_02/bin/thisroot.sh
+```
+
+## Raw2root not working after update
+ - do root setup then re-compile cpp:
+```
+/home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2/
+make
+```
