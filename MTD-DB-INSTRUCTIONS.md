@@ -1,6 +1,6 @@
 # Table of Contents  
 - [Preliminary Infos ℹ️](#user-content-%E2%84%B9%EF%B8%8F-preliminary-information)
-- [Remote login on workstation HPZ4 💻](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTIONS/_edit#-remote-login-on-workstation-hpz4)
+- [Remote login on workstation HPZ4 💻](#user-content-💻-remote-login-on-workstation-hpz4)
 - [How to register LYSO Parts ®️](#user-content-%EF%B8%8F-register-lyso-parts-on-oms-db)
 - [How to register LYSO Optical measurements ®️](#user-content-%EF%B8%8F-register-lyso-optical-measurements)
 - [How to register LYSO Mechanical measurements ®️](#user-content-%EF%B8%8F-register-lyso-mechanical-measurements)
