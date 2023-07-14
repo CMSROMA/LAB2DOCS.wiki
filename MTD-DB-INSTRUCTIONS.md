@@ -1,16 +1,16 @@
 # Table of Contents
-- [Preliminary Infos ℹ️](#preliminary-information-)
-- [Remote login on workstation (HPZ4) 💻](#user-content-computer-remote-login-on-workstation-hpz4-)
-- [How to register LYSO Parts](#user-content-%EF%B8%8F-register-lyso-parts-on-oms-db)
-- [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements)
-- [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
-- [Read from OMS DB](#user-content-read-from-oms-db)
-- [X2Go Client to read OMS DB](#user-content-using-x2go-client-to-read-from-db)
+- [Preliminary Infos ℹ️](#user-content-ℹ️-preliminary-information)
+- [Remote login on workstation HPZ4 💻](#user-content-💻-remote-login-on-workstation-hpz4)
+- [How to register LYSO Parts ®️](#user-content-%EF%B8%8F-register-lyso-parts-on-oms-db)
+- [How to register LYSO Optical measurements ®️](#user-content-%EF%B8%8F-register-lyso-optical-measurements)
+- [How to register LYSO Mechanical measurements ®️](#user-content-%EF%B8%8F-register-lyso-mechanical-measurements)
+- [Read from OMS DB 🤓](#user-content-🤓-read-from-oms-db)
+- [X2Go Client to read OMS DB ❇️](#user-content-❇️-additional-useful-information-how-to-use-x2go-for-the-workstation)
 - [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
-- [Forget about Kerberos](#additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
-- [Obsolete Instructions](#obsolete-instructions)
+- [Forget about Kerberos](#user-content-additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
+- [Obsolete Instructions ⏹️](#user-content-⏹️-obsolete-instructions)
 
-# Preliminary information ℹ️ 
+# ℹ️ Preliminary information 
 
 > **Python 3.7 required** 
 
@@ -44,7 +44,7 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
 
-# Remote login on workstation (HPZ4) 💻 
+# 💻 Remote login on workstation HPZ4 
 * Connect with INFN [OpenVPN service ](https://www.roma1.infn.it/servizi/sicr/vpn.html)
 * Login to workstation
 ```
@@ -87,9 +87,9 @@ python3 registerMTDPart.py -f /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/<b
 
  🔴 **EXTRA INFO**: .csv files containing producer measurements of array/bar dimensions and optical properties are created in the corresponding directory for the upload. **Further instruction in **
 
- 🔹 [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements) 
+ 🔹 [How to register LYSO Optical measurements](#user-content-%EF%B8%8F-register-lyso-optical-measurements) 
 
- 🔹 [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
+ 🔹 [How to register LYSO Mechanical measurements](#user-content-%EF%B8%8F-register-lyso-mechanical-measurements)
 
 
 
@@ -201,7 +201,8 @@ python3 upload-galaxy-bars.py     (to upload measurmements of LYSO bar dimension
 python3 upload-galaxy-arrays.py   (to upload measurmements of LYSO array dimensions)
 ``` 
 
-# 🤓  Read from OMS DB
+# 🤓 Read from OMS DB 
+
 
 To get arrays and single crystal bars information:
 
