@@ -7,8 +7,9 @@
 - [Read from OMS DB 🤓](#user-content-%EF%B8%8F-read-from-oms-db)
 - [X2Go Client to read OMS DB ❇️](#user-content-%EF%B8%8F-additional-useful-information-how-to-use-x2go-for-the-workstation)
 - [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
-- [Forget about Kerberos](#user-content-additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
+- [Forget about Kerberos](#user-content-%EF%B8%8F-additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
 - [Obsolete Instructions ⏹️](#user-content-%EF%B8%8F-obsolete-instructions)
+
 
 # ℹ️ Preliminary information 
 
