@@ -1,14 +1,14 @@
 # Table of Contents
 - [Preliminary Infos ℹ️](#user-content-ℹ️-preliminary-information)
-- [Remote login on workstation HPZ4 💻](#user-content-💻-remote-login-on-workstation-hpz4)
+- [Remote login on workstation HPZ4 💻](#user-content-%EF%B8%8F-remote-login-on-workstation-hoz4)
 - [How to register LYSO Parts ®️](#user-content-%EF%B8%8F-register-lyso-parts-on-oms-db)
 - [How to register LYSO Optical measurements ®️](#user-content-%EF%B8%8F-register-lyso-optical-measurements)
 - [How to register LYSO Mechanical measurements ®️](#user-content-%EF%B8%8F-register-lyso-mechanical-measurements)
-- [Read from OMS DB 🤓](#user-content-🤓-read-from-oms-db)
-- [X2Go Client to read OMS DB ❇️](#user-content-❇️-additional-useful-information-how-to-use-x2go-for-the-workstation)
+- [Read from OMS DB 🤓](#user-content-%EF%B8%8F-read-from-oms-db)
+- [X2Go Client to read OMS DB ❇️](#user-content-%EF%B8%8F-additional-useful-information-how-to-use-x2go-for-the-workstation)
 - [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
 - [Forget about Kerberos](#user-content-additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
-- [Obsolete Instructions ⏹️](#user-content-⏹️-obsolete-instructions)
+- [Obsolete Instructions ⏹️](#user-content-%EF%B8%8F-obsolete-instructions)
 
 # ℹ️ Preliminary information 
 
