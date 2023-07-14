@@ -1,7 +1,7 @@
 # Table of Contents
-- [Preliminary Infos](#preliminary-information)
-- [Remote login on workstation (HPZ4)](#user-content-remote-login-on-workstation-hpz4)
-- [How to register LYSO Parts](#user-content-register-lyso-parts-on-oms-db)
+- [Preliminary Infos](#preliminary-information-preliminary-information)
+- [Remote login on workstation (HPZ4)](#user-content-computer-remote-login-on-workstation-hpz4)
+- [How to register LYSO Parts](#user-content-%EF%B8%8F-register-lyso-parts-on-oms-db)
 - [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements)
 - [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
 - [Read from OMS DB](#user-content-read-from-oms-db)
@@ -84,7 +84,6 @@ for Bars:
 ```
 python3 registerMTDPart.py -f /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/<batch>_STP_LYSO_Bars.csv -o <batch>_STP_LYSO_Bars.xml -w -T mtdloadb
 ```
-
 
  🔴 **EXTRA INFO**: .csv files containing producer measurements of array/bar dimensions and optical properties are created in the corresponding directory for the upload. **Further instruction in **
 
