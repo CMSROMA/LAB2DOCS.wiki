@@ -1,5 +1,5 @@
 # Table of Contents
-- [Preliminary Infos](#preliminary-information-preliminary-information)
+- [Preliminary Infos ℹ️](#preliminary-information-)
 - [Remote login on workstation (HPZ4)](#user-content-computer-remote-login-on-workstation-hpz4)
 - [How to register LYSO Parts](#user-content-%EF%B8%8F-register-lyso-parts-on-oms-db)
 - [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements)
@@ -10,7 +10,7 @@
 - [Forget about Kerberos](#additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
 - [Obsolete Instructions](#obsolete-instructions)
 
-# ℹ️ Preliminary information ℹ️ 
+# Preliminary information ℹ️ 
 
 > **Python 3.7 required** 
 
