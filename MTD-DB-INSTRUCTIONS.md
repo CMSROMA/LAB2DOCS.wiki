@@ -1,6 +1,6 @@
 # Table of Contents  
 - [Preliminary Infos ℹ️](#user-content-%E2%84%B9%EF%B8%8F-preliminary-information)
-- [Remote login on workstation HPZ4 💻](#user-content-💻-remote-login-on-workstation-hpz4)
+- [Remote login on workstation HPZ4 💻](#user-content-%EF%B8%8F-remote-login-on-workstation-hpz4)
 - [How to register LYSO Parts ®️](#user-content-%EF%B8%8F-register-lyso-parts-on-oms-db)
 - [How to register LYSO Optical measurements ®️](#user-content-%EF%B8%8F-register-lyso-optical-measurements)
 - [How to register LYSO Mechanical measurements ®️](#user-content-%EF%B8%8F-register-lyso-mechanical-measurements)
@@ -45,7 +45,7 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
 
-# 💻 Remote login on workstation HPZ4 
+# 🖥️ Remote login on workstation HPZ4 
 * Connect with INFN [OpenVPN service ](https://www.roma1.infn.it/servizi/sicr/vpn.html)
 * Login to workstation
 ```
