@@ -1,4 +1,5 @@
 # Table of Contents
+- [Connect via X2GO](#user-content-connect-via-x2go)
 - [Restart Autoprocess](#user-content-restart-autoprocess)
 - [Turn on cooling system](#user-content-turn-on-cooling-system)
 - [Turn on xy tables](#user-content-turn-on-xy-tables)
