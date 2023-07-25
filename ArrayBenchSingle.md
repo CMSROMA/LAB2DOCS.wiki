@@ -16,6 +16,15 @@
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
 
+# Connect via X2GO
+
+Open X2GO Client on one of the two PC at the desk  
+  
+Double click on **SIPM BENCH**:
+ - connection txype: Connection to local desktop
+ - resolution: 800x600
+ - toggle sound support: enabled
+
 # Restart Autoprocess
 how to restart automatic process
 OPEN NEW TERMINAL
