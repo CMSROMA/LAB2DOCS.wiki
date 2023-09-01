@@ -10,7 +10,10 @@ Here the informations how to run different scripts to register on DB LYSO crysta
 
 Other instructions
 * pc desktop 10.0.0.114
-  * the firefox of this pc works via socks tunnel from CERN network in order to be able to connect to services within the CERN network (i.e. OMS interface to our database). In case of problems do the following command with XXX = "status", "restart", or "stop" and then "start": '''systemctl XXX sockstunnel'''   
+  * the firefox of this pc works via socks tunnel from CERN network in order to be able to connect to services within the CERN network (i.e. OMS interface to our database). In case of problems: 
+     * systemctl status sockstunnel
+     * systemctl stop sockstunnel
+     * systemctl start sockstunnel
 
 OBSOLETE
 * [SiPM Bench](SiPMBench) 
