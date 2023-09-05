@@ -210,9 +210,9 @@ Typical configuration:
 * Spill 10000  
 * Interspill 2  
 * LEDSCAN **not** checked   
-* Crystal BAR0****               _(your BAR ID. If BAR ID not shown in the dropdown list [SYNC PART LIST ON AIRTABLE](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTIONS#6-sync-part-list-on-airtable) then restart GUI)_
-* MeasCond: WS3-NW-NC-P2-SL-H2   _(tag for type2 crystal in North-East (P2) position, see [runtag convention](#user-content-runtag-convention))_   
-* Tag: PREIRR_0                  _(POSTIRR_0 for irradiated bars)_
+* Crystal BAR0**** &nbsp;        _(your BAR ID. If BAR ID not shown in the dropdown list [SYNC PART LIST ON AIRTABLE](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTIONS#6-sync-part-list-on-airtable) then restart GUI)_
+* MeasCond: WS3-NW-NC-P2-SL-H2 &nbsp;   _(tag for type2 crystal in North-East (P2) position, see [runtag convention](#user-content-runtag-convention))_   
+* Tag: PREIRR_0 &nbsp;                 _(POSTIRR_0 for irradiated bars)_
 
 Check the run/processing status at [Airtable - LY Bench](https://airtable.com/appHg8tg1Vs4GWqod/tblSayNy43MCShjoE/viwWm1xLDR2wBaUnM?blocks=hide).  
 Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
