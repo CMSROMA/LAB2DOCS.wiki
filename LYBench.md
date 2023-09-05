@@ -155,7 +155,7 @@ The crystal to be measured must be placed in the crystal holder.
 The holder is a white plastic object with 4 slots for different crystal sizes (going from small (2.4mm thickness to 3.75mm).
 The 4th slot is never used.
 
-The holder must be placed on the PMT support such that the crystal is in the **North East (NE)** corner when seen from above the PMT (and clearly from the door box), or P2 position as defined in runtag convention (**NW in runtag stands for No Wrapping**).
+The holder must be placed on the PMT support such that the crystal is in the **North East (NE)** corner when seen from above the PMT (and clearly from the door box), or P2 position as defined in [runtag convention](#user-content-runtag-convention) (**NW in runtag stands for No Wrapping**).
 
 **Always rotate the holder such as the crystal lies in this position on the PMT photocathode**
 
@@ -169,14 +169,14 @@ Place the Na22 source in the slot inside the box.
 **Exit GUI** if changing RUN configuration (eg from LED to SOURCE or viceversa) and restart DRS4DAQ  
 
 Typical DAQ configuration:  
-Conf SOURCE  
-Nevt 50000  
-Spill 10000  
-Interspill 2  
-LEDSCAN **not** checked   
-Crystal: REF   
-MeasCond: WS3-NW-NC-P2-SL-H2 (tag for type2 crystal in North-East (P2) position, see [runtag convention](#user-content-runtag-convention))   
-Tag: REF_DAILY   
+* Conf SOURCE  
+* Nevt 50000  
+* Spill 10000  
+* Interspill 2  
+* LEDSCAN **not** checked   
+* Crystal: REF   
+* MeasCond: WS3-NW-NC-P2-SL-H2 _(tag for type2 crystal in North-East (P2) position, see [runtag convention](#user-content-runtag-convention))_   
+* Tag: REF_DAILY   
 
 Check the run/processing status at [Airtable - LY Bench](https://airtable.com/appHg8tg1Vs4GWqod/tblSayNy43MCShjoE/viwWm1xLDR2wBaUnM?blocks=hide).  
 Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
@@ -205,14 +205,14 @@ Place the Na22 source in the slot inside the box.
 ```
 
 Typical configuration:  
-Conf SOURCE  
-Nevt 50000  
-Spill 10000  
-Interspill 2  
-LEDSCAN **not** checked  
-Crystal BAR0**** (your BAR ID. If BAR ID not shown in the dropdown list [SYNC PART LIST ON AIRTABLE](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTIONS#6-sync-part-list-on-airtable) then restart GUI)   
-MeasCond WS3-NW-NC-P2-SL-H* (H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1))   
-Tag PREIRR_0 (POSTIRR_0 for irradiated bars)  
+* Conf SOURCE  
+* Nevt 50000  
+* Spill 10000  
+* Interspill 2  
+* LEDSCAN **not** checked   
+* Crystal BAR0**** (your BAR ID. If BAR ID not shown in the dropdown list [SYNC PART LIST ON AIRTABLE](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTIONS#6-sync-part-list-on-airtable) then restart GUI)   
+* MeasCond: WS3-NW-NC-P2-SL-H2 _(tag for type2 crystal in North-East (P2) position, see [runtag convention](#user-content-runtag-convention))_   
+* Tag: PREIRR_0 (POSTIRR_0 for irradiated bars)  
 
 Check the run/processing status at [Airtable - LY Bench](https://airtable.com/appHg8tg1Vs4GWqod/tblSayNy43MCShjoE/viwWm1xLDR2wBaUnM?blocks=hide).  
 Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
