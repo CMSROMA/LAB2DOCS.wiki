@@ -155,7 +155,7 @@ The crystal to be measured must be placed in the crystal holder.
 The holder is a white plastic object with 4 slots for different crystal sizes (going from small (2.4mm thickness to 3.75mm).
 The 4th slot is never used.
 
-The holder must be placed on the PMT support such that the crystal is in the North East (NE) corner when seen from above the PMT (and clearly from the door box).
+The holder must be placed on the PMT support such that the crystal is in the North East (NE) corner when seen from above the PMT (and clearly from the door box), or P2 position as defined in runtag convention (NW in runtag stands for No Wrapping and not North-West).
 
 **Always rotate the holder such as the crystal lies in this position on the PMT photocathode**
 
@@ -175,7 +175,7 @@ Spill 10000
 Interspill 2  
 LEDSCAN **not** checked   
 Crystal: REF   
-MeasCond: WS3-NW-NC-P2-SL-H* (H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1))   
+MeasCond: WS3-NW-NC-P2-SL-H2 (see [runtag convention](user-content-runtag-convention))   
 Tag: REF_DAILY   
 
 Check the run/processing status at [Airtable - LY Bench](https://airtable.com/appHg8tg1Vs4GWqod/tblSayNy43MCShjoE/viwWm1xLDR2wBaUnM?blocks=hide).  
@@ -184,6 +184,15 @@ Check these instructions if you want to [Open airtable link from outside pccmsda
 Please respect the convention for the name:    
 LED: eg LED-20191113-SCAN-4, LED-YYYYDDMM-SCAN-NRUN  
 SOURCE: eg BAR000040-WS3-NW-NC-P2-SL-H2-20191113-1, remember H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1)  
+
+# Runtag convention
+
+* BS/WS = Black Support / White Support (support printed in Officina meccanica, still to test white plastic 3D printed in LAB2)
+* NW/WW = No Wrapping / With Wrapping
+* NC/WC = No Couplant / WC=With Couplant
+* P1/P2/P3/P4 = Position on PMT: Clockwise ordering starting from North-West corner
+* SL/ST = Na22 Source Low (and lateral wrt to bar) / Source on Top of bar
+
 
 # LY measurement Run
 **BEFORE OPENING THE BOX, ALWAYS TURN OFF HV**
