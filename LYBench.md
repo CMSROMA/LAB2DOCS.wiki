@@ -9,6 +9,7 @@
 - [LED run](#user-content-led-run)
 - [REF run](#user-content-ref-run)
 - [LY measurement run](#user-content-ly-measurement-run)
+- [Runtag convention](#user-content-runtag-convention)
 - [Open airtable link from outside pccmsdaq01](#user-content-open-airtable-link-from-outside-pccmsdaq01)
 
 # ✅ Check List
@@ -185,16 +186,6 @@ Please respect the convention for the name:
 LED: eg LED-20191113-SCAN-4, LED-YYYYDDMM-SCAN-NRUN  
 SOURCE: eg BAR000040-WS3-NW-NC-P2-SL-H2-20191113-1, remember H2 is the hole  in the support for square crystal (geo2), H1 for small crystals (geo3), H3 for big crystals (geo1)  
 
-# Runtag convention
-
-* **BS / WS** = Black Support / White Support (support printed in Officina meccanica, still to test white plastic 3D printed in LAB2)
-* **NW / WW** = No Wrapping / With Wrapping
-* **NC / WC** = No Couplant / WC=With Couplant
-* **P1 / P2 / P3 / P4** = Position on PMT: Clockwise ordering starting from North-West corner
-* **SL / ST** = Na22 Source Low (and lateral wrt to bar) / Source on Top of bar
-* **H1 / H2 / H3** = Size of the hole, respectively for type 1, 2 and 3 crystals
-
-
 
 # LY measurement Run
 **BEFORE OPENING THE BOX, ALWAYS TURN OFF HV**
@@ -218,6 +209,15 @@ Typical configuration:
 
 Check the run/processing status at [Airtable - LY Bench](https://airtable.com/appHg8tg1Vs4GWqod/tblSayNy43MCShjoE/viwWm1xLDR2wBaUnM?blocks=hide).  
 Check these instructions if you want to [Open airtable link from outside pccmsdaq01](open-airtable-link-from-outside-pccmsdaq01)
+
+# Runtag convention
+
+* **BS / WS** = Black Support / White Support (support printed in Officina meccanica, still to test white plastic 3D printed in LAB2)
+* **NW / WW** = No Wrapping / With Wrapping
+* **NC / WC** = No Couplant / WC=With Couplant
+* **P1 / P2 / P3 / P4** = Position on PMT: Clockwise ordering starting from North-West corner
+* **SL / ST** = Na22 Source Low (and lateral wrt to bar) / Source on Top of bar
+* **H1 / H2 / H3** = Size of the hole, respectively for type 1, 2 and 3 crystals
 
 # Open airtable link from outside pccmsdaq01
 Make an ssh tunnel to pccmsdaq01:
