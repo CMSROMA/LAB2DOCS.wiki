@@ -214,7 +214,7 @@ Check these instructions if you want to [Open airtable link from outside pccmsda
 
 * **BS / WS** = Black Support / White Support (support printed in Officina meccanica)
 * **NW / WW** = No Wrapping / With Wrapping
-* **NC / WC** = No Couplant / WC=With Couplant
+* **NC / WC** = No Couplant / With Couplant
 * **P1 / P2 / P3 / P4** = Position on PMT: Clockwise ordering starting from North-West corner
 * **SL / ST** = Na22 Source Low (and lateral wrt to bar) / Source on Top of bar
 * **H1 / H2 / H3** = Size of the hole, respectively for type 1, 2 and 3 crystals
