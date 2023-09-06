@@ -212,7 +212,7 @@ Check these instructions if you want to [Open airtable link from outside pccmsda
 
 # Runtag convention
 
-* **BS / WS** = Black Support / White Support (support printed in Officina meccanica, still to test white plastic 3D printed in LAB2)
+* **BS / WS** = Black Support / White Support (support printed in Officina meccanica)
 * **NW / WW** = No Wrapping / With Wrapping
 * **NC / WC** = No Couplant / WC=With Couplant
 * **P1 / P2 / P3 / P4** = Position on PMT: Clockwise ordering starting from North-West corner
