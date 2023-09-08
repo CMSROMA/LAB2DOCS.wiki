@@ -161,9 +161,9 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3
   * **Select the BARCODE** for the array
   * For normal measurement make sure the **Longitudinal scan box is not checked** 
   * Use the **delay option** in order to wait 15 min. before start
-  * **Select Tag** from Drop-down list (REFDAILY, PREIRR-GR, TEST)
+  * **Select Tag** from Drop-down list (REFDAILY, PREIRR-GR, TEST). In case of measurements after irradiation, please put by hand POSTIRR-GR.
   * At least **one Reference run is required daily**:
-    * Place ARRAY406 in the box
+    * Place ARRAY 200055 in the box (ARRAY406 was used in the market survey and optimization studies before production phase) 
     * Tag set to REFDAILY
   * Data acquisition/processing is then automatic. See [Analyze data](#user-content-analyze-data)
 
