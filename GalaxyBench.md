@@ -90,7 +90,7 @@ Raw data are saved as **"barcode_day-time.TXT"** format in the directory **C:\Us
 * Go to the directory Array
 
 ```
-cd C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Array
+cd C:\Users\User1\Desktop\Roberta\MisureDimensionali_LYSO\Array
 ```
 * Copy raw data in the workstation hpz4: directory ArrayData_tmp
 ```
@@ -98,7 +98,7 @@ pscp -P 3333 *.TXT cmsdaq@pccmsdaq01.roma1.infn.it://data/cmsdaq/DimensionBench/
 ```
 * Copy raw data from dir Array to dir Processati
 ```
-copy *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
+copy *.TXT C:\Users\User1\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 ```
 * Delete raw data from dir Array 
 ```
@@ -166,7 +166,7 @@ Raw data are saved as **"barcode_day-time.TXT"** format in the directory **C:\Us
 * Go to the directory Bar
 
 ```
-cd C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Bar
+cd C:\Users\User1\Desktop\Roberta\MisureDimensionali_LYSO\Bar
 ```
 * Copy raw data in the workstation hpz4: directory BarData_tmp
 ```
@@ -174,7 +174,7 @@ pscp -P 3333 *.TXT cmsdaq@pccmsdaq01.roma1.infn.it://data/cmsdaq/DimensionBench/
 ```
 * Copy raw data from dir Bar to dir Processati
 ```
-copy *.TXT C:\Users\Angelo\Desktop\Roberta\MisureDimensionali_LYSO\Processati
+copy *.TXT C:\Users\User1\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 ```
 * Delete raw data from dir Bar 
 ```
