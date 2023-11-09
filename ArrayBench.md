@@ -78,7 +78,7 @@ keep terminal open
 If you want to see the temperature:  
 - on a new terminal (deprecated)
 ```
-ctail -f temperature_tmp.txt
+tail -f temperature_tmp.txt
 ```
 - Go on [ThingSpeak](https://thingspeak.com/channels/1301063)
 
