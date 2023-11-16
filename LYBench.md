@@ -120,7 +120,8 @@ Push the yellow LED OFF button on the DCS GUI. The button will become RED and LE
 
 **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
 **LED Voltage Scan is now done using DRS4DAQ with the corresponding switch on the GUI**  
-**During LED Scan, CH2 High Level values change, while the others are fixed. LOAD is the only parameter to be set manually**  
+**During LED Scan, CH2 High Level values change, while the others are fixed.**
+**LOAD is the only parameter to be set manually**  
  
 # HV Control
 The NIM power supply is the first one on the left in the NIM crate below the box  
