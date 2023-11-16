@@ -110,12 +110,19 @@ Push the yellow LED OFF button on the DCS GUI. The button will become RED and LE
 
 Parameters: 20 KHz, High Value: 4.22V, Low Value, 0V, Length: 60ns  
 
-| foo | bar |
-| --- | --- |
-| baz | bim |
+| Par         | CH1 (trigger) | CH2 (LED pulser) |
+| ---         | ---           | ---              |
+| Freq        | 20 kHz        | 20 kHz           |
+| High Level  | 70 mV         | 2.85 V           |
+| Low Level   | 0 V           | 0 V              |
+| Pulse Width | 100 ns        | 60 ns            |
+| Rise Time   | 6.0 ns        | 6.0 ns           |
+| Delay       | 0 ns          | 0 ns             |
+| Load        | 50 Ohm        | 50 Ohm           |
 
 **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
 **LED Voltage Scan is now done using DRS4DAQ with the corresponding switch on the GUI**  
+**During LED Scan, CH2 High Level values change, while the others are fixed**  
  
 # HV Control
 The NIM power supply is the first one on the left in the NIM crate below the box  
