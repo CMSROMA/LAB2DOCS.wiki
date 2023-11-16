@@ -107,7 +107,11 @@ The chiller should be kept ON unless there will be no measurements for more than
 
 # LED Control
 Push the yellow LED OFF button on the DCS GUI. The button will become RED and LED ON. Push again to switch OFF  
+
 Parameters: 20 KHz, High Value: 4.22V, Low Value, 0V, Length: 60ns  
+| foo | bar |
+| --- | --- |
+| baz | bim |
 **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
 **LED Voltage Scan is now done using DRS4DAQ with the corresponding switch on the GUI**  
  
