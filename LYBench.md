@@ -108,8 +108,6 @@ The chiller should be kept ON unless there will be no measurements for more than
 # LED Control
 Push the yellow LED OFF button on the DCS GUI. The button will become RED and LED ON. Push again to switch OFF  
 
-Parameters: 20 KHz, High Value: 4.22V, Low Value, 0V, Length: 60ns  
-
 | Par         | CH1 (trigger) | CH2 (LED pulser) |
 | ---         | ---           | ---              |
 | Freq        | 20 kHz        | 20 kHz           |
@@ -118,11 +116,11 @@ Parameters: 20 KHz, High Value: 4.22V, Low Value, 0V, Length: 60ns
 | Pulse Width | 100 ns        | 60 ns            |
 | Rise Time   | 6.0 ns        | 6.0 ns           |
 | Delay       | 0 ns          | 0 ns             |
-| Load        | 50 Ohm        | 50 Ohm           |
+| **LOAD**    | **50 Ohm**    | **50 Ohm**       |
 
 **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
 **LED Voltage Scan is now done using DRS4DAQ with the corresponding switch on the GUI**  
-**During LED Scan, CH2 High Level values change, while the others are fixed**  
+**During LED Scan, CH2 High Level values change, while the others are fixed. LOAD is the only parameter to be set manually**  
  
 # HV Control
 The NIM power supply is the first one on the left in the NIM crate below the box  
