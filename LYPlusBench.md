@@ -2,7 +2,7 @@
 - [Check List](#user-content-check-list)
 - [Connect via X2GO](#user-content-connect-via-x2go)
 - [How to (re)start autoprocess](#user-content-how-to-(re)start-autoprocess)
-- [Slow Control DCS GUI](#user-content-slow-control-dcs-gui-(-cooling-+-temperature-monitor-))
+- [Slow Control DCS GUI](#user-content-slow-control-dcs-gui-cooling-+-temperature-monitor)
 - [Chiller control](#user-content-chiller-control)
 - [LED control](#user-content-led-control)
 - [HV control](#user-content-hv-control)
