@@ -69,6 +69,20 @@ sudo systemctl status autoprocess
 --->
 
 # Slow Control DCS GUI (Cooling + Temperature monitor)
+**IMPORTANT: DO THE FOLLOWING STEPS ONLY IF THERE IS NO OPEN FIREFOX WITH A GUI ALREADY RUNNING. 2 GUIs CONFLICT!!**  
+Open firefox on PMT bench udoo (10.0.0.104)  
+Go to page localhost:8888  
+**DO NOT UNPLUG/PLUG ARDUINOS OR OTHER USB CABLES UNLESS YOU KNOW WHAT YOU'RE DOING, OTHERWISE PORT NAMES WILL BE 
+CHANGED!**  
+
+Check temperature graph:  <a href="https://thingspeak.com/channels/1083264" target="_blank">ThingSpeak - LYPlusBench</a>  
+**Remember:** Temperature should be XXX degree when external temperature is XX (and chiller is at XXX).  
+
+If ThingSpeak page is frozen, restart DCS service (NB the DCS GUI will also restart) 
+```
+sudo systemctl restart dcs.service
+```
+
 #  Chiller Control  
 
 # LED Control
