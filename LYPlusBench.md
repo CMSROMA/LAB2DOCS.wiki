@@ -12,7 +12,7 @@
 - [Runtag convention](#user-content-runtag-convention)
 - [Open airtable link from outside pccmsdaq01](#user-content-open-airtable-link-from-outside-pccmsdaq01)
 
-# ✅ Check List
+# Check List
 0. **Check** if the parts you want to measure are listed on [Airtable - LYPlus Bench](https://airtable.com/app56TsLRbCTynIDs/tblg0jM3UjWrKIBDT/viwX1vox5J9QgPM64?blocks=hide). If not [SYNC PART LIST ON AIRTABLE](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTIONS#6-sync-part-list-on-airtable)   
 1. **BEFORE opening the box**, check if the HV is OFF, otherwise turn it OFF
 2. Always put an eye on the chiller conditions in the GUI (localhost:8888). COOLING OK and green
@@ -84,6 +84,22 @@ sudo systemctl restart dcs.service
 ```
 
 #  Chiller Control  
+
+Chiller lies on the left side of the box.  
+The chiller temperature is set at 18.0 degrees. Pump flow config is set at 3  **IMPORTANT DO NOT CHANGE PARAMS UNLESS YOU KNOW WHAT YOU'RE DOING**  
+
+The status of the chiller is reported in the [DCS GUI](#user-content-slow-control-dcs-gui-cooling-+-temperature-monitor). Normally the cooling should be COOLING OK and green  
+
+**Turn OFF chiller:** simply press the COOLING button on the DCS GUI, which should become yellow (COOLING OFF), after few second.  
+**Turn ON chiller:** to turn back ON simply press the button again, which after few seconds should become green (COOLING ON)
+
+Check temperature graph:  <a href="https://thingspeak.com/channels/1083264" target="_blank">ThingSpeak - LYPlusBench</a>  
+**Remember:** Temperature should be ~20.5-21.0 degree when external temperature is 24.5 (and chiller is at 18.0).   
+Every 2 weeks please check the level of the water (please use only demineralised water to refill, which should be close to the chiller)  
+  
+The chiller should be kept ON unless there will be no measurements for more than 2 weeks. 
+
+
 
 # LED Control
 
