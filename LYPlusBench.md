@@ -113,6 +113,9 @@ Nominal parameters when on are:
  - 1.38 V output
  
 # HV Control
+**nominal value (717 V)**
+
+
 # LED run
 # Insertion of crystal inside the box
 # REF Run
