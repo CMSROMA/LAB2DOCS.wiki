@@ -19,10 +19,10 @@
 3. if a LED run:  
 * is the LED fiber (black cable from top of the box) inserted in the PMT window?  
 * is the PULSER ON (LED ON red button in the GUI)?  
-* is the HV ON and set at the nominal value?  
+* is the HV ON and set at the **nominal value (717 V)**?  
 4. if a SOURCE run:  
 * is the LED PULSER OFF (LED OFF yellow button in the GUI)?  
-* is the HV ON and set at the nominal value? 
+* is the HV ON and set at the **nominal value (717 V)**? 
 * is the holder put in the correct position (ie NE corner when looking from the door and above the PMT)  
 * am I using the correct hole in the holder for the size of the crystal? 
 * is the source in the box? 
