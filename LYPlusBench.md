@@ -138,11 +138,11 @@ A LED run should be done both at the begin and at the end of each day of datatak
 
 Standard configuration:  
 ```
-**Conf LED**  
+Conf LED  
 Nevt 20000  
 Spill 20000  
 Interspill 0s  
-**LEDSCAN NOT checked**
+LEDSCAN NOT checked
 CH0, ..., CH3 NONE
 MeasCond any  
 Tag LED_DAILY
