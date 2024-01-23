@@ -120,9 +120,43 @@ he NIM power supply is the furtest to the **right board** in the NIM crate below
 **IMPORTANT: DO NOT CHANGE CONFIG UNLESS YOU KNOW WHAT YOU'RE DOING. JUST SWITCH ON/OFF FOR NORMAL OP**  
 **TO TURN HV ON:** use the switch on the NIM power supply (see picture below): put right switch on the central position of HV ON. The HV is not controlled by the DCS GUI (yellow 'HV OFF' button not working), but should be operated manually.  
 <img src="https://user-images.githubusercontent.com/6369309/222679533-efca4148-67cd-4126-80b9-4a498f136bc6.jpg" width="30%">
-**nominal value (717 V)**
+
 
 # LED run
+
+A LED run should be done both at the begin and at the end of each day of datataking.
+
+* If it is the first measurement since a while, turn on Chiller and wait until box temperature is stable around 22.3 °C.  
+* Check temperature graph:  [ThingSpeak - LYPlusBench](https://thingspeak.com/channels/1083264)  
+* Remove bar holder from PMT
+* TURN ON LED as described in [LED control](#user-content-led-control)
+* Open DRS2DAQ GUI on the udoodaq2:
+
+```
+./startDRS4DAQ.sh
+```
+
+Standard configuration:  
+```
+**Conf LED**  
+Nevt 20000  
+Spill 20000  
+Interspill 0s  
+**LEDSCAN NOT checked**
+CH0, ..., CH3 NONE
+MeasCond any  
+Tag LED_DAILY
+```
+
+Press Start and wait until the end of the run.  
+Check the LED run/processing status at [Airtable - LYPlus Bench](https://airtable.com/app56TsLRbCTynIDs/tblg0jM3UjWrKIBDT/viwkcMwgt7cltBcC1?blocks=hide).  
+
+
+**MANDATORY:** Check the results of the run on airtable and VALIDATE the Run (in order to start the automatic process for following runs). Plots should look like [this](/data/cmsdaq/www/process/LED-20240123-1). In case of problem look at the [Check List](#user-content-check-list).
+
+If you are outside pccmsdaq01 follow these [instructions](#open-airtable-link-from-outside-pccmsdaq01)
+
+
 # Insertion of crystal inside the box
 # REF Run
 # LY measurement Run
