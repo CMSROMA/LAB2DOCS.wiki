@@ -101,13 +101,16 @@ The chiller should be kept ON unless there will be no measurements for more than
 # LED Control
 
 LED pulser is on the shelf above the box. 
-LED must be turned ON/OFF by releasing/pressing the 40 dB attenuator button **NEVER TURN OFF THE PULSER**
+
+**NEVER TURN OFF THE PULSER**: turn LED turned ON/OFF by releasing/pressing the ~40 dB ATTENUATOR BUTTON 
 
 Nominal parameters when on are:
 
  - ~10 kHz frequency
  - 22 ns pulse width
  - 1.38 V output
+
+Pulser is old and sensitive: press gently the buttons to avoid changing nominal parameters
  
 # HV Control
 **nominal value (717 V)**
