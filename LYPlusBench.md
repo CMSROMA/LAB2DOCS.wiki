@@ -49,8 +49,6 @@ ssh -p2222 cmsdaq@pccmsdaq01.roma1.infn.it
 N.B.: you have to be connected on INFN VPN if you want to connect from your PC
 
 # How to (re)start Autoprocess
-Autoprocess to be re-implemented
-<!---
 **To be done if automatic data processing does not start**
 how to restart automatic process  
 OPEN NEW TERMINAL
@@ -66,7 +64,6 @@ to check the status do:
 ```
 sudo systemctl status autoprocess 
 ```
---->
 
 # Slow Control DCS GUI (Cooling + Temperature monitor)
 **IMPORTANT: DO THE FOLLOWING STEPS ONLY IF THERE IS NO OPEN FIREFOX WITH A GUI ALREADY RUNNING. 2 GUIs CONFLICT!!**  
