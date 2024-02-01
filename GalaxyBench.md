@@ -1,5 +1,5 @@
 # Table of Contents
-- [BEFORE TO START](#user-content-mandatory)
+- [BEFORE TO START](#user-content-before-starting-the-machine)
 - [LYSO ARRAY Measurements](#user-content-array-measurements)
 - [LYSO SINGLE BAR Measurements](#user-content-bar-measurements)
 
@@ -7,7 +7,7 @@
 
 ##  **MANDATORY STEP**: **to be done everytime before to measure any LYSO Part**
 
-> # ‼️  BEFORE STARTING THE MACHINE ‼️ 
+> # BEFORE STARTING THE MACHINE
 
  1️⃣  Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
 
@@ -26,7 +26,7 @@
 
 ![gal3](https://user-images.githubusercontent.com/5815049/200288666-c476cae1-3490-44d2-9399-e8ae84853619.png)
 
-2️⃣  When the light on the controller are stable, press and hold “MACH.START” button (Only lights on: Jog Mode on MACH, SLOW, MOVEMENTS; PROBES ENABLE)
+2️⃣  When the red light on the probe hand is on, press and hold the bottom silver button (Only lights on: TO BE DONE)
 
 3️⃣  If the machine doesn’t start, check the safety buttons are unlocked. 
   * There are two of them: one on the cabinet on the left, one on the controller
@@ -35,7 +35,7 @@
 
 # LYSO ARRAY MEASUREMENTS
 
-# ‼️  How to place the grid for LYSO Arrays ‼️ 
+# How to place the grid for LYSO Arrays
 1️⃣  Place the grid and the probe on the right position
 
 ![image](https://user-images.githubusercontent.com/99965083/236236265-0b05a167-1818-41a4-a731-9cec807d57c4.png)
