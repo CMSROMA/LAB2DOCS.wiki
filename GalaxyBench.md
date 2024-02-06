@@ -59,18 +59,18 @@
 
 # DATA ACQUISITION 
 
-1️⃣  Select everything (“Seleziona tutto” or Maiusc+F3)
+1.  Select everything (“Seleziona tutto” or Maiusc+F3)
 
-2️⃣  Select **“NO”** on the window **“OK a contrassegnare gli elem. Dell’allineam. manuale?”** if the grid is positioned in the right position.
+2.  Select **“NO”** on the window **“OK a contrassegnare gli elem. Dell’allineam. manuale?”** if the grid is positioned in the right position.
   * If the grid is in another position, select **“YES”** and follow the instructions for the manual movements after the Run
 
-3️⃣  Select **“Esegui”** or **Ctrl+Q**
+3.  Select **“Esegui”** or **Ctrl+Q**
 
-4️⃣  Select **"OK"** in the window **"Avviare movimento del polso"**
+4.  Select **"OK"** in the window **"Avviare movimento del polso"**
 
-5️⃣  The calibration starts and then the probing is automatic
+5.  The calibration starts and then the probing is automatic
 
-6️⃣  Before the actual probing, there will be 12 windows to be filled: one window to be filled with the array code (**LAST 6 DIGITS**) and the other one with its type, this couple of windows for each array
+6.  Before the actual probing, there will be 12 windows to be filled: one window to be filled with the array code (**LAST 6 DIGITS**) and the other one with its type, this couple of windows for each array
 
 ![gal4](https://user-images.githubusercontent.com/5815049/200290169-1e36da7b-e8fa-43e3-a9e8-78b524daeb4a.png)
 
@@ -106,26 +106,26 @@ copy *.TXT C:\Users\User1\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 ```
 del *.TXT
 ```
-# :lock: AFTER THE MEASUREMENT
+# AFTER THE MEASUREMENT
 
-1️⃣  Bring the probe manually to a safe position
+1.  Bring the probe manually to a safe position
 
-2️⃣  Turn the machine **OFF**
+2.  Turn the machine **OFF**
 
-3️⃣  Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
+3.  Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
 
 # LYSO BAR MEASUREMENTS 
 
 # ‼️  How to place the grid for LYSO Bars ‼️ 
-1️⃣  Place the grid and the probe on the right position
+1.  Place the grid and the probe on the right position
 
 ![image](https://user-images.githubusercontent.com/99965083/236218342-a3287b1d-a9a7-4cb2-ae68-34122fc6f9ca.png)
 
-2️⃣  Mount the bars on the grid (possibly with 3.12 mm dimension on the vertical direction)
+2.  Mount the bars on the grid (possibly with 3.12 mm dimension on the vertical direction)
 
 ![image](https://user-images.githubusercontent.com/99965083/236220246-c4971377-4e1c-4e54-bdce-21fd000e4012.png)
 
-3️⃣  Block the bars
+3.  Block the bars
 
 ![image](https://user-images.githubusercontent.com/99965083/236220310-c11c9ee6-175e-4894-a72a-6e79c081de88.png)
 
@@ -141,18 +141,18 @@ del *.TXT
 
 # DATA ACQUISITION 
 
-1️⃣  Select everything (“Seleziona tutto” or Maiusc+F3)
+1.  Select everything (“Seleziona tutto” or Maiusc+F3)
 
-2️⃣  Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
+2.  Select “No” on the window “OK a contrassegnare gli elem. Dell’allineam. manuale?” if the grid is positioned in the right position.
   * If the grid is in another position, select “Yes” and follow the instructions for the manual movements after the Run (TO BE AVOIDED)
 
-3️⃣ Select **“Esegui”** or **Ctrl+Q**
+3. Select **“Esegui”** or **Ctrl+Q**
 
-4️⃣  Select **"OK"** in the window **"Avviare movimento del polso"**
+4.  Select **"OK"** in the window **"Avviare movimento del polso"**
 
-5️⃣  The calibration starts and then the probing is automatic
+5.  The calibration starts and then the probing is automatic
 
-6️⃣  Before the probing, there will be 7 windows to be filled: for each bar, from the one on the top to the one on the bottom, insert the corresponding barcode **(LAST 6 DIGITS)**
+6.  Before the probing, there will be 7 windows to be filled: for each bar, from the one on the top to the one on the bottom, insert the corresponding barcode **(LAST 6 DIGITS)**
 
 ![image](https://user-images.githubusercontent.com/99965083/236223271-67fea03c-502b-43ea-9d93-794661013178.png)
 
@@ -183,27 +183,14 @@ copy *.TXT C:\Users\User1\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 del *.TXT
 ```
 
-# CHECK MEASUREMENTS
 
-To assess the valitidy of a measurement, check the plots saved in HPZ4:
- 1. setup your VPN connection to INFN
- 2. login to HPZ4 workstation and go to dir:
+# AFTER THE MEASUREMENT
 
-```
-ssh -p 3333 cmsdaq@pccmsdaq01.roma1.infn.it
-cd /data/cmsdaq/DimensionBench/Arrays/ArrayData_plot/
-display <LastRunName>_PREIRR_LN-LS_MaxVar_13_measured_points.png &
-```
+1.  Bring the probe manually to a safe position
 
-for an example of a good/bad measurement, see slide 12 of: https://docs.google.com/presentation/d/1EAjLbP8ehkK3I6q3ZCtSLoR5e55Iz9fhiNo7OHYLnww/edit#slide=id.g27de59715d0_0_49
+2.  Turn the machine **OFF**
 
-# 🔒  AFTER THE MEASUREMENT
-
-1️⃣  Bring the probe manually to a safe position
-
-2️⃣  Turn the machine **OFF**
-
-3️⃣  Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
+3.  Turn the compressor supply **OFF** from the valve (ONLY AFTER TURNING OFF THE MACHINE)
 
 
 
