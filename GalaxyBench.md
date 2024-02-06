@@ -3,7 +3,7 @@
 - [LYSO ARRAY Measurements](#user-content-array-measurements)
 - [LYSO SINGLE BAR Measurements](#user-content-bar-measurements)
 
-# :warning: BEFORE TO START :warning:
+# BEFORE TO START
 
 ##  **MANDATORY STEP**: **to be done everytime before to measure any LYSO Part**
 
@@ -26,7 +26,9 @@
 
 ![gal3](https://user-images.githubusercontent.com/5815049/200288666-c476cae1-3490-44d2-9399-e8ae84853619.png)
 
-2️⃣  When the red light on the probe hand is on, press and hold the bottom silver button (Only lights on: TO BE DONE)
+2️⃣  When the red light on the probe hand is on and the light on the galaxy remote look like the picture below, press and hold the round silver button in the bottom (red square) until it flashes with a green light
+
+![photo_2024-02-06_17-18-35](https://github.com/CMSROMA/LAB2DOCS/assets/26872218/453378f4-5740-4ff0-aa43-1b8e037a23a3)
 
 3️⃣  If the machine doesn’t start, check the safety buttons are unlocked. 
   * There are two of them: one on the cabinet on the left, one on the controller
@@ -180,6 +182,21 @@ copy *.TXT C:\Users\User1\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 ```
 del *.TXT
 ```
+
+# CHECK MEASUREMENTS
+
+To assess the valitidy of a measurement, check the plots saved in HPZ4:
+ 1. setup your VPN connection to INFN
+ 2. login to HPZ4 workstation and go to dir:
+
+```
+ssh -p 3333 cmsdaq@pccmsdaq01.roma1.infn.it
+cd /data/cmsdaq/DimensionBench/Arrays/ArrayData_plot/
+display <LastRunName>_PREIRR_LN-LS_MaxVar_13_measured_points.png &
+```
+
+for an example of a good/bad measurement, see slide 12 of: https://docs.google.com/presentation/d/1EAjLbP8ehkK3I6q3ZCtSLoR5e55Iz9fhiNo7OHYLnww/edit#slide=id.g27de59715d0_0_49
+
 # 🔒  AFTER THE MEASUREMENT
 
 1️⃣  Bring the probe manually to a safe position
