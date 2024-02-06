@@ -9,26 +9,26 @@
 
 > # BEFORE STARTING THE MACHINE
 
- 1️⃣  Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
+ 1. Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
 
- 2️⃣ Check if the compressor switch in the electical cabinet is on **ON** (otherwise turn it **ON**)
+ 2. Check if the compressor switch in the electical cabinet is on **ON** (otherwise turn it **ON**)
 
 ![gal1](https://user-images.githubusercontent.com/5815049/200286856-4c6b46d4-b359-48ab-bf91-e4bb5d79dd51.png)
 
- 3️⃣ Start supply from the compressor to the machine (black valve on the wall behind the machine)
+ 3. Start supply from the compressor to the machine (black valve on the wall behind the machine)
 
 ![gal2](https://user-images.githubusercontent.com/5815049/200287482-1f4b6905-f2a0-476f-8667-8600e0473794.png)
 
 > #  :unlock: MACHINE START
 
-1️⃣  Start the machine from the switch on the cabinet on the machine left 
+1.  Start the machine from the switch on the cabinet on the machine left 
   * **IMPORTANT: ONLY AFTER STARTING COMPRESSOR SUPPLY!!!**
 
 ![gal3](https://user-images.githubusercontent.com/5815049/200288666-c476cae1-3490-44d2-9399-e8ae84853619.png)
 
-2️⃣  When the red light on the probe hand is on and the light on the galaxy remote look like the picture below, press and hold the round silver button in the bottom (red square) until it flashes with a green light
+2.  When the red light on the probe hand is on and the light on the galaxy remote look like the picture below, press and hold the round silver button in the bottom (red square) until it flashes with a green light
 
-![photo_2024-02-06_17-18-35](https://github.com/CMSROMA/LAB2DOCS/assets/26872218/453378f4-5740-4ff0-aa43-1b8e037a23a3)
+![photo_2024-02-06_17-18-35](https://github.com/CMSROMA/LAB2DOCS/assets/26872218/453378f4-5740-4ff0-aa43-1b8e037a23a3| height = 100px )
 
 3️⃣  If the machine doesn’t start, check the safety buttons are unlocked. 
   * There are two of them: one on the cabinet on the left, one on the controller
