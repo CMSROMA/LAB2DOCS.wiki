@@ -28,7 +28,7 @@
 
 2.  When the red light on the probe hand is on and the light on the galaxy remote look like the picture below, press and hold the round silver button in the bottom (red square) until it flashes with a green light
 
-![photo_2024-02-06_17-18-35](https://github.com/CMSROMA/LAB2DOCS/assets/26872218/453378f4-5740-4ff0-aa43-1b8e037a23a3)
+![photo_2024-02-06_17-18-35](https://github.com/CMSROMA/LAB2DOCS/assets/26872218/aeaec657-9901-454f-b7df-14045266022c)
 
 3.  If the machine doesn’t start, check the safety red buttons are unlocked. 
   * There are two of them: one on the cabinet on the left, one on the controller
