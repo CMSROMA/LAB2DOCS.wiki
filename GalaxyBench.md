@@ -5,21 +5,15 @@
 
 # BEFORE TO START
 
-##  **MANDATORY STEP**: **to be done everytime before to measure any LYSO Part**
+## BEFORE STARTING THE MACHINE
 
-> # BEFORE STARTING THE MACHINE
-
- 1. Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
-
- 2. Check if the compressor switch in the electical cabinet is on **ON** (otherwise turn it **ON**)
-
+1. Check if the compressor is **ON** (otherwise turn it **ON**: compressor room next to the workshop)
+2. Check if the compressor switch in the electical cabinet is on **ON** (otherwise turn it **ON**)
 ![gal1](https://user-images.githubusercontent.com/5815049/200286856-4c6b46d4-b359-48ab-bf91-e4bb5d79dd51.png)
-
- 3. Start supply from the compressor to the machine (black valve on the wall behind the machine)
-
+3. Start supply from the compressor to the machine (black valve on the wall behind the machine)
 ![gal2](https://user-images.githubusercontent.com/5815049/200287482-1f4b6905-f2a0-476f-8667-8600e0473794.png)
 
-> #  :unlock: MACHINE START
+## MACHINE START
 
 1.  Start the machine from the switch on the cabinet on the machine left 
   * **IMPORTANT: ONLY AFTER STARTING COMPRESSOR SUPPLY!!!**
