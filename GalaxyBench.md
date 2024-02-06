@@ -28,21 +28,21 @@
 
 2.  When the red light on the probe hand is on and the light on the galaxy remote look like the picture below, press and hold the round silver button in the bottom (red square) until it flashes with a green light
 
-![photo_2024-02-06_17-18-35](https://github.com/CMSROMA/LAB2DOCS/assets/26872218/453378f4-5740-4ff0-aa43-1b8e037a23a3| height = 100px )
+![photo_2024-02-06_17-18-35](https://github.com/CMSROMA/LAB2DOCS/assets/26872218/453378f4-5740-4ff0-aa43-1b8e037a23a3)
 
-3️⃣  If the machine doesn’t start, check the safety buttons are unlocked. 
+3.  If the machine doesn’t start, check the safety red buttons are unlocked. 
   * There are two of them: one on the cabinet on the left, one on the controller
 
-4️⃣  **NOW YOU ARE READY TO MEASURE**
+4. **NOW YOU ARE READY TO MEASURE**
 
 # LYSO ARRAY MEASUREMENTS
 
 # How to place the grid for LYSO Arrays
-1️⃣  Place the grid and the probe on the right position
+1.  Place the grid and the probe on the right position
 
 ![image](https://user-images.githubusercontent.com/99965083/236236265-0b05a167-1818-41a4-a731-9cec807d57c4.png)
 
-2️⃣  Mount the arrays on the grid (barcode on the right bottom of the upper surface)
+2.  Mount the arrays on the grid (barcode on the right bottom of the upper surface)
 
 ![image](https://user-images.githubusercontent.com/99965083/236236529-92fdaee2-993a-46c9-be4d-300bf331f873.png)
 
