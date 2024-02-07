@@ -13,6 +13,7 @@
   - [Longitudinal scan](#user-content-longitudinal-scan)
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
+- [Open airtable link from outside lab](#user-content-open-airtable-link-from-outside-lab)
 - [Trouble-shooting](#user-content-trouble-shooting)
 
 # READ CAREFULLY BEFORE START
@@ -308,6 +309,11 @@ XT_RMS=      0.01
 - Leave the linux terminals used open for the next data taking
 
 - **Check if all the good run are tagged as validated on airtable**
+
+# Open airtable link from outside lab
+Make an ssh tunnel to pccmsdaq03:
+ssh -L8888:10.0.0.100:80 cmsdaq@pccmsdaq01.roma1.infn.it
+plots can be seen under: 127.0.0.1:8888 
 
 # Trouble-shooting
 
