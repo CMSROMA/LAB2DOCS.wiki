@@ -101,15 +101,21 @@ copy *.TXT C:\Users\User1\Desktop\Roberta\MisureDimensionali_LYSO\Processati
 del *.TXT
 ```
 
-CHECK MEASUREMENTS
+# CHECK MEASUREMENTS
 To assess the valitidy of a measurement, check the plots saved in HPZ4:
 
 setup your VPN connection to INFN
+
 login to HPZ4 workstation and go to dir:
+
+```
 ssh -p 3333 cmsdaq@pccmsdaq01.roma1.infn.it
 cd /data/cmsdaq/DimensionBench/Arrays/ArrayData_plot/
 display <LastRunName>_PREIRR_LN-LS_MaxVar_13_measured_points.png &
+```
+
 for an example of a good/bad measurement, see slide 12 of: https://docs.google.com/presentation/d/1EAjLbP8ehkK3I6q3ZCtSLoR5e55Iz9fhiNo7OHYLnww/edit#slide=id.g27de59715d0_0_49
+
 # AFTER THE MEASUREMENT
 
 1.  Bring the probe manually to a safe position
