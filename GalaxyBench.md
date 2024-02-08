@@ -47,7 +47,7 @@
 2. In **“Seleziona file tastatore”** window, leave **“ROBERTA”** and press **OK**
 3. Press ok in the window **“Avviare macchina se necessario”**
 4. Close the **“PCDLRN”** window
-5. File → Apri → Find the routine (File name: LYSO_array_PREIRR.PRG/LYSO_array_POSTIRR.PRG/LYSO_array_TEST.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
+5. File → Apri → Find the routine (**TEMPORARY USE FILE: LYSO_array_NoCalib.PRG**, otherwise File name: LYSO_array_PREIRR.PRG/LYSO_array_POSTIRR.PRG/LYSO_array_TEST.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
 6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD”
 7. Check speed on the controller is at maximum
 
@@ -145,7 +145,7 @@ for an example of a good/bad measurement, see slide 12 of: https://docs.google.c
 2. In **“Seleziona file tastatore”** window, leave **“ROBERTA”** and press **OK**
 3. Press ok in the window **“Avviare macchina se necessario”**
 4. Close the **“PCDLRN”** window
-5. File → Apri → Find the routine (File name: LYSO_bar.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
+5. File → Apri → Find the routine (**TEMPORARY USE FILE: LYSO_bar_NoCalib.PRG**, otherwise File name: LYSO_bar.PRG Directory:C:\Users\Public\Documents\Hexagon\PC-DMIS\2019 R2)
 6. Check both “Apri on-line” (/”Macchina1”) and “Includi CAD” 
 7. Check the speed on the controller is at maximum
 
