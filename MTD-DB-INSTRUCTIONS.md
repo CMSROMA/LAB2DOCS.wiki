@@ -69,7 +69,7 @@ scp -p 3333 <path-to-.xlsx-file> cmsdaq@pccmsdaq01.roma1.infn.it:/home/cmsdaq/mt
 * Run the script on workstation to produce .csv files
 ```
 cd /home/cmsdaq/mtddbbin
-conda activate mtddbin
+conda activate mtddb
 python3 Tianle-STP/produce-STP-csv.py -f Tianle-STP/<file-name>.xlsx -a # for LYSO arrays
 python3 Tianle-STP/produce-STP-csv.py -f Tianle-STP/<file-name>.xlsx -b # for LYSO bars
 ```
