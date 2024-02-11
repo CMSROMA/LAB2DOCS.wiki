@@ -1,17 +1,17 @@
 # Table of Contents  
-- [Preliminary Infos ℹ️](#user-content-%E2%84%B9%EF%B8%8F-preliminary-information)
-- [Remote login on workstation HPZ4 💻](#user-content-%EF%B8%8F-remote-login-on-workstation-hpz4)
-- [How to register LYSO Parts ®️](#user-content-%EF%B8%8F-register-lyso-parts-on-oms-db)
-- [How to register LYSO Optical measurements ®️](#user-content-%EF%B8%8F-register-lyso-optical-measurements)
-- [How to register LYSO Mechanical measurements ®️](#user-content-%EF%B8%8F-register-lyso-mechanical-measurements)
-- [Read from OMS DB 🤓](#user-content-%EF%B8%8F-read-from-oms-db)
-- [X2Go Client to read OMS DB ❇️](#user-content-%EF%B8%8F-additional-useful-information-how-to-use-x2go-for-the-workstation)
-- [Setting Proxy 👩‍💻 ](#user-content-how-setup-proxy-to-read-db)
-- [Forget about Kerberos 🔝 ](#user-content-%EF%B8%8F-additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
-- [Obsolete Instructions ⏹️](#user-content-%EF%B8%8F-obsolete-instructions)
+- [Preliminary Infos](#user-content-preliminary-information)
+- [Remote login on workstation HPZ4](#user-content-remote-login-on-workstation-hpz4)
+- [How to register LYSO Parts](#user-content-register-lyso-parts-on-oms-db)
+- [How to register LYSO Optical measurements](#user-content-register-lyso-optical-measurements)
+- [How to register LYSO Mechanical measurements](#user-content-register-lyso-mechanical-measurements)
+- [Read from OMS DB](#user-content-read-from-oms-db)
+- [X2Go Client to read OMS DB](#user-content-additional-useful-information-how-to-use-x2go-for-the-workstation)
+- [Setting Proxy](#user-content-how-setup-proxy-to-read-db)
+- [Forget about Kerberos](#user-content-additional-useful-information-setup-a-keytab-based-long-term-krb5-authentication)
+- [Obsolete Instructions](#user-content-obsolete-instructions)
 
 
-# ℹ️ Preliminary information 
+# Preliminary information 
 
 > **Python 3.7 required** 
 
@@ -45,24 +45,27 @@ https://security.web.cern.ch/recommendations/en/ssh_browsing.shtml
 
 > DCA Twiki Page: https://twiki.cern.ch/twiki/bin/view/Sandbox/DcaForDetectors
 
-# 🖥️ Remote login on workstation HPZ4 
+# Remote login on workstation HPZ4 
 * Connect with INFN [OpenVPN service ](https://www.roma1.infn.it/servizi/sicr/vpn.html)
 * Login to workstation
 ```
  ssh -p3333 cmsdaq@pccmsdaq01.roma1.infn.it 
 ```
 
-# ®️ Register LYSO Parts on OMS DB
+# Register LYSO Parts on OMS DB
 
 Whenever a new batch of LYSO arrives: 
 
-* Dowload .xlsx file from [Rome-Tianle CERN box](https://cernbox.cern.ch/files/link/public/qWhXKfOfdpiXGlq?tiles-size=1&items-per-page=100&view-mode=resource-table) and copy it on workstation folder:
+* Dowload .xlsx file from [Rome-Tianle CERN box](https://cernbox.cern.ch/files/link/public/qWhXKfOfdpiXGlq?tiles-size=1&items-per-page=100&view-mode=resource-table) and 
+* **Add a column named Extra** to each sheet of .xlsx file
+* copy it on workstation folder:0
 
 ```
 **if working remotely**
 
 scp -p 3333 <path-to-.xlsx-file> cmsdaq@pccmsdaq01.roma1.infn.it:/home/cmsdaq/mtddbbin/Tianle-STP
 ```
+
 * Run the script on workstation to produce .csv files
 ```
 cd /home/cmsdaq/mtddbbin
@@ -94,7 +97,7 @@ python3 registerMTDPart.py -f /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/<b
 
 
 
-## ⚠️ SYNC PART LIST ON AIRTABLE ⚠️ 
+## SYNC PART LIST ON AIRTABLE 
 
 After registration of all new parts on OMS DB, you must update the list of parts on AirTable *BEFORE* any measurement of the part properties.
 From the workstation (HPZ4):
@@ -106,48 +109,18 @@ cd /home/cmsdaq/AirTableTools
 
 The synchronization is automatically done every night at 23:59, so you may skip this step if you don't want to measure the new LYSO parts the same day.
 
-## 🔎 👀   HOW TO ADD COMMENT AFTER VISUAL INSPECTION 🔎 
+## HOW TO ADD COMMENT AFTER VISUAL INSPECTION
 If during the visual inspection some LYSO Parts seem damaged, have some scratches or something else you will have to take note of this:
 
 ```
-1️⃣ cd /home/cmsdaq/MTDDB
+1. cd /home/cmsdaq/MTDDB
 
-2️⃣  python3 visualInspection.py -x <barcode> -c ''comment''
+2.  python3 visualInspection.py -x <barcode> -c ''comment''
 ```
 
-## 📦 🏬 HOW TO UPDATE LOCATION AFTER SHIPPING 📦 🏬 
-After any shipment you will need to update the location
-```
-1️⃣ cd /home/cmsdaq/MTDDB
+## HOW TO UPDATE LOCATION AFTER SHIPPING
 
-2️⃣ edit file testship.py
-
- 🟣   modifify barcodes = range(842,852,1): add barcode list for which you have to change location
-
- 🟣   modify tracking_number = '' # PLEASE insert shipping tracking number!!!!!
-
- 🟣  modify  shipping_company = '' # PLEASE add shipping company name: DHL for shipping to USA and CHINA, UPS for shipping to Italy
-
- 🟣   modify xml = mtdcdb.xml2ship(barcodes, from_institution = 'Roma', from_location = 'Roma',to_institution = 'Bicocca', 
-to_location ='Bicocca'): write new location where LYSO parts will be delivered
-
-3️⃣ python3 testship.py  
-```
-## ❌  HOW TO SKIP A LYSO PART FROM MEASUREMENTS
-
-In case there is a LYSO Part that for some reasons we won't measure we need to skip it and it won't be visible anymore in the list of part to measure.
-
-```
-python3 ./registerMTDPart.py -x PRE0000000002 -t 'LYSOMatrix #3' -S -w -D -T mtdloadb
-```
-```
-switch info:
--x --> Barcode (mandatory)
--t --> Part type (mandatory)
--D --> Debug (in case of dryrun)
--T --> Tunnel (you need to add your CERN username) (mandatory)
-```
-# ®️ Register LYSO Optical Measurements
+# Register LYSO Optical Measurements
 
 Optical measurements of LYSO parts properties are automatically uploaded on OMS DB every night. 
 
@@ -599,4 +572,36 @@ python3 register3DMeasurements.py -d -f 1110.csv -o 1110.xml -b -u <your CERN Us
 python3 register3DMeasurements.py -d -f MS3_Mitutoyo_Array.csv -o MS3_Mitutoyo_Array.xml -m  -u <your CERN User>  -w -i (Array/Bars)
 
 [switch -d for dryrun/debug]
+```
+
+## HOW TO UPDATE LOCATION AFTER SHIPPING
+After any shipment you will need to update the location
+```
+1. cd /home/cmsdaq/MTDDB
+2. edit file testship.py
+
+ *  modifify barcodes = range(842,852,1): add barcode list for which you have to change location
+
+ *  modify tracking_number = '' # PLEASE insert shipping tracking number!!!!!
+
+ * modify  shipping_company = '' # PLEASE add shipping company name: DHL for shipping to USA and CHINA, UPS for shipping to Italy
+
+ *  modify xml = mtdcdb.xml2ship(barcodes, from_institution = 'Roma', from_location = 'Roma',to_institution = 'Bicocca', 
+to_location ='Bicocca'): write new location where LYSO parts will be delivered
+
+3. python3 testship.py  
+```
+##  HOW TO SKIP A LYSO PART FROM MEASUREMENTS
+
+In case there is a LYSO Part that for some reasons we won't measure we need to skip it and it won't be visible anymore in the list of part to measure.
+
+```
+python3 ./registerMTDPart.py -x PRE0000000002 -t 'LYSOMatrix #3' -S -w -D -T mtdloadb
+```
+```
+switch info:
+-x --> Barcode (mandatory)
+-t --> Part type (mandatory)
+-D --> Debug (in case of dryrun)
+-T --> Tunnel (you need to add your CERN username) (mandatory)
 ```
