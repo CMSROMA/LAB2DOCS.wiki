@@ -89,21 +89,23 @@ for Bars:
 python3 registerMTDPart.py -f /home/cmsdaq/mtddbbin/Tianle-STP/STP_LYSO_Parts/<batch>_STP_LYSO_Bars.csv -o <batch>_STP_LYSO_Bars.xml -w -T mtdloadb
 ```
 
-## Create list of bars to be irradiated and for spectrophotometer
-
-** change X in the filename according to batch number on Tianle file name (1st, 2nd, 3rd, etc.)
-```
-conda activate barlist_env
-cd /home/cmsdaq/mtddbbin
-python3 select_bars_for_irradiation.py -f Tianle-STP/Original-files/Quality-document-of-the-X-batch-of-Production-units-of-LYSO-for-MTD_20240129.xlsx
-```
-
  🔴 **EXTRA INFO**: .csv files containing producer measurements of array/bar dimensions and optical properties are created in the corresponding directory for the upload. **Further instruction in **
 
  🔹 [How to register LYSO Optical measurements](#user-content-%EF%B8%8F-register-lyso-optical-measurements) 
 
  🔹 [How to register LYSO Mechanical measurements](#user-content-%EF%B8%8F-register-lyso-mechanical-measurements)
 
+
+## Create list of bars to be irradiated and for spectrophotometer
+
+* Log into hpz4 (alias workstation, alias 10.0.0.43)
+
+```
+conda activate barlist_env
+cd /home/cmsdaq/mtddbbin
+python3 select_bars_for_irradiation.py -f Tianle-STP/Original-files/Quality-document-of-the-X-batch-of-Production-units-of-LYSO-for-MTD_20240129.xlsx
+```
+* **N.B.: change X in the filename according to batch number on Tianle file name (1st, 2nd, 3rd, etc.)**
 
 
 ## SYNC PART LIST ON AIRTABLE 
