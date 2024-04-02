@@ -14,6 +14,7 @@
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
 - [Open airtable link from outside lab](#user-content-open-airtable-link-from-outside-lab)
+- [Update airtable key](#user-update-airtable-key)
 - [Trouble-shooting](#user-content-trouble-shooting)
 
 # READ CAREFULLY BEFORE START
@@ -314,6 +315,33 @@ XT_RMS=      0.01
 Make an ssh tunnel to pccmsdaq03:
 ssh -L8888:10.0.0.100:80 cmsdaq@pccmsdaq01.roma1.infn.it
 plots can be seen under: 127.0.0.1:8888 
+
+# Update airtable key
+Duplicate the old airtable DB into a new one giving the name "Array Bench Processing from XX/XX/202X"
+Delete all the runs records, keep crystals records (as you may need them for future runs). 
+Once getting closer to 1000 records, the crystals' records without any associated run can be deleted to make some further space and prepare for the next update
+
+Find the new API key:
+Once created the new DB, go to
+https://airtable.com/developers/web/api/introduction
+and click  on the new DB to discover the new API key (typically appXXXXXXXX)
+
+Update key on pccmsdaq03:
+Go to
+/home/cmsdaq/AutoProcess
+and edit runDB.py
+comment the old key and add the new key
+Restart autoprocess (sudo systemctl status autoprocess) and the bench_gui
+
+Update key on hpz4:
+Go to
+/home/cmsdaq/AirTableTools
+edit airtablesDB.py
+commenting the previous key and add the new one
+
+To check the key run
+./checkAirtableRecords.sh 
+which in mattermost channel https://mattermost.web.cern.ch/cms-roma-mtd/channels/check_airtable should return an updated set of records
 
 # Trouble-shooting
 
