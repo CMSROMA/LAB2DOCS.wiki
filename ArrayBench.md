@@ -14,7 +14,7 @@
 - [Update the elog](#user-content-update-the-elog)
 - [End of the day](#user-content-end-of-the-day)
 - [Open airtable link from outside lab](#user-content-open-airtable-link-from-outside-lab)
-- [Update airtable key](#user-update-airtable-key)
+- [Update airtable key](#user-content-update-airtable-key)
 - [Trouble-shooting](#user-content-trouble-shooting)
 
 # READ CAREFULLY BEFORE START
