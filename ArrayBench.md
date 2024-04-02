@@ -323,7 +323,7 @@ Once getting closer to 1000 records, the crystals' records without any associate
 
 Find the new API key:
 Once created the new DB, go to
-https://airtable.com/developers/web/api/introduction
+[https://airtable.com/developers/web/api/introduction](https://airtable.com/developers/web/api/introduction)
 and click  on the new DB to discover the new API key (typically appXXXXXXXX)
 
 Update key on pccmsdaq03:
@@ -341,7 +341,7 @@ commenting the previous key and add the new one
 
 To check the key run
 ./checkAirtableRecords.sh 
-which in mattermost channel https://mattermost.web.cern.ch/cms-roma-mtd/channels/check_airtable should return an updated set of records
+which in mattermost channel [https://mattermost.web.cern.ch/cms-roma-mtd/channels/check_airtable](https://mattermost.web.cern.ch/cms-roma-mtd/channels/check_airtable) should return an updated set of records
 
 # Trouble-shooting
 
