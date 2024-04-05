@@ -105,6 +105,7 @@ conda activate barlist_env
 cd /home/cmsdaq/mtddbbin
 python3 select_bars_for_irradiation.py -f Tianle-STP/Original-files/Quality-document-of-the-X-batch-of-Production-units-of-LYSO-for-MTD_20240129.xlsx
 ```
+* output lists are in /home/cmsdaq/mtddbbin/sortedBarLists/
 * **N.B.: change X in the filename according to batch number on Tianle file name (1st, 2nd, 3rd, etc.)**
 
 
