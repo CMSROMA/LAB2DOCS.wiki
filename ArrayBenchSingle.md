@@ -144,14 +144,11 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3
 
 #  Data acquisition
 
-- If not already done, turn off TOFPET:
-   * stop the program "./connect_TOFPET.sh" (CTRL-C in the terminal)
-   * turn-off the power (press green button on the power supply behind the black box (see photo))
-- Remove the Na22 radioactive source in its support from the box
+- If not already done, * stop the program "./connect_TOFPET.sh" and * turn-off the power * (press green button on the power supply behind the black box (see photo))
 - Insert array in its support inside the box
-   * Note: The reference crystal bar should be already mounted on the other TOFPET board and should not be touched.
 - Put back the Na22 source back in its support inside the box
 - **REMEMBER TO CLOSE THE BOX BEFORE STARTING ANY RUN !!!!**
+- **REMEMBER TO CHECK THAT THE SCRIPT FOR TEMPERATURE MEASUREMENTS IS RUNNING !!!!**
 -  Turn on TOFPET (as in point 2):
    * turn-on the power
    * wait 30 seconds to warm up, until the measured current is about 1.4A
