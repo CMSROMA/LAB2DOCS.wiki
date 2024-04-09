@@ -148,7 +148,7 @@ cd /home/cmsdaq/Workspace/TOFPET/Timing-TOFPET2-py3
 - Insert array in its support inside the box
 - Put back the Na22 source back in its support inside the box
 - **REMEMBER TO CLOSE THE BOX BEFORE STARTING ANY RUN !!!!**
-- **REMEMBER TO CHECK THAT THE SCRIPT FOR TEMPERATURE MEASUREMENTS IS RUNNING OR MEASUREMENT IS FAILED !!!!** See [Turn on cooling system](#user-content-turn-on-cooling-system) section
+- **REMEMBER TO CHECK THAT THE SCRIPT FOR TEMPERATURE MEASUREMENTS IS RUNNING OR MEASUREMENT ANALYSIS WILL FAIL !!!!** See [Turn on cooling system](#user-content-turn-on-cooling-system) section
 -  Turn on TOFPET (as in point 2):
    * turn-on the power
    * wait 30 seconds to warm up, until the measured current is about 1.4A
