@@ -2,7 +2,7 @@
 - [Check List](#user-content-check-list)
 - [Connect via X2GO](#user-content-connect-via-x2go)
 - [How to (re)start autoprocess](#user-content-how-to-restart-autoprocess)
-- [Slow Control DCS GUI](#user-content-slow-control-dcs-gui-cooling-+-temperature-monitor)
+- [Slow Control DCS GUI](#user-content-slow-control-dcs-gui-cooling-and-temperature-monitor)
 - [Chiller control](#user-content-chiller-control)
 - [LED control](#user-content-led-control)
 - [HV control](#user-content-hv-control)
@@ -65,7 +65,7 @@ to check the status do:
 sudo systemctl status autoprocess 
 ```
 
-# Slow Control DCS GUI (Cooling + Temperature monitor)
+# Slow Control DCS GUI (Cooling and Temperature monitor)
 **IMPORTANT: DO THE FOLLOWING STEPS ONLY IF THERE IS NO OPEN FIREFOX WITH A GUI ALREADY RUNNING. 2 GUIs CONFLICT!!**  
 Open firefox on PMT bench udoo (10.0.0.104)  
 Go to page localhost:8888  
