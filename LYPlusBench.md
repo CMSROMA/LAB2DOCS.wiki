@@ -11,6 +11,7 @@
 - [LY measurement run](#user-content-ly-measurement-run)
 - [Runtag convention](#user-content-runtag-convention)
 - [Open airtable link from outside pccmsdaq01](#user-content-open-airtable-link-from-outside-pccmsdaq01)
+- [Stability plots](#user-content-stability-plots)
 
 # Check List
 0. **Check** if the parts you want to measure are listed on [Airtable - LYPlus Bench](https://airtable.com/app56TsLRbCTynIDs/tblg0jM3UjWrKIBDT/viwX1vox5J9QgPM64?blocks=hide). If not [SYNC PART LIST ON AIRTABLE](https://github.com/CMSROMA/LAB2DOCS/wiki/MTD-DB-INSTRUCTIONS#6-sync-part-list-on-airtable)   
