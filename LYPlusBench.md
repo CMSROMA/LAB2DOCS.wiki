@@ -156,6 +156,14 @@ Check the LED run/processing status at [Airtable - LYPlus Bench](https://airtabl
 
 If you are outside pccmsdaq01 follow these [instructions](#open-airtable-link-from-outside-pccmsdaq01)
 
+#Stability plots
+from udoo2 run:
+`cd /home/cmsdaq/Analysis/LYPlusBenchMacros`
+`source monitor.sh 20240125`
+
+The argument is the starting date, all the validated ref runs after that date will be included
+
+Output in: `/home/cmsdaq/Analysis/LYPlusBenchMacros/monitor`
 
 # Insertion of crystal inside the box
 # REF Run
