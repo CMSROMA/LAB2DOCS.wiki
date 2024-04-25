@@ -156,7 +156,7 @@ Check the LED run/processing status at [Airtable - LYPlus Bench](https://airtabl
 
 If you are outside pccmsdaq01 follow these [instructions](#open-airtable-link-from-outside-pccmsdaq01)
 
-#Stability plots
+# Stability plots
 from udoo2 run:
 `cd /home/cmsdaq/Analysis/LYPlusBenchMacros`
 `source monitor.sh 20240125`
