@@ -29,6 +29,12 @@
 * is the source in the box? 
 5. After the processing finished, **always validate the run on airtable if the run is good**
 
+# Temperature requirements
+25.5 degrees in the room
+around 20.6 in the box
+humidity below 50%
+fans on (press power switch)
+chiller on at 18 degrees
 
 # Connect via X2GO
 
@@ -103,13 +109,13 @@ The chiller should be kept ON unless there will be no measurements for more than
 
 LED pulser is on the shelf above the box. 
 
-**NEVER TURN OFF THE PULSER**: turn LED turned ON/OFF by releasing/pressing the ~40 dB ATTENUATOR BUTTON 
+turn output off after measurements
 
 Nominal parameters when on are:
 
  - ~10 kHz frequency
  - 22 ns pulse width
- - 1.38 V output
+ - 2.2 V output
 
 Pulser is old and sensitive: press gently the buttons to avoid changing nominal parameters
  
@@ -140,8 +146,8 @@ A LED run should be done both at the begin and at the end of each day of datatak
 Standard configuration:  
 ```
 Conf LED  
-Nevt 20000  
-Spill 20000  
+Nevt 100000  
+Spill 100000  
 Interspill 0s  
 LEDSCAN NOT checked
 CH0, ..., CH3 NONE
@@ -168,6 +174,26 @@ Output in: `/home/cmsdaq/Analysis/LYPlusBenchMacros/monitor`
 
 # Insertion of crystal inside the box
 # REF Run
+cry 43 in 0 (upper left hole), 47 in 1 (upper right), etc.
+Close and reopen GUI
+Conf SOURCE  
+Nevt 200000  
+Spill 200000  
+Interspill 0s  
+LEDSCAN NOT checked
+CH0, ..., CH3 REF0,..3
+MeasCond any  
+Tag REF_DAILY
+
+Example of a good measurement: http://10.0.0.104/process/REF0-REF1-REF2-REF3-20240610-1/
 # LY measurement Run
+Conf SOURCE  
+Nevt 200000  
+Spill 200000  
+Interspill 0s  
+LEDSCAN NOT checked
+CH0, ..., CH3 REF0,..3
+MeasCond any  
+Tag PRE_IRR0 for non-irradiated - POSTIRR0 for irradiated
 # Runtag convention
 # Open airtable link from outside pccmsdaq01
