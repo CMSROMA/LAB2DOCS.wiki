@@ -122,7 +122,6 @@ Nominal parameters when on are:
  - 22 ns pulse width
  - 2.2 V output
 
-Pulser is old and sensitive: press gently the buttons to avoid changing nominal parameters
  
 # HV Control
 he NIM power supply is the furtest to the **right board** in the NIM crate below the box  
