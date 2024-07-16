@@ -114,13 +114,15 @@ The chiller should be kept ON unless there will be no measurements for more than
 
 LED pulser is on the shelf above the box. 
 
+to turn output on press output (2nd button from left, not counting power on), shift, then 0
+
 turn output off after measurements
 
 Nominal parameters when on are:
 
  - ~10 kHz frequency
  - 22 ns pulse width
- - 2.2 V output
+ - 1.85 V output
 
  
 # HV Control
