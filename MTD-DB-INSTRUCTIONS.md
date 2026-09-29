@@ -1,3 +1,7 @@
+# HISTORY
+- 20260929: renewed token by GO: followed instruction on this README, then created file /mnt/secrets/.keytab linked to /app/.auth/.keytab
+- 20260922: mtdloadb password changed by P. Meridiani
+
 # Table of Contents  
 - [Preliminary Infos](#user-content-preliminary-information)
 - [Remote login on workstation HPZ4](#user-content-remote-login-on-workstation-hpz4)
